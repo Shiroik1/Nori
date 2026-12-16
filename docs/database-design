@@ -1,0 +1,9 @@
+Table: accounts
+id, BIGINT
+username, VARCHAR(32)
+display_name, VARCHAR(100)
+password_hash, VARCHAR(255)
+role, VARCHAR(20)
+is_system_admin, BOOLEAN
+active, BOOLEAN
+created_at, DATETIME(6)
