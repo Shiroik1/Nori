@@ -13,7 +13,7 @@ public class NoriApplication extends Application {
 
         FXMLLoader fxmlLoader = new FXMLLoader(NoriApplication.class.getResource("/fxml/auth/login.fxml"));
 
-        Scene scene = new Scene(fxmlLoader.load(), 800, 600);
+        Scene scene = new Scene(fxmlLoader.load());
         stage.setScene(scene);
         stage.setTitle("Nori");
         stage.show();
