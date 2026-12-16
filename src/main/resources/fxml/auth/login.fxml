@@ -5,32 +5,48 @@
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" spacing="12.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tofudev.nori.controller.LoginController">
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="900.0" spacing="12.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tofudev.nori.controller.LoginController">
    <padding>
       <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
    </padding>
    <children>
-      <Label text="Nori">
-         <font>
-            <Font name="System Bold" size="32.0" />
-         </font>
-      </Label>
-      <Label text="Japanese Self-learning System" />
-      <Label text="日本語を勉強しましょう。" />
-      <Separator prefWidth="200.0" />
-      <Label text="Username" />
-      <TextField fx:id="usernameField" maxWidth="280.0" promptText="Enter your username" />
-      <Label text="Password" />
-      <PasswordField fx:id="passwordField" maxWidth="280.0" promptText="Enter your password" />
-      <Button maxWidth="280.0" mnemonicParsing="false" onAction="#handleLogin" text="Login" />
+      <VBox alignment="CENTER" prefWidth="100.0">
+         <children>
+            <Label text="Nori">
+               <font>
+                  <Font name="System Bold" size="32.0" />
+               </font>
+            </Label>
+            <Label text="Sign in">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+         </children>
+      </VBox>
+      <VBox maxWidth="320.0" prefWidth="100.0">
+         <children>
+            <Label text="Username" />
+            <TextField fx:id="usernameField" promptText="Enter your username" />
+         </children>
+      </VBox>
+      <VBox maxWidth="320.0" prefWidth="100.0">
+         <children>
+            <Label text="Password" />
+            <PasswordField fx:id="passwordField" promptText="Enter your password" />
+         </children>
+      </VBox>
       <Label fx:id="errorLabel" />
-      <Hyperlink onAction="#handleRegister" text="Don't have an account?" />
-      <Hyperlink onAction="#handleTeacherLogin" text="Are you a teacher?" />
+      <Button maxWidth="280.0" mnemonicParsing="false" onAction="#handleLogin" text="Login" />
+      <VBox alignment="CENTER" prefWidth="100.0">
+         <children>
+            <Hyperlink onAction="#handleRegister" text="Don't have an account?" />
+            <Hyperlink onAction="#handleTeacherLogin" text="Are you a teacher?" />
+         </children>
+      </VBox>
    </children>
 </VBox>
