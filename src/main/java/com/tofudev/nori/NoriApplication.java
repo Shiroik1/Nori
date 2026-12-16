@@ -19,3 +19,4 @@ public class NoriApplication extends Application {
         stage.show();
     }
 }
+
