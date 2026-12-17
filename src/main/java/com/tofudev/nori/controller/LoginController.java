@@ -4,6 +4,7 @@ import com.tofudev.nori.model.User;
 import com.tofudev.nori.model.UserRole;
 import com.tofudev.nori.service.AuthService;
 import com.tofudev.nori.util.NavigationUtil;
+import com.tofudev.nori.util.SessionManager;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -51,9 +52,14 @@ public class LoginController {
                 passwordField.clear();
                 return;
             }
-            errorLabel.setText("Login successful!");
-            System.out.println("Welcome, " + user.getDisplayName());
+            SessionManager.startSession(user);
+            switch (user.getRole()){
+                case STUDENT -> NavigationUtil.navigate("/fxml/student/studyboard.fxml");
+                case STAFF -> NavigationUtil.navigate("/fxml/admin/dashboard.fxml");
+            }
         } catch (SQLException e) {
+            errorLabel.setText(e.getMessage());
+        } catch (IOException e) {
             errorLabel.setText(e.getMessage());
         }
     }

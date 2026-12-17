@@ -3,6 +3,7 @@ module com.tofudev.nori {
     requires javafx.fxml;
     requires jdk.compiler;
     requires java.sql;
+    requires javafx.base;
 
     opens com.tofudev.nori to javafx.fxml;
     opens com.tofudev.nori.controller to javafx.fxml;
