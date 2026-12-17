@@ -17,4 +17,5 @@ check(role in ('STUDENT','STAFF')),
 check(is_system_admin = false or role = 'STAFF')
 );
 
+
 grant select, insert, update on nori.* to 'nori_app'@'localhost';
