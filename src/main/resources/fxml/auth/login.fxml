@@ -21,7 +21,7 @@
                   <Font name="System Bold" size="32.0" />
                </font>
             </Label>
-            <Label text="Sign in">
+            <Label fx:id="headingLabel" text="Sign in">
                <font>
                   <Font size="20.0" />
                </font>
@@ -44,8 +44,8 @@
       <Button maxWidth="280.0" mnemonicParsing="false" onAction="#handleLogin" text="Login" />
       <VBox alignment="CENTER" prefWidth="100.0">
          <children>
-            <Hyperlink onAction="#handleRegister" text="Don't have an account?" />
-            <Hyperlink onAction="#handleTeacherLogin" text="Are you a teacher?" />
+            <Hyperlink fx:id="registerLink" onAction="#handleRegister" text="Don't have an account?" />
+            <Hyperlink fx:id="teacherLink" onAction="#handleTeacherLogin" text="Are you a teacher?" />
          </children>
       </VBox>
    </children>

@@ -19,3 +19,9 @@ check(is_system_admin = false or role = 'STAFF')
 
 
 grant select, insert, update on nori.* to 'nori_app'@'localhost';
+
+UPDATE accounts
+SET role = 'STAFF',
+    is_system_admin = TRUE
+WHERE id = 
+    AND username = 'nori_admin';
