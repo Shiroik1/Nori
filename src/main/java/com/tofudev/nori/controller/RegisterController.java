@@ -1,6 +1,7 @@
 package com.tofudev.nori.controller;
 
 import com.tofudev.nori.service.AuthService;
+import com.tofudev.nori.util.NavigationUtil;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -35,8 +36,8 @@ public class RegisterController {
     private TextField usernameField;
 
     @FXML
-    void handleBackToLogin(ActionEvent event) {
-
+    void handleBackToLogin(ActionEvent event) throws IOException {
+        NavigationUtil.navigate("/fxml/auth/login.fxml");
     }
 
     @FXML
@@ -51,7 +52,7 @@ public class RegisterController {
             );
 
             if(success){
-                goToLogin();
+                NavigationUtil.navigate("/fxml/auth/login.fxml");
             }
             else {
                 errorLabel.setText("Registration failed.");
@@ -68,12 +69,4 @@ public class RegisterController {
             e.printStackTrace();
         }
     }
-
-    private void goToLogin() throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/auth/login.fxml"));
-        Scene scene = new Scene(loader.load());
-        Stage stage = (Stage) errorLabel.getScene().getWindow();
-        stage.setScene(scene);
-    }
-
 }

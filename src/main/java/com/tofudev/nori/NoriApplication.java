@@ -1,5 +1,6 @@
 package com.tofudev.nori;
 
+import com.tofudev.nori.util.NavigationUtil;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -11,11 +12,10 @@ public class NoriApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
 
-        FXMLLoader fxmlLoader = new FXMLLoader(NoriApplication.class.getResource("/fxml/auth/login.fxml"));
+        NavigationUtil.initialize(stage);
+        NavigationUtil.setTitle("Nori");
+        NavigationUtil.navigate("/fxml/auth/login.fxml");
 
-        Scene scene = new Scene(fxmlLoader.load());
-        stage.setScene(scene);
-        stage.setTitle("Nori");
         stage.show();
     }
 }

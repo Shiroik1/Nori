@@ -3,6 +3,7 @@ package com.tofudev.nori.controller;
 import com.tofudev.nori.model.User;
 import com.tofudev.nori.model.UserRole;
 import com.tofudev.nori.service.AuthService;
+import com.tofudev.nori.util.NavigationUtil;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -59,32 +60,26 @@ public class LoginController {
 
     @FXML
     private void handleRegister() throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/auth/register.fxml"));
-        Scene scene = new Scene(loader.load());
-        Stage stage = (Stage) errorLabel.getScene().getWindow();
-        stage.setScene(scene);
+        NavigationUtil.navigate("/fxml/auth/register.fxml");
     }
 
     @FXML
     private void handleTeacherLogin(){
-        if(expectedRole == UserRole.STUDENT){
-            expectedRole = UserRole.STAFF;
-        }
-        else {
-            expectedRole = UserRole.STUDENT;
-        }
+        expectedRole = expectedRole == UserRole.STUDENT ? UserRole.STAFF : UserRole.STUDENT;
         updateLoginMode();
     }
 
     private void updateLoginMode(){
-        if(expectedRole == UserRole.STUDENT){
-            headingLabel.setText("Teacher Sign in");
-            teacherLink.setText("Are you a student?");
-        }
-        else{
-            headingLabel.setText("Sign in");
-            teacherLink.setText("Are you a teacher?");
-        }
+        boolean isStudent = expectedRole == UserRole.STUDENT;
+
+        headingLabel.setText(
+                isStudent ? "Sign in" : "Teacher Sign in"
+        );
+
+        teacherLink.setText(
+                isStudent ? "Are you a teacher?" : "Are you a student?"
+        );
+
         registerLink.setVisible(expectedRole == UserRole.STUDENT);
         registerLink.setManaged(expectedRole == UserRole.STUDENT);
         usernameField.clear();
