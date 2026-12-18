@@ -1,11 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
-   <children>
-      <Label text="Admin-shell" />
-   </children>
-</StackPane>
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tofudev.nori.controller.admin.AdminShellController">
+    <left>
+        <VBox prefWidth="210.0" spacing="8.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+            </padding>
+            <children>
+            <VBox>
+               <children>
+                      <Label text="nori.">
+                          <font>
+                              <Font name="System Bold" size="24.0" />
+                          </font>
+                      </Label>
+                  <Label text="Administration" />
+               </children>
+            </VBox>
+                <Separator prefWidth="200.0" />
+                <Button fx:id="overviewButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleOverview" styleClass="nav-button" text="Overview" />
+                <Button fx:id="studentsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleStudents" styleClass="nav-button" text="Students" />
+                <Button fx:id="analyticsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleAnalytics" styleClass="nav-button" text="Analytics" />
+                <Button fx:id="curriculumButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleCurriculum" styleClass="nav-button" text="Curriculum" />
+                <Button fx:id="questionBankButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleQuestionBank" styleClass="nav-button" text="Question Bank" />
+                <Button fx:id="settingsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleSettings" styleClass="nav-button" text="Settings" />
+                <Region VBox.vgrow="ALWAYS" />
+                <Button fx:id="logoutButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogout" text="Log out" />
+            </children>
+        </VBox>
+    </left>
+    <center>
+        <BorderPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+            <top>
+                <HBox prefHeight="100.0" BorderPane.alignment="CENTER">
+                    <children>
+                        <Label fx:id="pageTitleLabel" styleClass="page-title" text="Page Title">
+                            <font>
+                                <Font name="System Bold" size="18.0" />
+                            </font>
+                        </Label>
+                        <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+                        <Label fx:id="usernameLabel" text="User's Displayname" />
+                    </children>
+                    <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                    </padding>
+                </HBox>
+            </top>
+            <center>
+                <StackPane fx:id="contentArea" prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+            </center>
+        </BorderPane>
+    </center>
+</BorderPane>
