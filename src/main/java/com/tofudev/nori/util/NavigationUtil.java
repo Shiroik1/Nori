@@ -37,6 +37,7 @@ public final class NavigationUtil {
         else {
             stage.getScene().setRoot(root);
         }
+        stage.sizeToScene();
     }
 
     public static void setTitle(String title){

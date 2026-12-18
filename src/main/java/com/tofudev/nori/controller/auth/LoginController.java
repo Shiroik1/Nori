@@ -51,8 +51,8 @@ public class LoginController {
             }
             SessionManager.startSession(user);
             switch (user.getRole()){
-                case STUDENT -> NavigationUtil.navigate("/fxml/student/studyboard.fxml");
-                case STAFF -> NavigationUtil.navigate("/fxml/admin/dashboard.fxml");
+                case STUDENT -> NavigationUtil.navigate("/fxml/student/student-shell.fxml");
+                case STAFF -> NavigationUtil.navigate("/fxml/admin/admin-shell.fxml");
             }
         } catch (SQLException e) {
             errorLabel.setText(e.getMessage());
