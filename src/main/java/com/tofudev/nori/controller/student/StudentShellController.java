@@ -53,13 +53,18 @@ public class StudentShellController {
     private Label usernameLabel;
 
     @FXML
+    private Button activeButton;
+
+    @FXML
     void handleFlashcards(ActionEvent event) throws IOException {
         loadPage("/fxml/student/flashcards.fxml", "Flashcards");
+        setActiveButton(flashcardsButton);
     }
 
     @FXML
     void handleLibrary(ActionEvent event) throws IOException {
         loadPage("/fxml/student/library.fxml", "Library");
+        setActiveButton(libraryButton);
     }
 
     @FXML
@@ -70,26 +75,31 @@ public class StudentShellController {
     @FXML
     void handlePractice(ActionEvent event) throws IOException {
         loadPage("/fxml/student/practice.fxml", "Practice");
+        setActiveButton(practiceButton);
     }
 
     @FXML
     void handleProgress(ActionEvent event) throws IOException {
         loadPage("/fxml/student/progress.fxml", "Progress");
+        setActiveButton(progressButton);
     }
 
     @FXML
     void handleRoadmap(ActionEvent event) throws IOException {
         loadPage("/fxml/student/roadmap.fxml", "Roadmap");
+        setActiveButton(roadmapButton);
     }
 
     @FXML
     void handleSettings(ActionEvent event) throws IOException {
         loadPage("/fxml/student/settings.fxml", "Settings");
+        setActiveButton(settingsButton);
     }
 
     @FXML
     void handleStudyboard(ActionEvent event) throws IOException {
         loadPage("/fxml/student/studyboard.fxml", "Studyboard");
+        setActiveButton(studyboardButton);
     }
 
     private void loadPage(String path, String title) throws IOException {
@@ -117,5 +127,15 @@ public class StudentShellController {
         User currentUser = SessionManager.getCurrentUser();
         usernameLabel.setText(currentUser.getDisplayName());
         loadPage("/fxml/student/studyboard.fxml", "Studyboard");
+    }
+
+    private void setActiveButton(Button button){
+        if(activeButton != null){
+            activeButton.getStyleClass().remove("nav-button-active");
+        }
+        if(!button.getStyleClass().contains("nav-button-active")){
+            button.getStyleClass().add("nav-button-active");
+        }
+        activeButton = button;
     }
 }

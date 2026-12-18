@@ -32,12 +32,15 @@ public final class NavigationUtil {
         FXMLLoader loader = new FXMLLoader(resource);
         Parent root = loader.load();
         if(stage.getScene() == null){
-            stage.setScene(new Scene(root));
+            Scene scene = new Scene(root);
+            applyStylesheets(scene);
+            stage.setScene(scene);
         }
         else {
             stage.getScene().setRoot(root);
         }
         stage.sizeToScene();
+        stage.centerOnScreen();
     }
 
     public static void setTitle(String title){
@@ -46,5 +49,15 @@ public final class NavigationUtil {
 
     public static Stage getStage(){
         return stage;
+    }
+
+    private static void applyStylesheets(Scene scene) throws IOException {
+        URL stylesheet = NavigationUtil.class.getResource("/css/main.css");
+
+        if(stylesheet == null){
+            throw new IOException("CSS stylesheet not found.");
+        }
+
+        scene.getStylesheets().add(stylesheet.toExternalForm());
     }
 }

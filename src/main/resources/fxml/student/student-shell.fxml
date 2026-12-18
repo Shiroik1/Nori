@@ -11,10 +11,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tofudev.nori.controller.student.StudentShellController">
    <left>
-      <VBox prefWidth="210.0" spacing="8.0" BorderPane.alignment="CENTER">
+      <VBox prefWidth="210.0" spacing="8.0" styleClass="sidebar" BorderPane.alignment="CENTER">
          <padding>
             <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
          </padding>
@@ -25,13 +24,13 @@
                </font>
             </Label>
             <Separator prefWidth="200.0" />
-            <Button fx:id="studyboardButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleStudyboard" text="Studyboard" />
-            <Button fx:id="roadmapButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleRoadmap" text="Roadmap" />
-            <Button fx:id="libraryButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLibrary" text="Library" />
-            <Button fx:id="flashcardsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleFlashcards" text="Flashcards" />
-            <Button fx:id="practiceButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handlePractice" text="Practice" />
-            <Button fx:id="progressButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleProgress" text="My Progress" />
-            <Button fx:id="settingsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleSettings" text="Settings" />
+            <Button fx:id="studyboardButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleStudyboard" styleClass="nav-button" text="Studyboard" />
+            <Button fx:id="roadmapButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleRoadmap" styleClass="nav-button" text="Roadmap" />
+            <Button fx:id="libraryButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLibrary" styleClass="nav-button" text="Library" />
+            <Button fx:id="flashcardsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleFlashcards" styleClass="nav-button" text="Flashcards" />
+            <Button fx:id="practiceButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handlePractice" styleClass="nav-button" text="Practice" />
+            <Button fx:id="progressButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleProgress" styleClass="nav-button" text="My Progress" />
+            <Button fx:id="settingsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleSettings" styleClass="nav-button" text="Settings" />
             <Region VBox.vgrow="ALWAYS" />
             <Button fx:id="logoutButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogout" text="Log out" />
          </children>
@@ -42,7 +41,7 @@
          <top>
             <HBox prefHeight="100.0" BorderPane.alignment="CENTER">
                <children>
-                  <Label fx:id="pageTitleLabel" text="Page Title">
+                  <Label fx:id="pageTitleLabel" styleClass="page-title" text="Page Title">
                      <font>
                         <Font name="System Bold" size="18.0" />
                      </font>
