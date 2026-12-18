@@ -36,7 +36,7 @@
                 <Button fx:id="questionBankButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleQuestionBank" styleClass="nav-button" text="Question Bank" />
                 <Button fx:id="settingsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleSettings" styleClass="nav-button" text="Settings" />
                 <Region VBox.vgrow="ALWAYS" />
-                <Button fx:id="logoutButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogout" text="Log out" />
+                <Button fx:id="logoutButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogout" styleClass="logout-button" text="Log out" />
             </children>
         </VBox>
     </left>

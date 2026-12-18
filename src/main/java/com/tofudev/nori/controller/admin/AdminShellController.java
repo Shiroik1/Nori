@@ -1,11 +1,17 @@
 package com.tofudev.nori.controller.admin;
 
 import com.tofudev.nori.controller.student.StudentShellController;
+import com.tofudev.nori.model.User;
+import com.tofudev.nori.model.UserRole;
+import com.tofudev.nori.util.NavigationUtil;
+import com.tofudev.nori.util.SessionManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 
@@ -60,8 +66,19 @@ public class AdminShellController {
     }
 
     @FXML
-    void handleLogout(ActionEvent event) {
+    void handleLogout(ActionEvent event) throws IOException {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
 
+        alert.setTitle("Logout");
+        alert.setHeaderText("Sure you wanna log out?");
+        alert.setContentText("You will be back to the login page.");
+
+        if(alert.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK){
+            return;
+        }
+
+        SessionManager.endSession();
+        NavigationUtil.navigate("/fxml/auth/login.fxml");
     }
 
     @FXML
@@ -86,6 +103,17 @@ public class AdminShellController {
     void handleStudents(ActionEvent event) throws IOException {
         loadPage("/fxml/admin/students.fxml", "Students");
         setActiveButton(studentsButton);
+    }
+
+    @FXML
+    private void initialize() throws IOException {
+        if(!SessionManager.hasRole(UserRole.STAFF)){
+            throw new IllegalStateException("Unauthorized access.");
+        }
+        User currentUser = SessionManager.getCurrentUser();
+        usernameLabel.setText(currentUser.getDisplayName());
+        loadPage("/fxml/admin/dashboard.fxml", "Dashboard Overview");
+        setActiveButton(overviewButton);
     }
 
     private void loadPage(String path, String title) throws IOException {

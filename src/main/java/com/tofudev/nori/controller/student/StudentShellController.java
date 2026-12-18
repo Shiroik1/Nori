@@ -7,15 +7,15 @@ import com.tofudev.nori.util.SessionManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
 import javafx.scene.Parent;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.ResourceBundle;
 
 public class StudentShellController {
 
@@ -69,7 +69,18 @@ public class StudentShellController {
 
     @FXML
     void handleLogout(ActionEvent event) throws IOException {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
 
+        alert.setTitle("Logout");
+        alert.setHeaderText("Sure you wanna log out?");
+        alert.setContentText("You will be back to the login page.");
+
+        if(alert.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK){
+            return;
+        }
+
+        SessionManager.endSession();
+        NavigationUtil.navigate("/fxml/auth/login.fxml");
     }
 
     @FXML
@@ -127,6 +138,7 @@ public class StudentShellController {
         User currentUser = SessionManager.getCurrentUser();
         usernameLabel.setText(currentUser.getDisplayName());
         loadPage("/fxml/student/studyboard.fxml", "Studyboard");
+        setActiveButton(studyboardButton);
     }
 
     private void setActiveButton(Button button){

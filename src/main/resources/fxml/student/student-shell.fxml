@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tofudev.nori.controller.admin.AdminShellController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tofudev.nori.controller.student.StudentShellController">
    <left>
       <VBox prefWidth="210.0" spacing="8.0" styleClass="sidebar" BorderPane.alignment="CENTER">
          <padding>
@@ -32,7 +32,7 @@
             <Button fx:id="progressButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleProgress" styleClass="nav-button" text="My Progress" />
             <Button fx:id="settingsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleSettings" styleClass="nav-button" text="Settings" />
             <Region VBox.vgrow="ALWAYS" />
-            <Button fx:id="logoutButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogout" text="Log out" />
+            <Button fx:id="logoutButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogout" styleClass="logout-button" text="Log out" />
          </children>
       </VBox>
    </left>

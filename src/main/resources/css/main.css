@@ -28,4 +28,22 @@
     -fx-background-color: #E4F1E9;
     -fx-text-fill: #27775D;
     -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.logout-button{
+    -fx-background-color: transparent;
+    -fx-text-fill: #94A3B8;
+    -fx-background-radius: 8px;
+    -fx-padding: 10 16;
+    -fx-alignment: center-left;
+    -fx-cursor: hand;
+}
+.logout-button:hover{
+    -fx-background-color: #FEF2F2;
+    -fx-text-fill: #DC2626;
+}
+.logout-button:pressed{
+    -fx-background-color: #FEE2E2;
+    -fx-text-fill: #B91C1C;
 }
