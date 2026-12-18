@@ -1,11 +1,60 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
 
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
-    <children>
-        <Label text="Student-shell" />
-    </children>
-</StackPane>
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tofudev.nori.controller.student.StudentShellController">
+   <left>
+      <VBox prefWidth="210.0" spacing="8.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+         </padding>
+         <children>
+            <Label text="nori.">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+            </Label>
+            <Separator prefWidth="200.0" />
+            <Button fx:id="studyboardButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleStudyboard" text="Studyboard" />
+            <Button fx:id="roadmapButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleRoadmap" text="Roadmap" />
+            <Button fx:id="libraryButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLibrary" text="Library" />
+            <Button fx:id="flashcardsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleFlashcards" text="Flashcards" />
+            <Button fx:id="practiceButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handlePractice" text="Practice" />
+            <Button fx:id="progressButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleProgress" text="My Progress" />
+            <Button fx:id="settingsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleSettings" text="Settings" />
+            <Region VBox.vgrow="ALWAYS" />
+            <Button fx:id="logoutButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogout" text="Log out" />
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <BorderPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <top>
+            <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+               <children>
+                  <Label fx:id="pageTitleLabel" text="Page Title">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+                  <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+                  <Label fx:id="usernameLabel" text="User's Displayname" />
+               </children>
+            </HBox>
+         </top>
+         <center>
+            <StackPane fx:id="contentArea" prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+         </center>
+      </BorderPane>
+   </center>
+</BorderPane>
