@@ -6,7 +6,7 @@ module com.tofudev.nori {
     requires javafx.base;
 
     opens com.tofudev.nori to javafx.fxml;
-    opens com.tofudev.nori.controller to javafx.fxml;
 
     exports com.tofudev.nori;
+    opens com.tofudev.nori.controller.auth to javafx.fxml;
 }
