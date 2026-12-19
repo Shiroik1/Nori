@@ -1,23 +1,25 @@
 package com.tofudev.nori.controller.student;
 
 import com.tofudev.nori.model.*;
+import com.tofudev.nori.service.CourseRecommendationService;
 import com.tofudev.nori.service.OnboardingService;
+import com.tofudev.nori.util.NavigationUtil;
+import com.tofudev.nori.util.SessionManager;
+import javafx.application.Platform;
+import javafx.beans.InvalidationListener;
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.Hyperlink;
-import javafx.scene.control.Label;
-import javafx.scene.control.ProgressBar;
-import javafx.scene.control.RadioButton;
-import javafx.scene.control.Spinner;
-import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.*;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Window;
+import javafx.stage.WindowEvent;
 
+import java.io.IOException;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 
 public class OnboardingController {
@@ -25,9 +27,17 @@ public class OnboardingController {
     private int currentStep = 1;
     private static final int TOTAL_STEPS = 7;
     private List<VBox> cards;
+    private static final ZoneId NORI_ZONE = ZoneId.of("Asia/Yangon");
 
     private StudentProfile profile;
     private final OnboardingService onboardingService = new OnboardingService();
+    private final CourseRecommendationService recommendationService = new CourseRecommendationService();
+
+    private boolean hasUnsavedChanges = false;
+    private Window onboardingWindow;
+    private final EventHandler<WindowEvent> closeHandler = this::handleCloseRequest;
+
+    private Course recommendedCourse;
 
     @FXML
     private Button backButton;
@@ -45,13 +55,10 @@ public class OnboardingController {
     private Button continueButton;
 
     @FXML
-    private ComboBox<?> courseSelectionBox;
+    private ComboBox<Course> courseSelectionBox;
 
     @FXML
-    private Label courseWarningLabel;
-
-    @FXML
-    private Spinner<?> dailyGoalSpinner;
+    private Spinner<Integer> dailyGoalSpinner;
 
     @FXML
     private Label errorLabel;
@@ -63,7 +70,7 @@ public class OnboardingController {
     private VBox examDetailCard;
 
     @FXML
-    private ComboBox<?> examLevelBox;
+    private ComboBox<String> examLevelBox;
 
     @FXML
     private RadioButton examNoRadio;
@@ -150,10 +157,7 @@ public class OnboardingController {
     private Label recommendedCourseLabel;
 
     @FXML
-    private Spinner<?> revisionWeeksSpinner;
-
-    @FXML
-    private Hyperlink skipLink;
+    private Spinner<Integer> revisionWeeksSpinner;
 
     @FXML
     private Label stepLabel;
@@ -180,7 +184,7 @@ public class OnboardingController {
     private RadioButton workRadio;
 
     @FXML
-    private void initialize(){
+    private void initialize() throws SQLException {
         neverStudiedRadio.setUserData(JapaneseExperience.NEVER);
         studiedLittleRadio.setUserData(JapaneseExperience.BASICS);
         studiedN5Radio.setUserData(JapaneseExperience.N5);
@@ -207,6 +211,8 @@ public class OnboardingController {
         examYesRadio.setUserData(true);
         examNoRadio.setUserData(false);
 
+        examLevelBox.getItems().setAll("N5","N4","N3","N2","N1");
+
         cards = List.of(
                 experienceCard,
                 kanaCard,
@@ -216,12 +222,52 @@ public class OnboardingController {
                 examDetailCard,
                 recommendationCard
         );
-        showStep(1);
+
+        dailyGoalSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(10,240,30,5));
+        revisionWeeksSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 12, 4, 1));
+
+        if(!SessionManager.hasRole(UserRole.STUDENT)){
+            throw new IllegalStateException("Student authentication is required.");
+        }
+        long studentId = SessionManager.getCurrentUser().getId();
+
+        try{
+            profile = onboardingService.getOrCreateProfile(studentId);
+            restoreAnswers();
+
+            int savedStep = profile.getOnboardingStep();
+
+            if(savedStep < 1 || savedStep > TOTAL_STEPS){
+                savedStep = 1;
+            }
+
+            if(savedStep == TOTAL_STEPS){
+                restoreRecommendations();
+            }
+
+            showStep(savedStep);
+
+            setupChangeListeners();
+            setupCloseHandler();
+            hasUnsavedChanges = false;
+        }
+        catch (SQLException e) {
+            errorLabel.setText("Unable to load your student profile.");
+            continueButton.setDisable(true);
+            backButton.setDisable(true);
+            e.printStackTrace();
+
+        } catch (IllegalStateException e) {
+            errorLabel.setText(e.getMessage());
+            continueButton.setDisable(true);
+            backButton.setDisable(true);
+        }
+
     }
 
     @FXML
     void handleBack(ActionEvent event) {
-        if(currentStep <= 1){
+        if(currentStep <= 1 || profile == null){
             return;
         }
 
@@ -230,43 +276,48 @@ public class OnboardingController {
         if(currentStep == 3 && profile.getExperience() == JapaneseExperience.NEVER){
             previousStep = 1;
         }
+
         if(currentStep == 7 && examNoRadio.isSelected()){
             previousStep = 5;
         }
 
-        showStep(previousStep);
+        collectCurrentAnswers();
+        saveAndShow(previousStep);
     }
 
     @FXML
     void handleContinue(ActionEvent event) {
-        int previousSavedStep = profile.getOnboardingStep();
+        if(profile == null){
+            return;
+        }
+
+        if(profile.isOnboardingCompleted()){
+            openStudentShell();
+            return;
+        }
+
         try{
             validateCurrentStep();
+
+            if(currentStep == TOTAL_STEPS && !confirmCourseOverride()){
+                return;
+            }
+
             collectCurrentAnswers();
+
             if(currentStep == TOTAL_STEPS){
+                finishOnboarding();
                 return;
             }
 
             int nextStep = determineNextStep();
-            profile.setOnboardingStep(nextStep);
-
-            boolean success = onboardingService.saveProfile(profile);
-            if(success){
-                showStep(nextStep);
+            if(nextStep == TOTAL_STEPS){
+                prepareRecommendation();
             }
-            else{
-                profile.setOnboardingStep(previousSavedStep);
-                errorLabel.setText("Unable to save your progress.");
-            }
+            saveAndShow(nextStep);
         }
-        catch (IllegalArgumentException e){
-            profile.setOnboardingStep(previousSavedStep);
+        catch (IllegalArgumentException | SQLException e){
             errorLabel.setText(e.getMessage());
-        }
-        catch (SQLException e){
-            profile.setOnboardingStep(previousSavedStep);
-            errorLabel.setText("Unable to save your progress. Please try again.");
-            e.printStackTrace();
         }
     }
 
@@ -327,9 +378,9 @@ public class OnboardingController {
                 }
              }
              case 6 -> {
-                String examLevel = (String) examLevelBox.getValue();
+                String examLevel = examLevelBox.getValue();
                 LocalDate examDate = examDatePicker.getValue();
-                Integer revisionWeeks = (Integer) revisionWeeksSpinner.getValue();
+                Integer revisionWeeks = revisionWeeksSpinner.getValue();
 
                 if(examLevel == null){
                     throw new IllegalArgumentException("Please select your target level.");
@@ -337,7 +388,7 @@ public class OnboardingController {
                 if(examDate == null){
                     throw new IllegalArgumentException("Please select your exam date.");
                 }
-                if(!examDate.isAfter(LocalDate.now())){
+                if(examDate.isBefore(LocalDate.now(NORI_ZONE))){
                     throw new IllegalArgumentException("Exam date must be in the future.");
                 }
                 if(revisionWeeks == null || revisionWeeks < 1 || revisionWeeks > 12){
@@ -345,14 +396,14 @@ public class OnboardingController {
                 }
              }
              case 7 -> {
-                 Course selectedCourse = (Course) courseSelectionBox.getValue();
-                 Integer dailyGoal = (Integer) dailyGoalSpinner.getValue();
+                 Course selectedCourse = courseSelectionBox.getValue();
+                 Integer dailyGoal = dailyGoalSpinner.getValue();
 
                  if(selectedCourse == null){
                      throw new IllegalArgumentException("Please select your starting course.");
                  }
-                 if(dailyGoal == null || dailyGoal <= 0){
-                     throw new IllegalArgumentException("Please select a valid study goal.");
+                 if(dailyGoal == null || dailyGoal < 10 || dailyGoal > 240){
+                     throw new IllegalArgumentException("Daily study goal must be between 10 and 240 minutes.");
                  }
              }
 
@@ -362,39 +413,77 @@ public class OnboardingController {
     private void collectCurrentAnswers(){
         switch (currentStep){
             case 1 -> {
-                JapaneseExperience experience = (JapaneseExperience) experienceGroup.getSelectedToggle().getUserData();
+                JapaneseExperience experience = (JapaneseExperience) getSelectedValue(experienceGroup);
                 profile.setExperience(experience);
+                if(experience == JapaneseExperience.NEVER){
+                    profile.setKanaKnowledge(KanaKnowledge.NEITHER);
+                    kanaNoneRadio.setSelected(true);
+                }
             }
             case 2 -> {
-                KanaKnowledge kanaKnowledge = (KanaKnowledge) kanaGroup.getSelectedToggle().getUserData();
+                KanaKnowledge kanaKnowledge = (KanaKnowledge) getSelectedValue(kanaGroup);
                 profile.setKanaKnowledge(kanaKnowledge);
             }
             case 3 -> {
-                LearningGoal learningGoal = (LearningGoal) learningGoalGroup.getSelectedToggle().getUserData();
+                LearningGoal learningGoal = (LearningGoal) getSelectedValue(learningGoalGroup);
                 profile.setLearningGoal(learningGoal);
             }
             case 4 -> {
-                Integer availableMinutes = (Integer) studyHabitGroup.getSelectedToggle().getUserData();
+                Integer availableMinutes = (Integer) getSelectedValue(studyHabitGroup);
                 profile.setAvailableMinutes(availableMinutes);
             }
             case 5 -> {
-                if(examNoRadio.isSelected()){
-                    profile.setExamLevel(null);
-                    profile.setExamDate(null);
-                    profile.setRevisionWeeks(4);
+                if(examTargetGroup.getSelectedToggle() != null){
+                    Boolean hasExamTarget = (Boolean) examTargetGroup.getSelectedToggle().getUserData();
+
+                    profile.setHasExamTarget(hasExamTarget);
+
+                    if(!hasExamTarget){
+                        profile.setExamLevel(null);
+                        profile.setExamDate(null);
+                        profile.setRevisionWeeks(4);
+                    }
                 }
             }
             case 6 -> {
-                profile.setExamLevel((String) examLevelBox.getValue());
+                profile.setExamLevel(examLevelBox.getValue());
                 profile.setExamDate(examDatePicker.getValue());
-                profile.setRevisionWeeks((Integer) revisionWeeksSpinner.getValue());
+                profile.setRevisionWeeks(revisionWeeksSpinner.getValue());
             }
             case 7 -> {
-                Course selectedCourse = (Course) courseSelectionBox.getValue();
-                profile.setSelectedCourseId(selectedCourse.getId());
-                profile.setDailyGoalMinutes((Integer) dailyGoalSpinner.getValue());
+                Course selectedCourse = courseSelectionBox.getValue();
+                if(selectedCourse != null){
+                    profile.setSelectedCourseId(selectedCourse.getId());
+                }
+                profile.setDailyGoalMinutes(dailyGoalSpinner.getValue());
             }
         }
+    }
+
+    private void saveAndShow(int targetStep){
+        int previousSavedStep = profile.getOnboardingStep();
+
+        try{
+            profile.setOnboardingStep(targetStep);
+            if(!onboardingService.saveDraft(profile)){
+                profile.setOnboardingStep(previousSavedStep);
+                errorLabel.setText("Unable to save your progress.");
+                return;
+            }
+        }
+        catch (SQLException e){
+            profile.setOnboardingStep(previousSavedStep);
+            errorLabel.setText("Unable to save your progress. Please try again.");
+            e.printStackTrace();
+            return;
+        }
+        catch (IllegalArgumentException | IllegalStateException e){
+            profile.setOnboardingStep(previousSavedStep);
+            errorLabel.setText(e.getMessage());
+            return;
+        }
+        showStep(targetStep);
+        hasUnsavedChanges = false;
     }
 
     private int determineNextStep(){
@@ -404,8 +493,233 @@ public class OnboardingController {
         if(currentStep == 5 && examNoRadio.isSelected()){
             return 7;
         }
-        return currentStep;
+        return currentStep + 1;
     }
 
+    private void loadSelectableCourses() throws SQLException{
+        List<Course> courses = onboardingService.getSelectableCourses();
+        courseSelectionBox.getItems().setAll(courses);
+    }
+
+    private void prepareRecommendation() throws SQLException{
+        recommendedCourse = recommendationService.recommendCourse(profile);
+        if(recommendedCourse == null){
+            throw new IllegalStateException("Unable to generate a course recommendation.");
+        }
+
+        profile.setRecommendedCourseId(recommendedCourse.getId());
+
+        recommendedCourseLabel.setText(recommendedCourse.getTitle());
+        recommendationReasonLabel.setText(recommendationService.getRecommendationReason(profile));
+
+        int recommendedGoal = profile.getAvailableMinutes();
+        recommendationGoalLabel.setText(recommendedGoal + " minutes per day");
+
+        loadSelectableCourses();
+
+        Course selectedCourse = findSelectableCourse(profile.getSelectedCourseId());
+
+        if(selectedCourse == null){
+            selectedCourse = findSelectableCourse(recommendedCourse.getId());
+        }
+
+        if(selectedCourse == null){
+            throw new IllegalStateException("Recommended course is not selectable");
+        }
+
+        courseSelectionBox.setValue(selectedCourse);
+        Integer dailyGoal = profile.getDailyGoalMinutes();
+
+        if(dailyGoal == null){
+            dailyGoal = recommendedGoal;
+        }
+
+        dailyGoalSpinner.getValueFactory().setValue(dailyGoal);
+        profile.setSelectedCourseId(selectedCourse.getId());
+        profile.setDailyGoalMinutes(dailyGoal);
+    }
+
+    private boolean confirmCourseOverride(){
+        Course selectedCourse = courseSelectionBox.getValue();
+
+        if(recommendedCourse == null || selectedCourse == null){
+            throw new IllegalStateException("Course information is unavailable.");
+        }
+
+        boolean needsWarning = "FUNDAMENTALS".equals(recommendedCourse.getCode()) && "N5".equals(selectedCourse.getCode());
+
+        if(!needsWarning){
+            return true;
+        }
+
+        ButtonType proceedButton = new ButtonType("Start N5", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelButton = new ButtonType("Choose Another Course", ButtonBar.ButtonData.CANCEL_CLOSE);
+
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+
+        alert.setTitle("Course Selection");
+        alert.setHeaderText("Are you ready to start N5?");
+        alert.setContentText(
+                "N5 assumes you can read hiragana and katakana. " +
+                        "Starting here without sufficient knowledge " +
+                        "may make learning more difficult."
+        );
+
+        alert.getButtonTypes().setAll(proceedButton, cancelButton);
+
+        return alert.showAndWait().orElse(cancelButton) == proceedButton;
+    }
+
+    private void restoreToggle(ToggleGroup group, Object value){
+        group.selectToggle(null);
+
+        if(value == null){
+            return;
+        }
+
+        for(Toggle toggle: group.getToggles()){
+            if(value.equals(toggle.getUserData())){
+                group.selectToggle(toggle);
+                return;
+            }
+        }
+    }
+
+    private void restoreAnswers(){
+        restoreToggle(experienceGroup, profile.getExperience());
+        restoreToggle(kanaGroup, profile.getKanaKnowledge());
+        restoreToggle(learningGoalGroup, profile.getLearningGoal());
+        restoreToggle(studyHabitGroup, profile.getAvailableMinutes());
+        restoreToggle(examTargetGroup, profile.getHasExamTarget());
+        examLevelBox.setValue(profile.getExamLevel());
+        examDatePicker.setValue(profile.getExamDate());
+        revisionWeeksSpinner.getValueFactory().setValue(profile.getRevisionWeeks());
+    }
+
+    private Course findSelectableCourse(Long courseId){
+        if(courseId == null){
+            return null;
+        }
+
+        for(Course course: courseSelectionBox.getItems()){
+            if(course.getId() == courseId.longValue()){
+                return course;
+            }
+        }
+
+        return null;
+    }
+
+    private void restoreRecommendations() throws SQLException{
+        loadSelectableCourses();
+
+        recommendedCourse = findSelectableCourse(profile.getRecommendedCourseId());
+
+        if(recommendedCourse == null){
+            throw new IllegalStateException("Saved recommended course is unavailable.");
+        }
+
+        recommendedCourseLabel.setText(recommendedCourse.getTitle());
+        recommendationReasonLabel.setText(recommendationService.getRecommendationReason(profile));
+        int recommendedGoal = profile.getAvailableMinutes();
+
+        recommendationGoalLabel.setText(recommendedGoal + " minute per day");
+
+        Course selectedCourse = findSelectableCourse(profile.getSelectedCourseId());
+
+        if(selectedCourse == null){
+            selectedCourse = recommendedCourse;
+        }
+
+        courseSelectionBox.setValue(selectedCourse);
+        Integer dailyGoal = profile.getDailyGoalMinutes();
+        if(dailyGoal == null){
+            dailyGoal = recommendedGoal;
+        }
+        dailyGoalSpinner.getValueFactory().setValue(dailyGoal);
+    }
+
+    private Object getSelectedValue(ToggleGroup group){
+        Toggle selected = group.getSelectedToggle();
+        return selected == null ? null : selected.getUserData();
+    }
+
+    private void setupChangeListeners(){
+        InvalidationListener listener = observable -> hasUnsavedChanges = true;
+
+        experienceGroup.selectedToggleProperty().addListener(listener);
+        kanaGroup.selectedToggleProperty().addListener(listener);
+        learningGoalGroup.selectedToggleProperty().addListener(listener);
+        studyHabitGroup.selectedToggleProperty().addListener(listener);
+        examTargetGroup.selectedToggleProperty().addListener(listener);
+
+        examLevelBox.valueProperty().addListener(listener);
+        examDatePicker.valueProperty().addListener(listener);
+        revisionWeeksSpinner.valueProperty().addListener(listener);
+
+        courseSelectionBox.valueProperty().addListener(listener);
+        dailyGoalSpinner.valueProperty().addListener(listener);
+    }
+
+    private void handleCloseRequest(WindowEvent event){
+        if(!hasUnsavedChanges){
+            return;
+        }
+
+        ButtonType discardButton = new ButtonType("Discard Changes", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelButton = new ButtonType("Keep Studying", ButtonBar.ButtonData.CANCEL_CLOSE);
+
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+
+        alert.initOwner(onboardingWindow);
+        alert.setTitle("Unsaved Changes");
+        alert.setHeaderText("Your latest answers have not been saved.");
+        alert.setContentText("Your previously saved onboarding progress will be retained." +
+                "Are your sure you want to exit?");
+
+        alert.getButtonTypes().setAll(discardButton, cancelButton);
+
+        ButtonType result = alert.showAndWait().orElse(cancelButton);
+
+        if(result != discardButton){
+            event.consume();
+        }
+    }
+
+    private void setupCloseHandler(){
+        Platform.runLater(() -> {
+            onboardingWindow = continueButton.getScene().getWindow();
+            onboardingWindow.addEventHandler(WindowEvent.WINDOW_CLOSE_REQUEST, closeHandler);
+        });
+    }
+
+    private void removeCloseHandler(){
+        if(onboardingWindow != null){
+            onboardingWindow.removeEventHandler(WindowEvent.WINDOW_CLOSE_REQUEST, closeHandler);
+        }
+    }
+
+    private void finishOnboarding() throws SQLException{
+        boolean success = onboardingService.completeOnboarding(profile);
+
+        if(!success){
+            errorLabel.setText("Unable to complete onboarding. Please try again.");
+            return;
+        }
+
+        hasUnsavedChanges = false;
+        openStudentShell();
+    }
+
+    private void openStudentShell(){
+        try{
+            NavigationUtil.navigate("/fxml/student/student-shell.fxml");
+            removeCloseHandler();
+        } catch (IOException e) {
+            errorLabel.setText("Onboarding is complete, but the Studyboard could not be opened.");
+            continueButton.setText("Open Studyboard");
+            e.printStackTrace();
+        }
+    }
 
 }

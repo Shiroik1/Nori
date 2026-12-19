@@ -51,6 +51,7 @@ public class StudentProfileDAO {
                 learning_goal = ?,
                 available_minutes = ?,
                 daily_goal_minutes = ?,
+                has_exam_target = ?,
                 exam_level = ?,
                 exam_date = ?,
                 revision_weeks = ?,
@@ -75,21 +76,22 @@ public class StudentProfileDAO {
             stmt.setObject(5, profile.getDailyGoalMinutes(), Types.INTEGER);
 
             // Exam preferences
-            stmt.setString(6, profile.getExamLevel());
-            stmt.setObject(7, profile.getExamDate(), Types.DATE);
-            stmt.setInt(8, profile.getRevisionWeeks());
+            stmt.setObject(6, profile.getHasExamTarget());
+            stmt.setString(7, profile.getExamLevel());
+            stmt.setObject(8, profile.getExamDate(), Types.DATE);
+            stmt.setInt(9, profile.getRevisionWeeks());
 
             // Course selection
-            stmt.setObject(9, profile.getRecommendedCourseId(), Types.BIGINT);
-            stmt.setObject(10, profile.getSelectedCourseId(), Types.BIGINT);
+            stmt.setObject(10, profile.getRecommendedCourseId(), Types.BIGINT);
+            stmt.setObject(11, profile.getSelectedCourseId(), Types.BIGINT);
 
             // Onboarding progress
-            stmt.setString(11, enumToString(profile.getOnboardingMode()));
-            stmt.setInt(12, profile.getOnboardingStep());
-            stmt.setBoolean(13, profile.isOnboardingCompleted());
+            stmt.setString(12, enumToString(profile.getOnboardingMode()));
+            stmt.setInt(13, profile.getOnboardingStep());
+            stmt.setBoolean(14, profile.isOnboardingCompleted());
 
             // WHERE condition
-            stmt.setLong(14, profile.getStudentId());
+            stmt.setLong(15, profile.getStudentId());
 
             return stmt.executeUpdate() == 1;
         }
@@ -109,6 +111,7 @@ public class StudentProfileDAO {
 
         Integer availableMinutes = rs.getObject("available_minutes", Integer.class);
         Integer dailyGoalMinutes = rs.getObject("daily_goal_minutes", Integer.class);
+        Boolean hasExamTarget = rs.getObject("has_exam_target", Boolean.class);
         String examLevel = rs.getString("exam_level");
         LocalDate examDate = rs.getObject("exam_date", LocalDate.class);
         int revisionWeeks = rs.getInt("revision_weeks");
@@ -127,6 +130,7 @@ public class StudentProfileDAO {
                 learningGoal,
                 availableMinutes,
                 dailyGoalMinutes,
+                hasExamTarget,
                 examLevel,
                 examDate,
                 revisionWeeks,

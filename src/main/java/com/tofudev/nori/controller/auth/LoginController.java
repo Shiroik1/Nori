@@ -3,6 +3,7 @@ package com.tofudev.nori.controller.auth;
 import com.tofudev.nori.model.User;
 import com.tofudev.nori.model.UserRole;
 import com.tofudev.nori.service.AuthService;
+import com.tofudev.nori.service.OnboardingService;
 import com.tofudev.nori.util.NavigationUtil;
 import com.tofudev.nori.util.SessionManager;
 import javafx.fxml.FXML;
@@ -17,6 +18,7 @@ import java.sql.SQLException;
 public class LoginController {
 
     private final AuthService authService = new AuthService();
+    private final OnboardingService onboardingService = new OnboardingService();
     private UserRole expectedRole = UserRole.STUDENT;
 
     @FXML
@@ -51,7 +53,16 @@ public class LoginController {
             }
             SessionManager.startSession(user);
             switch (user.getRole()){
-                case STUDENT -> NavigationUtil.navigate("/fxml/student/student-shell.fxml");
+                case STUDENT -> {
+                    boolean completed = onboardingService.isComplete(user.getId());
+
+                    if(completed){
+                        NavigationUtil.navigate("/fxml/student/student-shell.fxml");
+                    }
+                    else{
+                        NavigationUtil.navigate("/fxml/student/onboarding.fxml");
+                    }
+                }
                 case STAFF -> NavigationUtil.navigate("/fxml/admin/admin-shell.fxml");
             }
         } catch (SQLException e) {

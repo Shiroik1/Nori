@@ -28,4 +28,9 @@ public class Course {
     public boolean isSelectable() {
         return selectable;
     }
+
+    @Override
+    public String toString(){
+        return title;
+    }
 }

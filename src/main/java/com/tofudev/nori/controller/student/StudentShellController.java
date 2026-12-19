@@ -2,6 +2,7 @@ package com.tofudev.nori.controller.student;
 
 import com.tofudev.nori.model.User;
 import com.tofudev.nori.model.UserRole;
+import com.tofudev.nori.service.OnboardingService;
 import com.tofudev.nori.util.NavigationUtil;
 import com.tofudev.nori.util.SessionManager;
 import javafx.event.ActionEvent;
@@ -16,8 +17,11 @@ import javafx.scene.layout.StackPane;
 
 import java.io.IOException;
 import java.net.URL;
+import java.sql.SQLException;
 
 public class StudentShellController {
+
+    private final OnboardingService onboardingService = new OnboardingService();
 
     @FXML
     private StackPane contentArea;
@@ -132,13 +136,20 @@ public class StudentShellController {
 
     @FXML
     private void initialize() throws IOException {
-        if(!SessionManager.hasRole(UserRole.STUDENT)){
-            throw new IllegalStateException("Unauthorized access.");
+        try{
+            if (!canAccessStudentShell()) {
+                throw new IllegalStateException(
+                        "Student authentication and completed onboarding are required."
+                );
+            }
+
+            usernameLabel.setText(SessionManager.getCurrentUser().getDisplayName());
+            loadPage("/fxml/student/studyboard.fxml", "Studyboard");
+            setActiveButton(studyboardButton);
         }
-        User currentUser = SessionManager.getCurrentUser();
-        usernameLabel.setText(currentUser.getDisplayName());
-        loadPage("/fxml/student/studyboard.fxml", "Studyboard");
-        setActiveButton(studyboardButton);
+        catch (SQLException e){
+            throw new IllegalStateException("Unable to verify onboarding status.", e);
+        }
     }
 
     private void setActiveButton(Button button){
@@ -149,5 +160,14 @@ public class StudentShellController {
             button.getStyleClass().add("nav-button-active");
         }
         activeButton = button;
+    }
+
+    private boolean canAccessStudentShell() throws SQLException{
+        if(!SessionManager.hasRole(UserRole.STUDENT)){
+            return false;
+        }
+
+        long studentId = SessionManager.getCurrentUser().getId();
+        return onboardingService.isComplete(studentId);
     }
 }

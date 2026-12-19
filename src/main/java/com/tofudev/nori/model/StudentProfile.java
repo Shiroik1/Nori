@@ -9,6 +9,7 @@ public class StudentProfile {
     private LearningGoal learningGoal;
     private Integer availableMinutes;
     private Integer dailyGoalMinutes;
+    private Boolean hasExamTarget;
     private String examLevel;
     private LocalDate examDate;
     private int revisionWeeks;
@@ -18,13 +19,14 @@ public class StudentProfile {
     private int onboardingStep;
     private boolean onboardingCompleted;
 
-    public StudentProfile(long studentId, JapaneseExperience experience, KanaKnowledge kanaKnowledge, LearningGoal learningGoal, Integer availableMinutes, Integer dailyGoalMinutes, String examLevel, LocalDate examDate, int revisionWeeks, Long recommendedCourseId, Long selectedCourseId, OnboardingMode onboardingMode, int onboardingStep, boolean onboardingCompleted) {
+    public StudentProfile(long studentId, JapaneseExperience experience, KanaKnowledge kanaKnowledge, LearningGoal learningGoal, Integer availableMinutes, Integer dailyGoalMinutes, Boolean hasExamTarget, String examLevel, LocalDate examDate, int revisionWeeks, Long recommendedCourseId, Long selectedCourseId, OnboardingMode onboardingMode, int onboardingStep, boolean onboardingCompleted) {
         this.studentId = studentId;
         this.experience = experience;
         this.kanaKnowledge = kanaKnowledge;
         this.learningGoal = learningGoal;
         this.availableMinutes = availableMinutes;
         this.dailyGoalMinutes = dailyGoalMinutes;
+        this.hasExamTarget = hasExamTarget;
         this.examLevel = examLevel;
         this.examDate = examDate;
         this.revisionWeeks = revisionWeeks;
@@ -57,6 +59,14 @@ public class StudentProfile {
 
     public Integer getDailyGoalMinutes() {
         return dailyGoalMinutes;
+    }
+
+    public Boolean getHasExamTarget() {
+        return hasExamTarget;
+    }
+
+    public void setHasExamTarget(Boolean hasExamTarget) {
+        this.hasExamTarget = hasExamTarget;
     }
 
     public LocalDate getExamDate() {
@@ -131,7 +141,9 @@ public class StudentProfile {
         this.selectedCourseId = selectedCourseId;
     }
 
-
+    public void setRecommendedCourseId(Long recommendedCourseId) {
+        this.recommendedCourseId = recommendedCourseId;
+    }
 
     public void setOnboardingStep(int onboardingStep) {
         this.onboardingStep = onboardingStep;
