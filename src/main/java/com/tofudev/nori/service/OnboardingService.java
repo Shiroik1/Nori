@@ -1,6 +1,7 @@
 package com.tofudev.nori.service;
 
 import com.tofudev.nori.dao.CourseDAO;
+import com.tofudev.nori.dao.StudentProfileDAO;
 import com.tofudev.nori.model.Course;
 import com.tofudev.nori.model.JapaneseExperience;
 import com.tofudev.nori.model.KanaKnowledge;
@@ -8,8 +9,9 @@ import com.tofudev.nori.model.StudentProfile;
 
 import java.sql.SQLException;
 
-public class CourseRecommendationService {
+public class OnboardingService {
     private final CourseDAO courseDAO = new CourseDAO();
+    private final StudentProfileDAO studentProfileDAO = new StudentProfileDAO();
 
     public Course recommendCourse(StudentProfile profile) throws SQLException {
         JapaneseExperience experience = profile.getExperience();
@@ -72,5 +74,9 @@ public class CourseRecommendationService {
         }
 
         return availableMinutes;
+    }
+
+    public boolean saveProfile(StudentProfile profile) throws SQLException {
+        return studentProfileDAO.save(profile);
     }
 }

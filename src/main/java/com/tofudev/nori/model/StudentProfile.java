@@ -90,4 +90,54 @@ public class StudentProfile {
     public String getExamLevel() {
         return examLevel;
     }
+
+    public void setStudentId(long studentId) {
+        this.studentId = studentId;
+    }
+
+    public void setExperience(JapaneseExperience experience) {
+        this.experience = experience;
+    }
+
+    public void setKanaKnowledge(KanaKnowledge kanaKnowledge) {
+        this.kanaKnowledge = kanaKnowledge;
+    }
+
+    public void setLearningGoal(LearningGoal learningGoal) {
+        this.learningGoal = learningGoal;
+    }
+
+    public void setAvailableMinutes(Integer availableMinutes) {
+        this.availableMinutes = availableMinutes;
+    }
+
+    public void setDailyGoalMinutes(Integer dailyGoalMinutes) {
+        this.dailyGoalMinutes = dailyGoalMinutes;
+    }
+
+    public void setExamLevel(String examLevel) {
+        this.examLevel = examLevel;
+    }
+
+    public void setExamDate(LocalDate examDate) {
+        this.examDate = examDate;
+    }
+
+    public void setRevisionWeeks(int revisionWeeks) {
+        this.revisionWeeks = revisionWeeks;
+    }
+
+    public void setSelectedCourseId(Long selectedCourseId) {
+        this.selectedCourseId = selectedCourseId;
+    }
+
+
+
+    public void setOnboardingStep(int onboardingStep) {
+        this.onboardingStep = onboardingStep;
+    }
+
+    public void setOnboardingCompleted(boolean onboardingCompleted) {
+        this.onboardingCompleted = onboardingCompleted;
+    }
 }

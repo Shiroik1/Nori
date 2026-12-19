@@ -1,49 +1,357 @@
-.root{
-    -fx-background-color: #F7F8F5;
+/* Nori â€” Matcha & Washi
+   Single shared JavaFX stylesheet (main.css)
+   Theme tokens are defined once and inherited by the scene.
+   Onboarding-specific selectors are scoped to onboarding-root.
+*/
+
+/* =========================
+   THEME & TYPOGRAPHY
+   ========================= */
+
+.root {
+    -nori-primary: #27775D;
+    -nori-primary-hover: #205F49;
+    -nori-primary-pressed: #194D3C;
+    -nori-primary-soft: #E4F1E9;
+    -nori-primary-border: #A8CDB8;
+    -nori-accent: #8A5B20;
+    -nori-accent-soft: #F7E7C6;
+    -nori-background: #F7F8F5;
+    -nori-surface: #FFFFFF;
+    -nori-surface-alt: #EDF1EC;
+    -nori-border: #DCE5DE;
+    -nori-control-border: #819389;
+    -nori-text: #26352D;
+    -nori-text-secondary: #51645A;
+    -nori-text-on-primary: #FFFFFF;
+    -nori-success: #27775D;
+    -nori-success-bg: #E4F1E9;
+    -nori-warning: #835412;
+    -nori-warning-bg: #FFF2D5;
+    -nori-danger: #A7333D;
+    -nori-danger-bg: #FCEBEC;
+
+    -nori-info: #315E89;
+    -nori-info-bg: #EAF1F9;
+
+    -fx-background-color: -nori-background;
     -fx-font-size: 14px;
+    -fx-focus-color: -nori-primary;
+    -fx-faint-focus-color: rgba(39, 119, 93, 0.15);
 }
 
-.sidebar{
-    -fx-background-color: #FFFFFF;
+.label {
+    -fx-text-fill: -nori-text;
 }
 
-.page-title{
-    -fx-font-size:22px;
+.page-title {
+    -fx-font-size: 24px;
     -fx-font-weight: bold;
+    -fx-text-fill: -nori-text;
 }
 
-.nav-button{
+.muted-text {
+    -fx-font-size: 13px;
+    -fx-text-fill: -nori-text-secondary;
+}
+
+.error-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: -nori-danger;
+    -fx-wrap-text: true;
+}
+
+/* =========================
+   DASHBOARD & SIDEBAR
+   ========================= */
+
+.sidebar, .app-header {
+    -fx-background-color: -nori-surface;
+}
+
+.nav-button {
     -fx-background-color: transparent;
-    -fx-test-fill: #26352D;
+    -fx-text-fill: -nori-text;
     -fx-alignment: center-left;
     -fx-background-radius: 8px;
     -fx-padding: 12px;
+    -fx-cursor: hand;
 }
 
-.nav-button:hover{
-    -fx-background-color: #E4F1E9;
+.nav-button:hover {
+    -fx-background-color: -nori-surface-alt;
 }
 
-.nav-button-active{
-    -fx-background-color: #E4F1E9;
-    -fx-text-fill: #27775D;
+.nav-button-active,
+.nav-button-active:hover {
+    -fx-background-color: -nori-primary-soft;
+    -fx-text-fill: -nori-primary;
     -fx-font-weight: bold;
     -fx-cursor: hand;
 }
 
-.logout-button{
+.logout-button {
     -fx-background-color: transparent;
-    -fx-text-fill: #94A3B8;
+    -fx-text-fill: -nori-text-secondary;
     -fx-background-radius: 8px;
-    -fx-padding: 10 16;
+    -fx-padding: 10px 16px;
     -fx-alignment: center-left;
     -fx-cursor: hand;
 }
-.logout-button:hover{
-    -fx-background-color: #FEF2F2;
-    -fx-text-fill: #DC2626;
+
+.logout-button:hover {
+    -fx-background-color: -nori-danger-bg;
+    -fx-text-fill: -nori-danger;
 }
-.logout-button:pressed{
-    -fx-background-color: #FEE2E2;
-    -fx-text-fill: #B91C1C;
+
+.logout-button:pressed {
+    -fx-background-color: derive(-nori-danger-bg, -5%);
+    -fx-text-fill: -nori-danger;
+}
+
+.nav-button:focused,
+.logout-button:focused {
+    -fx-border-color: -nori-primary;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+}
+
+/* =========================
+   SHARED ACTION BUTTONS
+   ========================= */
+
+/* Shared action buttons */
+.primary-button,
+.secondary-button {
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 10px 18px;
+    -fx-min-height: 42px;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+
+.primary-button {
+    -fx-background-color: -nori-primary;
+    -fx-border-color: -nori-primary;
+    -fx-text-fill: -nori-text-on-primary;
+    -fx-font-weight: bold;
+}
+
+.primary-button:hover {
+    -fx-background-color: -nori-primary-hover;
+    -fx-border-color: -nori-primary-hover;
+}
+
+.primary-button:pressed {
+    -fx-background-color: -nori-primary-pressed;
+    -fx-border-color: -nori-primary-pressed;
+}
+
+.secondary-button {
+    -fx-background-color: -nori-surface;
+    -fx-border-color: -nori-control-border;
+    -fx-text-fill: -nori-text;
+}
+
+.secondary-button:hover {
+    -fx-background-color: -nori-surface-alt;
+}
+
+.primary-button:focused,
+.secondary-button:focused {
+    -fx-border-color: -nori-primary-pressed;
+    -fx-effect: dropshadow(gaussian, rgba(39, 119, 93, 0.30), 5, 0, 0, 0);
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+    -fx-opacity: 0.55;
+    -fx-cursor: default;
+}
+
+/* =========================
+   ONBOARDING
+   ========================= */
+
+.onboarding-root {
+    -fx-background-color: -nori-background;
+}
+
+/* Header and progress */
+.onboarding-root .onboarding-logo {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -nori-primary;
+}
+
+.onboarding-root .step-label,
+.onboarding-root .question-description {
+    -fx-font-size: 13px;
+    -fx-text-fill: -nori-text-secondary;
+    -fx-wrap-text: true;
+}
+
+.onboarding-root .onboarding-progress {
+    -fx-accent: -nori-primary;
+    -fx-pref-height: 6px;
+}
+
+.onboarding-root .onboarding-progress > .track {
+    -fx-background-color: -nori-surface-alt;
+    -fx-background-radius: 8px;
+    -fx-background-insets: 0;
+}
+
+.onboarding-root .onboarding-progress > .bar {
+    -fx-background-color: -nori-primary;
+    -fx-background-radius: 8px;
+    -fx-background-insets: 0;
+    -fx-padding: 3px;
+}
+
+/* Decorative card layers and active card */
+.onboarding-root .deck-card-rear {
+    -fx-background-color: -nori-border;
+    -fx-background-radius: 18px;
+}
+
+.onboarding-root .deck-card-middle {
+    -fx-background-color: -nori-primary-soft;
+    -fx-background-radius: 18px;
+}
+
+.onboarding-root .question-card {
+    -fx-background-color: -nori-surface;
+    -fx-background-radius: 18px;
+    -fx-border-color: -nori-border;
+    -fx-border-radius: 18px;
+    -fx-border-width: 1px;
+    -fx-padding: 28px;
+    -fx-spacing: 12px;
+}
+
+.onboarding-root .question-heading {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -nori-text;
+    -fx-wrap-text: true;
+}
+
+.onboarding-root .field-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -nori-text;
+}
+
+/* Selectable answer cards */
+.onboarding-root .question-option {
+    -fx-background-color: -nori-surface;
+    -fx-border-color: -nori-control-border;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-padding: 12px 16px;
+    -fx-font-size: 14px;
+    -fx-text-fill: -nori-text;
+    -fx-wrap-text: true;
+    -fx-cursor: hand;
+}
+
+.onboarding-root .question-option:hover {
+    -fx-background-color: -nori-surface-alt;
+}
+
+.onboarding-root .question-option:selected,
+.onboarding-root .question-option:selected:hover {
+    -fx-background-color: -nori-primary-soft;
+    -fx-border-color: -nori-primary;
+    -fx-text-fill: -nori-primary;
+}
+
+.onboarding-root .question-option:focused {
+    -fx-border-color: -nori-primary;
+    -fx-effect: dropshadow(gaussian, rgba(39, 119, 93, 0.22), 4, 0, 0, 0);
+}
+
+/* Keep the standard visible radio selection indicator. */
+.onboarding-root .question-option.radio-button .radio {
+    -fx-background-color: -nori-surface;
+    -fx-border-color: -nori-control-border;
+    -fx-border-radius: 100px;
+    -fx-background-radius: 100px;
+}
+
+.onboarding-root .question-option.radio-button:selected .radio {
+    -fx-border-color: -nori-primary;
+}
+
+.onboarding-root .question-option.radio-button:selected .dot {
+    -fx-background-color: -nori-primary;
+}
+
+/* Optional compact variant for six-option cards. */
+.onboarding-root .compact-card {
+    -fx-spacing: 8px;
+}
+
+.onboarding-root .compact-card .question-option {
+    -fx-padding: 8px 12px;
+}
+
+/* Exam and recommendation fields */
+.onboarding-root .onboarding-input {
+    -fx-background-color: -nori-surface;
+    -fx-border-color: -nori-control-border;
+    -fx-border-width: 1px;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-font-size: 14px;
+    -fx-min-height: 40px;
+}
+
+.onboarding-root .onboarding-input:focused {
+    -fx-border-color: -nori-primary;
+    -fx-effect: dropshadow(gaussian, rgba(39, 119, 93, 0.22), 4, 0, 0, 0);
+}
+
+.onboarding-root .onboarding-input .text-input {
+    -fx-text-fill: -nori-text;
+    -fx-prompt-text-fill: -nori-text-secondary;
+}
+
+.onboarding-root .recommendation-panel {
+    -fx-background-color: -nori-success-bg;
+    -fx-background-radius: 12px;
+    -fx-padding: 16px;
+    -fx-spacing: 8px;
+}
+
+.onboarding-root .course-heading {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -nori-primary;
+    -fx-wrap-text: true;
+}
+
+.onboarding-root .warning-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: -nori-warning;
+    -fx-background-color: -nori-warning-bg;
+    -fx-background-radius: 8px;
+    -fx-padding: 8px 12px;
+    -fx-wrap-text: true;
+}
+
+.onboarding-root .skip-link {
+    -fx-font-size: 13px;
+    -fx-text-fill: -nori-text-secondary;
+    -fx-underline: false;
+}
+
+.onboarding-root .skip-link:hover,
+.onboarding-root .skip-link:focused {
+    -fx-text-fill: -nori-primary;
+    -fx-underline: true;
 }
