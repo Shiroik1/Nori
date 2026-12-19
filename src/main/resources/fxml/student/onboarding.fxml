@@ -158,7 +158,6 @@
                                     <Spinner fx:id="revisionWeeksSpinner" maxWidth="1.7976931348623157E308" styleClass="onboarding-input" />
                                  </children>
                               </VBox>
-                              <Label maxWidth="1.7976931348623157E308" styleClass="question-option" text="Your revision period is the time reserved for reviewing learned material before the exam." wrapText="true" />
                            </children>
                         </VBox>
                         <VBox fx:id="recommendationCard" maxWidth="1.7976931348623157E308" styleClass="question-card" visible="false">

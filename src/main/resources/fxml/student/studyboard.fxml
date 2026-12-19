@@ -1,11 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
-    <children>
-        <Label text="Studyboard" />
-    </children>
+<StackPane alignment="TOP_LEFT" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tofudev.nori.controller.student.StudyboardController">
+   <children>
+      <VBox prefHeight="200.0" prefWidth="100.0" spacing="20.0" styleClass="studyboard-root">
+         <children>
+            <Label fx:id="greetingLabel" styleClass="studyboard-greeting" text="Greeting" />
+            <HBox prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <VBox maxWidth="1.7976931348623157E308">
+                     <children>
+                        <Label maxWidth="1.7976931348623157E308" text="Current course" />
+                        <Label fx:id="courseNameLabel" maxWidth="1.7976931348623157E308" styleClass="course-title" text="Current course" />
+                        <Label fx:id="courseSubtitleLabel" maxWidth="1.7976931348623157E308" styleClass="course-subtitle" text="Label" />
+                     </children>
+                  </VBox>
+               </children>
+               <styleClass>
+                  <String fx:value="studyboard-card" />
+                  <String fx:value="current-course-card" />
+               </styleClass>
+            </HBox>
+            <HBox prefHeight="100.0" prefWidth="200.0" spacing="16.0">
+               <children>
+                  <VBox maxWidth="1.7976931348623157E308" styleClass="studyboard-card" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="stat-caption" text="Daily study goal" />
+                        <Label fx:id="dailyGoalLabel" maxWidth="1.7976931348623157E308" styleClass="stat-value" text="Label" />
+                     </children>
+                  </VBox>
+                  <VBox maxWidth="1.7976931348623157E308" styleClass="studyboard-card" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="stat-caption" text="Exam target" />
+                        <Label fx:id="examTargetLabel" maxWidth="1.7976931348623157E308" styleClass="stat-value" text="Label" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <VBox prefHeight="200.0" prefWidth="100.0" styleClass="studyboard-card">
+               <children>
+                  <Label maxWidth="1.7976931348623157E308" text="Today's learnings" />
+                  <Label maxWidth="1.7976931348623157E308" text="Label" />
+               </children>
+            </VBox>
+            <Label fx:id="errorLabel" maxWidth="1.7976931348623157E308" styleClass="warning-label" text="Error label" />
+         </children>
+         <padding>
+            <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+         </padding>
+      </VBox>
+   </children>
 </StackPane>
