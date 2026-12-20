@@ -63,8 +63,22 @@ public class StudentShellController {
 
     @FXML
     void handleFlashcards(ActionEvent event) throws IOException {
-        loadPage("/fxml/student/flashcards.fxml", "Flashcards");
-        setActiveButton(flashcardsButton);
+        openFlashcards(null,java.util.List.of());
+    }
+
+    public void openFlashcards(Long source, java.util.List<Long> assigned) {
+        try {
+            FXMLLoader loader=new FXMLLoader(getClass().getResource("/fxml/student/flashcards.fxml"));
+            Parent page=loader.load();
+            FlashcardController controller=loader.getController();
+            controller.start(this,source,assigned);
+            stopLearningAudio();
+            contentArea.getChildren().setAll(page);
+            pageTitleLabel.setText("Flashcards");
+            setActiveButton(assigned.isEmpty()?flashcardsButton:studyboardButton);
+        } catch(IOException | SQLException | IllegalArgumentException | IllegalStateException e) {
+            showPageError("Unable to open flashcards. Check database script 13. "+e.getMessage(),e);
+        }
     }
 
     @FXML
@@ -74,7 +88,7 @@ public class StudentShellController {
 
     @FXML
     void handleLogout(ActionEvent event) throws IOException {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        Alert alert = NavigationUtil.alert(Alert.AlertType.CONFIRMATION);
 
         alert.setTitle("Logout");
         alert.setHeaderText("Sure you wanna log out?");
@@ -129,6 +143,10 @@ public class StudentShellController {
         try {
             var entries=new com.tofudev.nori.service.DailyPlanService().currentGroup();
             if(entries.isEmpty()) {openStudyboard();return;}
+            if(entries.getFirst().task().type().equals("FLASHCARD")) {
+                openFlashcards(null,entries.stream().map(e->e.task().cardId()).toList());
+                return;
+            }
             if(entries.getFirst().task().type().equals("ASSESSMENT")) {
                 openAssessment(entries.getFirst().task().lessonId(),true);return;
             }
@@ -254,7 +272,7 @@ public class StudentShellController {
 
     private void showPageError(String message, Exception e) {
         e.printStackTrace();
-        Alert alert = new Alert(Alert.AlertType.ERROR, message);
+        Alert alert = NavigationUtil.alert(Alert.AlertType.ERROR, message);
         alert.showAndWait();
     }
 

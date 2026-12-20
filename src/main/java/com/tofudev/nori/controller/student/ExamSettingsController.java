@@ -1,5 +1,6 @@
 package com.tofudev.nori.controller.student;
 
+import com.tofudev.nori.util.NavigationUtil;
 import com.tofudev.nori.service.*;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -76,7 +77,7 @@ public class ExamSettingsController {
     }
 
     @FXML private void handleRemove() {
-        Alert confirm=new Alert(Alert.AlertType.CONFIRMATION,"Your saved study progress and today's tasks will stay in place.",ButtonType.CANCEL,ButtonType.OK);
+        Alert confirm=NavigationUtil.alert(Alert.AlertType.CONFIRMATION,"Your saved study progress and today's tasks will stay in place.",ButtonType.CANCEL,ButtonType.OK);
         confirm.setHeaderText("Remove your JLPT exam target?");
         if (confirm.showAndWait().orElse(ButtonType.CANCEL)!=ButtonType.OK) return;
         try {

@@ -508,7 +508,7 @@
 
 /* Pastel Matcha & Washi */
 .auth-background {
-    -fx-background-color: linear-gradient(to bottom right, #E0F2E8 0%, #FBF8ED 52%, #F9E5E0 100%);
+    -fx-background-color: #E0F2E8;
 }
 .auth-card {
     -fx-background-color: -nori-surface;
@@ -597,3 +597,57 @@
 .studyboard-root .titled-pane > .title { -fx-background-radius: 12; }
 .studyboard-root .titled-pane:expanded > .title { -fx-background-radius: 12 12 0 0; }
 .studyboard-root .titled-pane > .content { -fx-border-radius: 0 0 12 12; }
+
+/* Flat control surfaces, including the built-in JavaFX control skins. */
+.root {
+    -fx-body-color: -nori-surface;
+    -fx-inner-border: -nori-border;
+    -fx-outer-border: -nori-control-border;
+    -fx-box-border: -nori-border;
+    -fx-mark-color: -nori-primary-pressed;
+    -fx-selection-bar: -nori-primary-soft;
+    -fx-selection-bar-text: -nori-text;
+}
+.radio-button .radio, .check-box .box, .toggle-button, .choice-box,
+.date-picker-popup .month-year-pane, .date-picker-popup .spinner .button,
+.scroll-bar .increment-button, .scroll-bar .decrement-button {
+    -fx-background-color: -nori-surface;
+    -fx-border-color: -nori-control-border;
+}
+.radio-button .radio { -fx-border-radius: 100; -fx-background-radius: 100; }
+.radio-button:selected .radio .dot, .check-box:selected .box .mark {
+    -fx-background-color: -nori-primary;
+}
+.text-area, .text-area .content, .text-area .scroll-pane .viewport {
+    -fx-background-color: -nori-surface;
+    -fx-background-radius: 11;
+}
+.text-area {
+    -fx-text-fill: -nori-text;
+    -fx-border-radius: 11;
+    -fx-border-color: -nori-control-border;
+    -fx-padding: 4;
+}
+.text-area:focused { -fx-border-color: -nori-primary; }
+.flash-prompt { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: -nori-primary-pressed; }
+.rating-again { -fx-background-color: -nori-danger-bg; }
+.rating-hard { -fx-background-color: -nori-peach; }
+.rating-good { -fx-background-color: -nori-primary-soft; }
+.rating-easy { -fx-background-color: -nori-lavender; }
+.dialog-pane, .dialog-pane:header .header-panel { -fx-background-color: -nori-background; }
+.dialog-pane .button {
+    -fx-background-color: -nori-surface;
+    -fx-border-color: -nori-control-border;
+    -fx-padding: 8 16;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-text-fill: -nori-text;
+}
+.dialog-pane .button:default { -fx-background-color: -nori-mint; }
+.dialog-pane .button:hover { -fx-background-color: -nori-primary-soft; }
+.dialog-pane .button:focused { -fx-border-color: -nori-primary; }
+.scroll-bar > .track, .scroll-bar > .track-background { -fx-background-color: -nori-surface-alt; }
+.combo-box-base > .arrow-button > .arrow, .spinner .increment-arrow, .spinner .decrement-arrow,
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow, .titled-pane > .title > .arrow-button > .arrow {
+    -fx-background-color: -nori-primary-pressed;
+}

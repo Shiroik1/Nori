@@ -1,11 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.StackPane?>
-
-
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
-    <children>
-        <Label text="Flashcards" />
-    </children>
-</StackPane>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.tofudev.nori.controller.student.FlashcardController">
+    <content>
+        <VBox styleClass="studyboard-root">
+            <VBox fx:id="browse" spacing="16">
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Label text="My decks" styleClass="course-title" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Button text="From Library" onAction="#library" styleClass="secondary-button"/>
+                    <Button text="New card" onAction="#create" styleClass="primary-button"/>
+                </HBox>
+                <HBox spacing="14">
+                    <VBox styleClass="studyboard-card, mint-panel" prefWidth="250" HBox.hgrow="ALWAYS">
+                        <Label text="Due now" styleClass="stat-caption"/>
+                        <Label fx:id="dueCount" styleClass="stat-value"/>
+                        <Button fx:id="dueButton" text="Review due" onAction="#due" styleClass="primary-button"/>
+                    </VBox>
+                    <VBox styleClass="studyboard-card, peach-panel" prefWidth="250" HBox.hgrow="ALWAYS">
+                        <Label text="Rated Again or Hard" styleClass="stat-caption"/>
+                        <Label fx:id="weakCount" styleClass="stat-value"/>
+                        <Button fx:id="weakButton" text="Review weak" onAction="#weak" styleClass="secondary-button"/>
+                    </VBox>
+                    <VBox styleClass="studyboard-card, lavender-panel" prefWidth="250" HBox.hgrow="ALWAYS">
+                        <Label text="Cards in selection" styleClass="stat-caption"/>
+                        <Label fx:id="totalCount" styleClass="stat-value"/>
+                        <Button fx:id="allButton" text="Review all" onAction="#all" styleClass="secondary-button"/>
+                    </VBox>
+                </HBox>
+                <HBox spacing="12">
+                    <ComboBox fx:id="decks" prefWidth="220"/>
+                    <TextField fx:id="search" promptText="Search both sides and notes" HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <ListView fx:id="list" prefHeight="215" styleClass="library-list"/>
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button fx:id="archiveButton" text="Archive" onAction="#archive" styleClass="secondary-button"/>
+                    <Button fx:id="editButton" text="Edit card" onAction="#edit" styleClass="secondary-button"/>
+                    <Button fx:id="singleButton" text="Review selected" onAction="#single" styleClass="primary-button"/>
+                </HBox>
+            </VBox>
+            <VBox fx:id="editor" spacing="12" styleClass="studyboard-card" visible="false" managed="false">
+                <Label fx:id="editTitle" styleClass="course-title"/>
+                <Label text="Deck"/>
+                <ComboBox fx:id="deckName" editable="true" promptText="Choose or type a deck name" maxWidth="Infinity"/>
+                <Label text="Front"/>
+                <TextArea fx:id="front" prefRowCount="2" wrapText="true" promptText="Word, character or question"/>
+                <Label text="Back"/>
+                <TextArea fx:id="back" prefRowCount="3" wrapText="true" promptText="Reading, meaning or answer"/>
+                <Label text="Private notes (optional)"/>
+                <TextArea fx:id="notes" prefRowCount="2" wrapText="true"/>
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button text="Cancel" onAction="#cancel" styleClass="secondary-button"/>
+                    <Button text="Save card" onAction="#save" styleClass="primary-button"/>
+                </HBox>
+            </VBox>
+            <VBox fx:id="review" spacing="16" visible="false" managed="false">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label fx:id="position" styleClass="learning-heading" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="leaveButton" onAction="#leave" styleClass="secondary-button"/>
+                </HBox>
+                <ProgressBar fx:id="bar" maxWidth="Infinity" styleClass="learning-progress"/>
+                <VBox alignment="CENTER" spacing="18" minHeight="290" styleClass="studyboard-card, mint-panel">
+                    <Label fx:id="deckLabel" styleClass="muted-text" wrapText="true"/>
+                    <Label fx:id="prompt" styleClass="flash-prompt" wrapText="true" textAlignment="CENTER"/>
+                    <VBox fx:id="answerBox" alignment="CENTER" spacing="12">
+                        <Separator maxWidth="360"/>
+                        <Label fx:id="answer" wrapText="true" textAlignment="CENTER" styleClass="learning-heading"/>
+                        <Label fx:id="noteLabel" wrapText="true" textAlignment="CENTER" styleClass="muted-text"/>
+                    </VBox>
+                    <Button fx:id="revealButton" text="Show answer" onAction="#reveal" styleClass="primary-button"/>
+                </VBox>
+                <FlowPane fx:id="ratings" alignment="CENTER" hgap="12" vgap="10"/>
+            </VBox>
+            <Label fx:id="error" styleClass="error-label" wrapText="true"/>
+        </VBox>
+    </content>
+</ScrollPane>

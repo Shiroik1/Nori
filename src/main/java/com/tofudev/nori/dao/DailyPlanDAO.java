@@ -77,13 +77,34 @@ public class DailyPlanDAO {
         }
     }
 
+    private void mergeFlashcards(Connection db, List<Entry> entries, long plan, long student, LocalDate date) throws SQLException {
+        String sql = """
+            SELECT t.position_no,f.id,t.estimated_minutes,f.archived,
+                   EXISTS(SELECT 1 FROM flashcard_reviews r WHERE r.flashcard_id=f.id AND r.reviewed_at>=?)
+            FROM daily_flashcard_tasks t JOIN flashcards f ON f.id=t.flashcard_id
+            WHERE t.plan_id=? AND f.student_id=? ORDER BY t.position_no
+            """;
+        try(var ps=db.prepareStatement(sql)) {
+            ps.setObject(1,date); ps.setLong(2,plan); ps.setLong(3,student);
+            try(var rs=ps.executeQuery()) {
+                while(rs.next()) {
+                    var task=new Task("FLASHCARD",0,rs.getLong(2),date,rs.getBigDecimal(3),"DUE");
+                    entries.add(Math.min(entries.size(),rs.getInt(1)-1),
+                            new Entry(task,null,"Personal flashcards",null,"Flashcard",rs.getBoolean(5),!rs.getBoolean(4)));
+                }
+            }
+        }
+    }
+
     private Plan find(Connection db,long student,long course,LocalDate date) throws SQLException {
         try(var ps=db.prepareStatement("SELECT id,goal_minutes FROM daily_study_plans WHERE student_id=? AND course_id=? AND plan_date=?")) {
             ps.setLong(1,student);ps.setLong(2,course);ps.setObject(3,date);
             try(var r=ps.executeQuery()) {
                 if(!r.next()) return null;
                 long id=r.getLong(1); int goal=r.getInt(2);
-                return new Plan(id,goal,entries(db," WHERE p.student_id=? AND p.course_id=? AND p.plan_date=? ORDER BY t.position_no",student,course,date));
+                var items=entries(db," WHERE p.student_id=? AND p.course_id=? AND p.plan_date=? ORDER BY t.position_no",student,course,date);
+                mergeFlashcards(db,items,id,student,date);
+                return new Plan(id,goal,items);
             }
         }
     }
@@ -106,13 +127,21 @@ public class DailyPlanDAO {
                     ps.setLong(1,student);ps.setLong(2,course);ps.setObject(3,date);ps.setInt(4,goal);ps.executeUpdate();
                     try(var r=ps.getGeneratedKeys()) {if(!r.next()) throw new SQLException("Missing plan ID.");id=r.getLong(1);}
                 }
-                try(var ps=db.prepareStatement("INSERT INTO daily_study_tasks(plan_id,position_no,task_type,lesson_id,card_id,origin_date,estimated_minutes,reason) VALUES(?,?,?,?,?,?,?,?)")) {
+                try(var ps=db.prepareStatement("INSERT INTO daily_study_tasks(plan_id,position_no,task_type,lesson_id,card_id,origin_date,estimated_minutes,reason) VALUES(?,?,?,?,?,?,?,?)");
+                    var flash=db.prepareStatement("INSERT INTO daily_flashcard_tasks(plan_id,position_no,flashcard_id,estimated_minutes) VALUES(?,?,?,?)")) {
                     int position=0;
                     for(Task task:tasks) {
-                        ps.setLong(1,id);ps.setInt(2,++position);ps.setString(3,task.type());ps.setLong(4,task.lessonId());
+                        position++;
+                        if(task.type().equals("FLASHCARD")) {
+                            flash.setLong(1,id); flash.setInt(2,position); flash.setLong(3,task.cardId());
+                            flash.setBigDecimal(4,task.minutes()); flash.addBatch();
+                            continue;
+                        }
+                        ps.setLong(1,id);ps.setInt(2,position);ps.setString(3,task.type());ps.setLong(4,task.lessonId());
                         ps.setObject(5,task.cardId());ps.setObject(6,task.origin());ps.setBigDecimal(7,task.minutes());ps.setString(8,task.reason());ps.addBatch();
                     }
-                    if(!tasks.isEmpty()) ps.executeBatch();
+                    if(tasks.stream().anyMatch(t->!t.type().equals("FLASHCARD"))) ps.executeBatch();
+                    if(tasks.stream().anyMatch(t->t.type().equals("FLASHCARD"))) flash.executeBatch();
                 }
                 db.commit();
             } catch(SQLException | RuntimeException e) {db.rollback();throw e;}

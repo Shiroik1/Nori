@@ -1,5 +1,6 @@
 package com.tofudev.nori.controller.student;
 
+import com.tofudev.nori.util.NavigationUtil;
 import com.tofudev.nori.dao.PracticeBatchDAO;
 import com.tofudev.nori.model.*;
 import com.tofudev.nori.util.SessionManager;
@@ -77,7 +78,7 @@ public class PracticeController {
     @FXML private void handleRoadmap() { shell.openRoadmap(); }
     @FXML private void handleEnd() {
         if (open==null || !SessionManager.hasRole(UserRole.STUDENT)) return;
-        Alert alert=new Alert(Alert.AlertType.CONFIRMATION,"End this unfinished batch? Your submitted answers are kept.");
+        Alert alert=NavigationUtil.alert(Alert.AlertType.CONFIRMATION,"End this unfinished batch? Your submitted answers are kept.");
         if(alert.showAndWait().orElse(ButtonType.CANCEL)!=ButtonType.OK) return;
         try {
             dao.endEarly(SessionManager.getCurrentUser().getId(),open.id());

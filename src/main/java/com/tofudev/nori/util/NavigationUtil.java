@@ -3,6 +3,8 @@ package com.tofudev.nori.util;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -49,6 +51,16 @@ public final class NavigationUtil {
 
     public static Stage getStage(){
         return stage;
+    }
+
+    public static Alert alert(Alert.AlertType type, String message, ButtonType... buttons) {
+        Alert alert = new Alert(type, message, buttons);
+        alert.getDialogPane().getStylesheets().add(NavigationUtil.class.getResource("/css/main.css").toExternalForm());
+        return alert;
+    }
+
+    public static Alert alert(Alert.AlertType type) {
+        return alert(type, "");
     }
 
     private static void applyStylesheets(Scene scene) throws IOException {

@@ -16,7 +16,7 @@ public class LibraryController {
     @FXML private ListView<Entry> cards;
     @FXML private Label countLabel;
     @FXML private Label errorLabel;
-    @FXML private Button viewButton;
+    @FXML private Button viewButton, flashButton;
     private StudentShellController shell;
     private List<Entry> entries=List.of();
 
@@ -47,6 +47,7 @@ public class LibraryController {
                 }
             });
             cards.setPlaceholder(new Label("Study cards on the Roadmap to add them here."));
+            flashButton.disableProperty().bind(cards.getSelectionModel().selectedItemProperty().isNull());
             viewButton.disableProperty().bind(cards.getSelectionModel().selectedItemProperty().isNull());
             cards.setOnMouseClicked(event->{if(event.getClickCount()==2 && cards.getSelectionModel().getSelectedItem()!=null) handleView();});
             filter();
@@ -67,6 +68,11 @@ public class LibraryController {
         cards.getItems().setAll(results);
         countLabel.setText(results.size()+" / "+entries.size()+" studied cards");
         cards.setPlaceholder(new Label(entries.isEmpty()?"Study cards on the Roadmap to add them here.":"No cards match your filters."));
+    }
+
+    @FXML private void handleFlashcard() {
+        Entry entry=cards.getSelectionModel().getSelectedItem();
+        if(entry!=null) shell.openFlashcards(entry.cardId(),List.of());
     }
 
     @FXML private void handleView() {

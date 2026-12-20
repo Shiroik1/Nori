@@ -15,7 +15,8 @@
     <Label fx:id="countLabel" text="0 studied cards" styleClass="muted-text"/>
     <ListView fx:id="cards" VBox.vgrow="ALWAYS" minHeight="160" styleClass="library-list"/>
     <Label fx:id="errorLabel" wrapText="true" styleClass="error-label"/>
-    <HBox alignment="CENTER_RIGHT">
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button fx:id="flashButton" text="Make flashcard" disable="true" onAction="#handleFlashcard" styleClass="secondary-button"/>
         <Button fx:id="viewButton" text="View card" disable="true" onAction="#handleView" styleClass="primary-button"/>
     </HBox>
 </VBox>

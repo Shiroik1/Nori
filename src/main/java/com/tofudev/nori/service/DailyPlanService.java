@@ -1,6 +1,7 @@
 package com.tofudev.nori.service;
 
 import com.tofudev.nori.dao.DailyPlanDAO;
+import com.tofudev.nori.dao.FlashcardDAO;
 import com.tofudev.nori.dao.DailyPlanDAO.*;
 import com.tofudev.nori.model.StudentProfile;
 import java.math.BigDecimal;
@@ -31,7 +32,8 @@ public class DailyPlanService {
             sections.add(section.section().getId());
         }
         var cards=dao.cards(student,course);
-        List<Task> tasks=choose(date,goal,nextId,assessment,sections,cards,dao.previous(student,course,date));
+        List<Task> tasks=choose(date,goal,nextId,assessment,sections,cards,dao.previous(student,course,date),
+                new FlashcardDAO().dueIds(student,date));
         if (ExamPlannerService.inRevision(profile,date) && progress.course().getCode().equals(profile.getExamLevel())) {
             tasks=addRevision(tasks,cards,date,goal);
         }
@@ -45,7 +47,7 @@ public class DailyPlanService {
         Set<Long> assigned=new HashSet<>();
         for (Task task:tasks) {
             spare=spare.subtract(task.minutes());
-            assigned.add(task.cardId());
+            if(!task.type().equals("FLASHCARD")) assigned.add(task.cardId());
         }
         for (var card:cards.stream().filter(c->c.sourceDone() && c.lastAttempt()!=null && c.lastAttempt().isBefore(date))
                 .sorted(Comparator.comparing(CardInfo::lastAttempt).thenComparingLong(CardInfo::id)).toList()) {
@@ -58,6 +60,11 @@ public class DailyPlanService {
 
     public static List<Task> choose(LocalDate date,int goal,Long next,boolean assessment,Set<Long> sections,
                                     List<CardInfo> cards,List<Entry> previous) {
+        return choose(date,goal,next,assessment,sections,cards,previous,List.of());
+    }
+
+    public static List<Task> choose(LocalDate date,int goal,Long next,boolean assessment,Set<Long> sections,
+                                    List<CardInfo> cards,List<Entry> previous,List<Long> dueFlashcards) {
         Map<Long,CardInfo> byId=new HashMap<>();
         cards.forEach(c->byId.put(c.id(),c));
         Set<Long> neededSources=new HashSet<>();
@@ -79,6 +86,10 @@ public class DailyPlanService {
                 ordered.add(new Task(t.type(),t.lessonId(),t.cardId(),t.origin(),t.minutes(),"CARRY"));
                 if(t.type().equals("STUDY")) plannedStudy.add(t.cardId());
             }
+        }
+        // Personal cards have their own ID space. Unrated cards remain due across days.
+        for(long id:dueFlashcards) {
+            add(ordered,seen,new Task("FLASHCARD",0,id,date,new BigDecimal("0.50"),"DUE"));
         }
         // Reviews become due after 7 days for correct answers, 3 for incorrect answers;
         // earlier incorrect answers (at least one day old) are weak-area practice.

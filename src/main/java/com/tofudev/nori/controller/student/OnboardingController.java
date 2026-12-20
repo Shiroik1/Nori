@@ -555,7 +555,7 @@ public class OnboardingController {
         ButtonType proceedButton = new ButtonType("Start N5", ButtonBar.ButtonData.OK_DONE);
         ButtonType cancelButton = new ButtonType("Choose Another Course", ButtonBar.ButtonData.CANCEL_CLOSE);
 
-        Alert alert = new Alert(Alert.AlertType.WARNING);
+        Alert alert = NavigationUtil.alert(Alert.AlertType.WARNING);
 
         alert.setTitle("Course Selection");
         alert.setHeaderText("Are you ready to start N5?");
@@ -669,7 +669,7 @@ public class OnboardingController {
         ButtonType discardButton = new ButtonType("Discard Changes", ButtonBar.ButtonData.OK_DONE);
         ButtonType cancelButton = new ButtonType("Keep Studying", ButtonBar.ButtonData.CANCEL_CLOSE);
 
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        Alert alert = NavigationUtil.alert(Alert.AlertType.CONFIRMATION);
 
         alert.initOwner(onboardingWindow);
         alert.setTitle("Unsaved Changes");

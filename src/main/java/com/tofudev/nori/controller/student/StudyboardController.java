@@ -63,7 +63,7 @@ public class StudyboardController {
             goalNoteLabel.setText(goal==plan.goal()?"Today's target: "+plan.goal()+" min":"Today's plan keeps its "+plan.goal()+" min target. New goal applies tomorrow.");
             render(plan);
         } catch(SQLException | IllegalArgumentException | IllegalStateException e) {
-            errorLabel.setText("Unable to load today's plan. Check database setup (script 12) and connection.");
+            errorLabel.setText("Unable to load today's plan. Check database setup (scripts 12 and 13) and connection.");
             e.printStackTrace();
         }
     }
@@ -87,7 +87,7 @@ public class StudyboardController {
         continueButton.setText(next.isEmpty()?"No remaining tasks":"Start next task");
         for(var group:groups) {
             Entry first=group.getFirst();
-            String title=switch(first.task().type()) {case "STUDY" -> "Learn";case "PRACTICE" -> "Practice";case "REVIEW" -> "Review";default -> "Assessment";};
+            String title=switch(first.task().type()) {case "FLASHCARD" -> "Review";case "STUDY" -> "Learn";case "PRACTICE" -> "Practice";case "REVIEW" -> "Review";default -> "Assessment";};
             String reason=switch(first.task().reason()) {case "CARRY" -> "Carried forward";case "DUE" -> "Due review";case "REVISION" -> "Final revision";case "WEAK" -> "Previous mistakes";default -> "Sequential learning";};
             long finished=group.stream().filter(Entry::done).count();
             long blocked=group.stream().filter(e->!e.done()&&!e.available()).count();

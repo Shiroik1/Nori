@@ -1,5 +1,6 @@
 package com.tofudev.nori.controller.student;
 
+import com.tofudev.nori.util.NavigationUtil;
 import com.tofudev.nori.dao.LessonAssessmentDAO;
 import com.tofudev.nori.dao.LessonDAO;
 import javafx.fxml.FXML;
@@ -128,7 +129,7 @@ public class AssessmentController {
             if(group.getSelectedToggle()==null) return;
             int choice=(int)group.getSelectedToggle().getUserData();
             if(question.number()==LessonAssessmentDAO.SIZE) {
-                Alert confirm=new Alert(Alert.AlertType.CONFIRMATION,"Submit the assessment and view your result?");
+                Alert confirm=NavigationUtil.alert(Alert.AlertType.CONFIRMATION,"Submit the assessment and view your result?");
                 if(confirm.showAndWait().orElse(ButtonType.CANCEL)!=ButtonType.OK) return;
             }
             actionButton.setDisable(true);

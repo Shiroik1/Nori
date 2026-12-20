@@ -67,7 +67,7 @@ public class AdminShellController {
 
     @FXML
     void handleLogout(ActionEvent event) throws IOException {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        Alert alert = NavigationUtil.alert(Alert.AlertType.CONFIRMATION);
 
         alert.setTitle("Logout");
         alert.setHeaderText("Sure you wanna log out?");
