@@ -19,6 +19,7 @@ public class AssessmentController {
     @FXML private ProgressBar progressBar;
     @FXML private VBox contentBox;
     @FXML private Button actionButton;
+    @FXML private Button exitButton;
 
     private final LessonAssessmentDAO dao=new LessonAssessmentDAO();
     private StudentShellController shell;
@@ -217,9 +218,12 @@ public class AssessmentController {
         if(player!=null) { player.dispose();player=null; }
     }
 
+    private boolean dailyMode;
+    public void setDailyMode(boolean dailyMode) {this.dailyMode=dailyMode;exitButton.setText(dailyMode?"Return to Studyboard":"Return to Roadmap");}
+
     @FXML private void handleExit() {
         stopAudio();
-        shell.openRoadmap();
+        if(dailyMode) shell.openStudyboard(); else shell.openRoadmap();
     }
 
     @FunctionalInterface private interface SqlAction { void run() throws SQLException; }

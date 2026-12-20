@@ -1,121 +1,110 @@
 package com.tofudev.nori.controller.student;
 
-import com.tofudev.nori.model.Course;
-import com.tofudev.nori.model.StudentProfile;
-import com.tofudev.nori.service.StudyboardService;
-import com.tofudev.nori.service.StudentProgressService;
-import javafx.scene.control.ProgressBar;
-import javafx.scene.control.Button;
+import com.tofudev.nori.dao.DailyPlanDAO.Entry;
+import com.tofudev.nori.dao.DailyPlanDAO.Plan;
+import com.tofudev.nori.service.*;
 import com.tofudev.nori.util.SessionManager;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-
+import javafx.geometry.Pos;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
 
 public class StudyboardController {
     private StudentShellController shell;
-
-    public void setShell(StudentShellController shell) {
-        this.shell = shell;
-    }
-
-    @FXML
-    private void handleOpenRoadmap() {
-        shell.openRoadmap();
-    }
-
-
-    @FXML private Label courseProgressLabel;
-    @FXML private ProgressBar courseProgressBar;
-    @FXML private Label nextLessonLabel;
+    private final StudyboardService studyboard=new StudyboardService();
+    private final DailyPlanService planner=new DailyPlanService();
+    @FXML private Label greetingLabel,courseNameLabel,courseSubtitleLabel,courseProgressLabel,dailyGoalLabel,
+            examTargetLabel,paceLabel,errorLabel,planDateLabel,planStatusLabel,nextLessonLabel,goalNoteLabel;
+    @FXML private ProgressBar courseProgressBar,planProgressBar;
     @FXML private Button continueButton;
-    private StudentProgressService.LessonProgress nextLesson;
-    @FXML private void handleContinue() {
-        if(nextLesson==null || nextLesson.assessment()==null) {shell.openRoadmap();return;}
-        var assessment=nextLesson.assessment();
-        if(assessment.openAttempt()!=null || assessment.requiredComplete()) {
-            shell.openAssessment(nextLesson.lesson().getId());return;
-        }
-        for(var section:nextLesson.sections()) {
-            if(section.section().isRequired() && section.counts().total()==0) {
-                shell.openRoadmap();return;
-            }
-            if(section.section().isRequired() && section.counts().requiredDone()<section.counts().requiredTotal()) {
-                shell.openLearningSession(section.section().getId(),true);return;
-            }
-        }
-        shell.openRoadmap();
+    @FXML private Spinner<Integer> goalSpinner;
+    @FXML private VBox taskRows;
+
+    public void setShell(StudentShellController shell) {this.shell=shell;}
+    @FXML private void initialize() {refresh();}
+    @FXML private void handleRefresh() {refresh();}
+    @FXML private void handleOpenRoadmap() {shell.openRoadmap();}
+    @FXML private void handleContinue() {shell.openDailySession();}
+    @FXML private void handleSaveGoal() {
+        try {planner.changeGoal(goalSpinner.getValue());refresh();}
+        catch(SQLException | IllegalArgumentException e) {errorLabel.setText("Could not save study goal: "+e.getMessage());}
     }
 
-    @FXML
-    private Label courseNameLabel;
-
-    @FXML
-    private Label courseSubtitleLabel;
-
-    @FXML
-    private Label dailyGoalLabel;
-
-    @FXML
-    private Label errorLabel;
-
-    @FXML
-    private Label examTargetLabel;
-
-    @FXML
-    private Label greetingLabel;
-
-    @FXML
-    private void initialize() throws SQLException {
-        errorLabel.setText("");
-        loadLearningProfile();
-    }
-
-    private final StudyboardService studyboardService = new StudyboardService();
-
-    private void loadLearningProfile() throws SQLException {
-        StudentProfile profile = studyboardService.getCurrentProfile();
-
-        Course course = studyboardService.getSelectedCourse(profile);
-
-        greetingLabel.setText("Welcome back, " + SessionManager.getCurrentUser().getDisplayName() + "!");
-
-        courseNameLabel.setText(course.getTitle());
-
-        dailyGoalLabel.setText(profile.getDailyGoalMinutes() + " min");
-
-        if(Boolean.TRUE.equals(profile.getHasExamTarget())){
-            examTargetLabel.setText("JLPT " + profile.getExamLevel());
-        }
-        else{
-            examTargetLabel.setText("Not set");
-        }
-
-        boolean fundamentals = "FUNDAMENTALS".equals(course.getCode());
-        courseSubtitleLabel.setText("Hiragana, Katakana and special sounds");
-        courseSubtitleLabel.setVisible(fundamentals);
-        courseSubtitleLabel.setManaged(fundamentals);
+    private void refresh() {
+        errorLabel.setText("");taskRows.getChildren().clear();continueButton.setDisable(true);
+        planProgressBar.setProgress(0);planStatusLabel.setText("—");goalNoteLabel.setText("");paceLabel.setText("");
         try {
+            var profile=studyboard.getCurrentProfile();var course=studyboard.getSelectedCourse(profile);
+            greetingLabel.setText("Welcome back, "+SessionManager.getCurrentUser().getDisplayName()+"!");
+            courseNameLabel.setText(course.getTitle());
+            boolean fundamentals="FUNDAMENTALS".equals(course.getCode());
+            courseSubtitleLabel.setText("Hiragana, Katakana and special sounds");
+            courseSubtitleLabel.setVisible(fundamentals);courseSubtitleLabel.setManaged(fundamentals);
+            int goal=profile.getDailyGoalMinutes()==null?15:profile.getDailyGoalMinutes();
+            dailyGoalLabel.setText(goal+" min/day");
+            goalSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(10,240,Math.max(10,Math.min(240,goal)),5));
+            examTargetLabel.setText(Boolean.TRUE.equals(profile.getHasExamTarget())?"JLPT "+profile.getExamLevel()+" · "+profile.getExamDate():"Not set");
             var progress=new StudentProgressService().course(course.getId());
             int size=progress.lessons().size();
             courseProgressBar.setProgress(size==0?0:progress.completedLessons()/(double)size);
             courseProgressLabel.setText(progress.completedLessons()+" / "+size+" lessons completed");
-            nextLesson=progress.nextLesson();
-            if(progress.complete()) {
-                nextLessonLabel.setText("Course complete. Revisit your studied material.");
-                continueButton.setText("Open Roadmap");
-            } else if(nextLesson==null || nextLesson.assessment()==null ||
-                    nextLesson.state()==StudentProgressService.LessonState.COMING_SOON) {
-                nextLessonLabel.setText("Next lesson is coming soon. Review available material on Roadmap.");
-                continueButton.setText("Open Roadmap");
-            } else {
-                nextLessonLabel.setText(nextLesson.lesson().getTitle()+" · "+nextLesson.state().label());
-                continueButton.setText(nextLesson.state()==StudentProgressService.LessonState.ASSESSMENT_PENDING?"View lesson":"Continue");
-            }
+            var next=progress.nextLesson();
+            nextLessonLabel.setText(progress.complete()?"Course complete. Review your material on Roadmap.":
+                    next==null?"No lesson slots available.":next.lesson().getTitle()+" · "+next.state().label());
+            paceLabel.setText(DailyPlanService.pace(profile,progress,DailyPlanService.today()));
+            Plan plan=planner.load(progress);
+            planDateLabel.setText(DailyPlanService.today().format(DateTimeFormatter.ofPattern("EEE, dd MMM yyyy")));
+            goalNoteLabel.setText(goal==plan.goal()?"Today's target: "+plan.goal()+" min":"Today's plan keeps its "+plan.goal()+" min target. New goal applies tomorrow.");
+            render(plan);
         } catch(SQLException | IllegalArgumentException | IllegalStateException e) {
-            errorLabel.setText("Course progress could not be loaded.");
-            continueButton.setText("Open Roadmap");
+            errorLabel.setText("Unable to load today's plan. Check database setup (script 12) and connection.");
             e.printStackTrace();
         }
     }
+
+    private void render(Plan plan) {
+        BigDecimal total=BigDecimal.ZERO,done=BigDecimal.ZERO;
+        int available=0,completed=0,unavailable=0;
+        List<List<Entry>> groups=new ArrayList<>();
+        for(Entry e:plan.entries()) {
+            if(e.available() || e.done()) {available++;total=total.add(e.task().minutes());}
+            if(e.done()) {completed++;done=done.add(e.task().minutes());}
+            else if(!e.available()) unavailable++;
+            if(groups.isEmpty() || !sameGroup(groups.getLast().getFirst(),e)) groups.add(new ArrayList<>());
+            groups.getLast().add(e);
+        }
+        planProgressBar.setProgress(total.signum()==0?0:done.doubleValue()/total.doubleValue());
+        planStatusLabel.setText(completed+" / "+available+" tasks · "+minutes(done)+" / "+minutes(total)+" estimated min"
+                +(unavailable>0?" · "+unavailable+" unavailable":""));
+        var next=DailyPlanService.nextGroup(plan);
+        continueButton.setDisable(next.isEmpty());
+        continueButton.setText(next.isEmpty()?"No remaining tasks":"Start next task");
+        for(var group:groups) {
+            Entry first=group.getFirst();
+            String title=switch(first.task().type()) {case "STUDY" -> "Learn";case "PRACTICE" -> "Practice";case "REVIEW" -> "Review";default -> "Assessment";};
+            String reason=switch(first.task().reason()) {case "CARRY" -> "Carried forward";case "DUE" -> "Due review";case "WEAK" -> "Previous mistakes";default -> "Sequential learning";};
+            long finished=group.stream().filter(Entry::done).count();
+            long blocked=group.stream().filter(e->!e.done()&&!e.available()).count();
+            BigDecimal estimate=group.stream().map(e->e.task().minutes()).reduce(BigDecimal.ZERO,BigDecimal::add);
+            Label heading=new Label(title+" · "+first.lesson()+(first.section()==null?"":" / "+first.section()));
+            heading.setWrapText(true);heading.getStyleClass().add("learning-heading");
+            Label detail=new Label(reason+" · "+finished+" / "+group.size()+" done · "+minutes(estimate)+" min"+(blocked>0?" · "+blocked+" unavailable":""));
+            detail.setWrapText(true);detail.getStyleClass().add("muted-text");
+            VBox info=new VBox(4,heading,detail);HBox.setHgrow(info,Priority.ALWAYS);
+            Label state=new Label(finished==group.size()?"Completed":blocked==group.size()?"Unavailable":group.stream().anyMatch(next::contains)?"Up next":"Pending");
+            state.getStyleClass().add("muted-text");
+            HBox row=new HBox(12,info,state);row.setAlignment(Pos.CENTER_LEFT);row.getStyleClass().add("section-row");taskRows.getChildren().add(row);
+        }
+        if(plan.entries().isEmpty()) taskRows.getChildren().add(new Label("No assigned work today. Browse available lessons or return tomorrow for reviews."));
+        else if(next.isEmpty()) taskRows.getChildren().add(new Label(unavailable>0?"Available tasks finished. Some content is unavailable.":"Today's plan is complete!"));
+    }
+    private boolean sameGroup(Entry a,Entry b) {
+        return Objects.equals(a.sectionId(),b.sectionId()) && a.task().lessonId()==b.task().lessonId()
+                && a.task().type().equals(b.task().type()) && a.task().reason().equals(b.task().reason());
+    }
+    private String minutes(BigDecimal value) {return value.stripTrailingZeros().toPlainString();}
 }

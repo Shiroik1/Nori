@@ -7,7 +7,7 @@
         <VBox spacing="16" styleClass="studyboard-root">
             <HBox alignment="CENTER_LEFT" spacing="12">
                 <Label fx:id="titleLabel" wrapText="true" styleClass="course-title" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                <Button text="Return to Roadmap" onAction="#handleExit" styleClass="secondary-button"/>
+                <Button fx:id="exitButton" text="Return to Roadmap" onAction="#handleExit" styleClass="secondary-button"/>
             </HBox>
             <Label fx:id="statusLabel" wrapText="true" styleClass="muted-text"/>
             <ProgressBar fx:id="progressBar" maxWidth="Infinity" styleClass="learning-progress" visible="false" managed="false"/>

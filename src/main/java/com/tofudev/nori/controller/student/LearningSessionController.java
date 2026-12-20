@@ -31,6 +31,7 @@ public class LearningSessionController {
     private MediaPlayer player;
     private Process speech;
     private boolean libraryMode;
+    private boolean dailyMode;
 
     public void start(StudentShellController shell, long sectionId, boolean resume) throws SQLException {
         this.shell = shell;
@@ -42,6 +43,14 @@ public class LearningSessionController {
         this.shell=shell;
         service.startPractice(mode);
         exitButton.setText("Return to Practice");
+        renderCard();
+    }
+
+    public void startDaily(StudentShellController shell,java.util.List<com.tofudev.nori.dao.DailyPlanDAO.Entry> entries) throws SQLException {
+        this.shell=shell;
+        dailyMode=true;
+        service.startDaily(entries);
+        exitButton.setText("Return to Studyboard");
         renderCard();
     }
 
@@ -261,7 +270,8 @@ public class LearningSessionController {
 
     @FXML private void handleExit() {
         stopAudio();
-        if(libraryMode) shell.openLibrary();
+        if(dailyMode) shell.openStudyboard();
+        else if(libraryMode) shell.openLibrary();
         else if (service.isPracticeBatch()) shell.openPractice();
         else shell.openRoadmap();
     }

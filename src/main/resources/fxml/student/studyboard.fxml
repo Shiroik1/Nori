@@ -1,67 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import java.lang.String?>
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ProgressBar?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
-
-<StackPane alignment="TOP_LEFT" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tofudev.nori.controller.student.StudyboardController">
-   <children>
-      <VBox prefHeight="200.0" prefWidth="100.0" spacing="20.0" styleClass="studyboard-root">
-         <children>
-            <Label fx:id="greetingLabel" styleClass="studyboard-greeting" text="Greeting" />
-            <HBox prefHeight="100.0" prefWidth="200.0">
-               <children>
-                  <VBox maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" spacing="8">
-                     <children>
-                        <Label maxWidth="1.7976931348623157E308" text="Current course" />
-                        <Label fx:id="courseNameLabel" maxWidth="1.7976931348623157E308" styleClass="course-title" text="Current course" />
-                        <Label fx:id="courseSubtitleLabel" maxWidth="1.7976931348623157E308" styleClass="course-subtitle" text="Label" />
-                        <Label fx:id="courseProgressLabel" styleClass="muted-text" text="—"/>
-                        <ProgressBar fx:id="courseProgressBar" maxWidth="Infinity" styleClass="learning-progress"/>
-                     </children>
-                  </VBox>
-               </children>
-               <styleClass>
-                  <String fx:value="studyboard-card" />
-                  <String fx:value="current-course-card" />
-               </styleClass>
-            </HBox>
-            <HBox prefHeight="100.0" prefWidth="200.0" spacing="16.0">
-               <children>
-                  <VBox maxWidth="1.7976931348623157E308" styleClass="studyboard-card" HBox.hgrow="ALWAYS">
-                     <children>
-                        <Label styleClass="stat-caption" text="Daily study goal" />
-                        <Label fx:id="dailyGoalLabel" maxWidth="1.7976931348623157E308" styleClass="stat-value" text="Label" />
-                     </children>
-                  </VBox>
-                  <VBox maxWidth="1.7976931348623157E308" styleClass="studyboard-card" HBox.hgrow="ALWAYS">
-                     <children>
-                        <Label styleClass="stat-caption" text="Exam target" />
-                        <Label fx:id="examTargetLabel" maxWidth="1.7976931348623157E308" styleClass="stat-value" text="Label" />
-                     </children>
-                  </VBox>
-               </children>
-            </HBox>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tofudev.nori.controller.student.StudyboardController">
+    <content>
+        <VBox spacing="16" styleClass="studyboard-root">
+            <Label fx:id="greetingLabel" styleClass="studyboard-greeting" wrapText="true"/>
             <VBox spacing="10" styleClass="studyboard-card">
-               <children>
-                  <Label styleClass="learning-heading" text="Continue learning"/>
-                  <Label fx:id="nextLessonLabel" wrapText="true" text="—"/>
-                  <HBox spacing="10">
-                      <Button fx:id="continueButton" text="Continue" onAction="#handleContinue" styleClass="primary-button"/>
-                      <Button text="Roadmap" onAction="#handleOpenRoadmap" styleClass="secondary-button"/>
-                  </HBox>
-               </children>
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Label text="Today's study plan" styleClass="learning-heading" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="planDateLabel" styleClass="muted-text"/>
+                    <Button text="Refresh" onAction="#handleRefresh" styleClass="secondary-button"/>
+                </HBox>
+                <Label fx:id="planStatusLabel" wrapText="true" styleClass="muted-text"/>
+                <ProgressBar fx:id="planProgressBar" maxWidth="Infinity" styleClass="learning-progress"/>
+                <Label fx:id="goalNoteLabel" wrapText="true" styleClass="muted-text"/>
+                <VBox fx:id="taskRows" spacing="8"/>
+                <HBox spacing="10">
+                    <Button fx:id="continueButton" text="Start next task" onAction="#handleContinue" styleClass="primary-button"/>
+                    <Button text="Roadmap" onAction="#handleOpenRoadmap" styleClass="secondary-button"/>
+                </HBox>
             </VBox>
-            <Label fx:id="errorLabel" maxWidth="1.7976931348623157E308" styleClass="warning-label" text="" />
-         </children>
-         <padding>
-            <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
-         </padding>
-      </VBox>
-   </children>
-</StackPane>
+            <VBox spacing="8" styleClass="studyboard-card">
+                <Label text="Current course" styleClass="stat-caption"/>
+                <Label fx:id="courseNameLabel" styleClass="course-title"/>
+                <Label fx:id="courseSubtitleLabel" styleClass="course-subtitle"/>
+                <Label fx:id="courseProgressLabel" styleClass="muted-text"/>
+                <ProgressBar fx:id="courseProgressBar" maxWidth="Infinity" styleClass="learning-progress"/>
+                <Label fx:id="nextLessonLabel" wrapText="true"/>
+            </VBox>
+            <HBox spacing="12">
+                <VBox spacing="8" styleClass="studyboard-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="Daily study goal" styleClass="stat-caption"/>
+                    <Label fx:id="dailyGoalLabel" styleClass="stat-value"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Spinner fx:id="goalSpinner" prefWidth="95"/>
+                        <Button text="Save goal" onAction="#handleSaveGoal" styleClass="secondary-button"/>
+                    </HBox>
+                </VBox>
+                <VBox spacing="8" styleClass="studyboard-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="Exam target" styleClass="stat-caption"/>
+                    <Label fx:id="examTargetLabel" styleClass="learning-heading" wrapText="true"/>
+                    <Label fx:id="paceLabel" styleClass="muted-text" wrapText="true"/>
+                </VBox>
+            </HBox>
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+        </VBox>
+    </content>
+</ScrollPane>

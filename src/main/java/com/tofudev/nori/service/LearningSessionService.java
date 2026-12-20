@@ -95,6 +95,34 @@ public class LearningSessionService {
         skipPreviouslyCompleted();
     }
 
+    // A daily session is bounded to the currently assigned group; reviews intentionally
+    // answer already completed practice cards again, without reopening a practice batch.
+    public void startDaily(List<DailyPlanDAO.Entry> entries) throws SQLException {
+        if (!SessionManager.hasRole(UserRole.STUDENT) || entries.isEmpty()) throw new IllegalStateException("No daily cards available.");
+        studentId=SessionManager.getCurrentUser().getId();
+        Set<Long> known=progressDAO.findCompletedCardIds(studentId);
+        cards.clear(); sessionAnswers.clear(); batchPositions.clear(); batch=null;
+        completedIds=new HashSet<>(); completedBeforeResume=Set.of(); index=0;
+        sectionTitle="Daily plan · "+entries.getFirst().section();
+        studyTip=null;
+        for(var entry:entries) {
+            if(entry.done() || !entry.available() || entry.task().cardId()==null) throw new IllegalArgumentException("Daily task changed.");
+            Card card=cardDAO.findById(entry.task().cardId());
+            Section section=sectionDAO.findById(entry.sectionId());
+            if(card==null || section==null) throw new IllegalStateException("Daily card is unavailable.");
+            if(entry.task().type().equals("STUDY")) {
+                StudyContent content=contentService.load(section.getSectionType(),card.getId());
+                if(content==null) throw new IllegalStateException("Missing study content.");
+                List<CardExample> examples=content instanceof KanaContent?List.of():new CardExampleDAO().findByCardId(card.getId());
+                cards.add(new SessionCard(card,content,examples,null,List.of()));
+            } else {
+                PracticeQuestion question=questionDAO.findByCardId(card.getId());
+                if(question==null || !known.contains(question.getTargetLearningCardId())) throw new IllegalStateException("Study the linked card first.");
+                cards.add(loadPracticeCard(card.getId(),section.getSectionType()));
+            }
+        }
+    }
+
     private void skipPreviouslyCompleted() {
         while(index<cards.size() && completedBeforeResume.contains(cards.get(index).getCard().getId())) index++;
     }

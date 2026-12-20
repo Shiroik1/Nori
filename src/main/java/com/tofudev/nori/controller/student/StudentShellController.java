@@ -117,6 +117,28 @@ public class StudentShellController {
         setActiveButton(studyboardButton);
     }
 
+    public void openStudyboard() {
+        try {handleStudyboard(null);} catch(IOException e) {showPageError("Unable to open Studyboard.",e);}
+    }
+
+    public void openDailySession() {
+        try {
+            var entries=new com.tofudev.nori.service.DailyPlanService().currentGroup();
+            if(entries.isEmpty()) {openStudyboard();return;}
+            if(entries.getFirst().task().type().equals("ASSESSMENT")) {
+                openAssessment(entries.getFirst().task().lessonId(),true);return;
+            }
+            FXMLLoader loader=new FXMLLoader(getClass().getResource("/fxml/student/learning-session.fxml"));
+            Parent page=loader.load();
+            LearningSessionController controller=loader.getController();
+            controller.startDaily(this,entries);
+            stopLearningAudio();learningController=controller;
+            contentArea.getChildren().setAll(page);pageTitleLabel.setText("Daily study");setActiveButton(studyboardButton);
+        } catch(IOException | SQLException | IllegalStateException | IllegalArgumentException e) {
+            showPageError("Unable to open daily task: "+e.getMessage(),e);
+        }
+    }
+
     public void openLibrary() {
         try {
             loadPage("/fxml/student/library.fxml","Library");
@@ -180,17 +202,20 @@ public class StudentShellController {
         openSession(sectionId, resume);
     }
 
-    public void openAssessment(long lessonId) {
+    public void openAssessment(long lessonId) {openAssessment(lessonId,false);}
+
+    private void openAssessment(long lessonId,boolean daily) {
         try {
             FXMLLoader loader=new FXMLLoader(getClass().getResource("/fxml/student/assessment.fxml"));
             Parent page=loader.load();
             AssessmentController controller=loader.getController();
             controller.start(this,lessonId);
+            controller.setDailyMode(daily);
             stopLearningAudio();
             assessmentController=controller;
             contentArea.getChildren().setAll(page);
             pageTitleLabel.setText("Lesson Assessment");
-            setActiveButton(roadmapButton);
+            setActiveButton(daily?studyboardButton:roadmapButton);
         } catch(IOException | SQLException | IllegalStateException | IllegalArgumentException e) {
             showPageError("Unable to open assessment: "+e.getMessage(),e);
         }
