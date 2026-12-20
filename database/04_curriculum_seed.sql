@@ -96,6 +96,22 @@ VALUES (
 2
 );
 
+set @vowel_study_id = (
+select id
+from activities
+where section_id = @vowel_section_id
+and activity_type  = 'STUDY'
+and sort_order = 1
+);
+
+set @vowel_practice_id = (
+select id
+from activities
+where section_id  = @vowel_section_id
+and activity_type  = 'PRACTICE'
+and sort_order  = 2
+);
+
 select
 c.title as course,
 l.title as lesson,
@@ -110,3 +126,235 @@ order by
 l.lesson_number,
 s.sort_order,
 a.sort_order;
+
+insert into cards (
+activity_id,
+title,
+estimated_minutes,
+sort_order
+)
+values(@vowel_study_id, 'Hiragana あ', 1.00, 1);
+
+set @learning_card_id = LAST_INSERT_ID();
+
+insert into cards (
+activity_id,
+title,
+estimated_minutes,
+sort_order
+)
+values(@vowel_practice_id , 'Recognize あ', 0.50, 1);
+
+set @practice_card_id = LAST_INSERT_ID();
+
+insert into kana_content(
+card_id,
+character_text,
+reading,
+example_word,
+example_meaning
+)
+values(@learning_card_id , 'あ', 'a', 'あめ','Rain');
+
+insert into practice_questions(
+card_id,
+target_learning_card_id,
+question_text,
+explanation
+)
+values(@practice_card_id, @learning_card_id,'Which reading corresponds to あ?','The hiragana あ represents the sound a.');
+
+INSERT INTO practice_options (
+    practice_card_id,
+    option_text,
+    is_correct
+)
+VALUES
+    (@practice_card_id, 'a', TRUE),
+    (@practice_card_id, 'i', FALSE),
+    (@practice_card_id, 'u', FALSE),
+    (@practice_card_id, 'e', FALSE);
+
+SET @study_id = (
+    SELECT a.id
+    FROM activities a
+    JOIN sections s ON a.section_id = s.id
+    JOIN lessons l ON s.lesson_id = l.id
+    JOIN courses c ON l.course_id = c.id
+    WHERE c.code = 'FUNDAMENTALS'
+      AND l.lesson_number = 1
+      AND s.sort_order = 1
+      AND a.activity_type = 'STUDY'
+);
+
+SET @practice_id = (
+    SELECT a.id
+    FROM activities a
+    JOIN sections s ON a.section_id = s.id
+    JOIN lessons l ON s.lesson_id = l.id
+    JOIN courses c ON l.course_id = c.id
+    WHERE c.code = 'FUNDAMENTALS'
+      AND l.lesson_number = 1
+      AND s.sort_order = 1
+      AND a.activity_type = 'PRACTICE'
+);
+
+SELECT @study_id, @practice_id;
+
+START TRANSACTION;
+
+INSERT INTO cards (
+    activity_id,
+    title,
+    estimated_minutes,
+    sort_order
+)
+VALUES
+    (@study_id, 'Hiragana い', 1.00, 2),
+    (@study_id, 'Hiragana う', 1.00, 3),
+    (@study_id, 'Hiragana え', 1.00, 4),
+    (@study_id, 'Hiragana お', 1.00, 5);
+
+SET @learn_i = (
+    SELECT id FROM cards
+    WHERE activity_id = @study_id AND sort_order = 2
+);
+
+SET @learn_u = (
+    SELECT id FROM cards
+    WHERE activity_id = @study_id AND sort_order = 3
+);
+
+SET @learn_e = (
+    SELECT id FROM cards
+    WHERE activity_id = @study_id AND sort_order = 4
+);
+
+SET @learn_o = (
+    SELECT id FROM cards
+    WHERE activity_id = @study_id AND sort_order = 5
+);
+
+INSERT INTO kana_content (
+    card_id,
+    character_text,
+    reading,
+    example_word,
+    example_meaning
+)
+VALUES
+    (@learn_i, 'い', 'i', 'いぬ', 'Dog'),
+    (@learn_u, 'う', 'u', 'うみ', 'Sea'),
+    (@learn_e, 'え', 'e', 'えき', 'Station'),
+    (@learn_o, 'お', 'o', 'おちゃ', 'Tea');
+
+INSERT INTO cards (
+    activity_id,
+    title,
+    estimated_minutes,
+    sort_order
+)
+VALUES
+    (@practice_id, 'Recognize い', 0.50, 2),
+    (@practice_id, 'Recognize う', 0.50, 3),
+    (@practice_id, 'Recognize え', 0.50, 4),
+    (@practice_id, 'Recognize お', 0.50, 5);
+
+SET @practice_i = (
+    SELECT id FROM cards
+    WHERE activity_id = @practice_id AND sort_order = 2
+);
+
+SET @practice_u = (
+    SELECT id FROM cards
+    WHERE activity_id = @practice_id AND sort_order = 3
+);
+
+SET @practice_e = (
+    SELECT id FROM cards
+    WHERE activity_id = @practice_id AND sort_order = 4
+);
+
+SET @practice_o = (
+    SELECT id FROM cards
+    WHERE activity_id = @practice_id AND sort_order = 5
+);
+
+INSERT INTO practice_questions (
+    card_id,
+    target_learning_card_id,
+    question_text,
+    explanation
+)
+VALUES
+    (
+        @practice_i,
+        @learn_i,
+        'Which reading corresponds to い?',
+        'The hiragana い represents the sound i.'
+    ),
+    (
+        @practice_u,
+        @learn_u,
+        'Which reading corresponds to う?',
+        'The hiragana う represents the sound u.'
+    ),
+    (
+        @practice_e,
+        @learn_e,
+        'Which reading corresponds to え?',
+        'The hiragana え represents the sound e.'
+    ),
+    (
+        @practice_o,
+        @learn_o,
+        'Which reading corresponds to お?',
+        'The hiragana お represents the sound o.'
+    );
+
+INSERT INTO practice_options (
+    practice_card_id,
+    option_text,
+    is_correct
+)
+VALUES
+    (@practice_i, 'a', FALSE),
+    (@practice_i, 'i', TRUE),
+    (@practice_i, 'e', FALSE),
+    (@practice_i, 'o', FALSE),
+    (@practice_u, 'i', FALSE),
+    (@practice_u, 'o', FALSE),
+    (@practice_u, 'u', TRUE),
+    (@practice_u, 'a', FALSE),
+    (@practice_e, 'e', TRUE),
+    (@practice_e, 'u', FALSE),
+    (@practice_e, 'a', FALSE),
+    (@practice_e, 'i', FALSE),
+    (@practice_o, 'u', FALSE),
+    (@practice_o, 'a', FALSE),
+    (@practice_o, 'e', FALSE),
+    (@practice_o, 'o', TRUE);
+
+SELECT
+    c.id,
+    k.character_text,
+    k.reading,
+    k.example_word,
+    k.example_meaning
+FROM cards c
+JOIN kana_content k ON c.id = k.card_id
+WHERE c.activity_id = @study_id
+ORDER BY c.sort_order;
+
+SELECT
+    q.question_text,
+    o.option_text,
+    o.is_correct
+FROM practice_questions q
+JOIN practice_options o
+    ON q.card_id = o.practice_card_id
+JOIN cards c ON c.id = q.card_id
+WHERE c.activity_id = @practice_id
+ORDER BY c.sort_order, o.id;
+
+COMMIT;

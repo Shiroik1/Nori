@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" fitToHeight="false" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.tofudev.nori.controller.student.LearningSessionController">
+    <content>
+        <VBox spacing="16" styleClass="studyboard-root">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label fx:id="positionLabel" styleClass="muted-text"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Return to roadmap" onAction="#handleExit" styleClass="secondary-button"/>
+            </HBox>
+            <ProgressBar fx:id="progressBar" maxWidth="Infinity" styleClass="learning-progress"/>
+            <Label fx:id="progressLabel" styleClass="muted-text"/>
+            <StackPane VBox.vgrow="ALWAYS" minHeight="-Infinity">
+                <Region styleClass="learning-deck-rear">
+                    <StackPane.margin><Insets top="14" left="20" right="20"/></StackPane.margin>
+                </Region>
+                <Region styleClass="learning-deck-middle">
+                    <StackPane.margin><Insets top="7" left="10" right="10" bottom="7"/></StackPane.margin>
+                </Region>
+                <VBox fx:id="cardContainer" alignment="CENTER" minHeight="340" spacing="12" styleClass="studyboard-card">
+                    <StackPane.margin><Insets bottom="14"/></StackPane.margin>
+                </VBox>
+            </StackPane>
+            <Label fx:id="errorLabel" wrapText="true" styleClass="error-label"/>
+            <HBox alignment="CENTER_RIGHT" spacing="12">
+                <Button fx:id="backButton" text="Back" onAction="#handleBack" styleClass="secondary-button"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="continueButton" text="Continue" onAction="#handleContinue" styleClass="primary-button"/>
+            </HBox>
+        </VBox>
+    </content>
+</ScrollPane>

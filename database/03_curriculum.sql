@@ -25,6 +25,7 @@ check(section_type in (
 'VOCABULARY',
 'KANJI',
 'GRAMMER',
+'GRAMMAR',
 'READING',
 'LISTENING',
 'ASSESSMENT'

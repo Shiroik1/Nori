@@ -1,6 +1,5 @@
 package com.tofudev.nori.controller.student;
 
-import com.tofudev.nori.model.User;
 import com.tofudev.nori.model.UserRole;
 import com.tofudev.nori.service.OnboardingService;
 import com.tofudev.nori.util.NavigationUtil;
@@ -22,6 +21,7 @@ import java.sql.SQLException;
 public class StudentShellController {
 
     private final OnboardingService onboardingService = new OnboardingService();
+    private LearningSessionController learningController;
 
     @FXML
     private StackPane contentArea;
@@ -83,6 +83,7 @@ public class StudentShellController {
             return;
         }
 
+        stopLearningAudio();
         SessionManager.endSession();
         NavigationUtil.navigate("/fxml/auth/login.fxml");
     }
@@ -101,8 +102,7 @@ public class StudentShellController {
 
     @FXML
     void handleRoadmap(ActionEvent event) throws IOException {
-        loadPage("/fxml/student/roadmap.fxml", "Roadmap");
-        setActiveButton(roadmapButton);
+        openRoadmap();
     }
 
     @FXML
@@ -117,21 +117,70 @@ public class StudentShellController {
         setActiveButton(studyboardButton);
     }
 
+    public void openRoadmap() {
+        try {
+            loadPage("/fxml/student/roadmap.fxml", "Roadmap");
+            setActiveButton(roadmapButton);
+        } catch (IOException e) {
+            showPageError("Unable to open the roadmap.", e);
+        }
+    }
+
+    public void openLearningSession(long sectionId, boolean resume) {
+        openSession(sectionId, resume, false);
+    }
+
+    public void openAssessment(long lessonId) {
+        openSession(lessonId, true, true);
+    }
+
+    private void openSession(long id, boolean resume, boolean assessment) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/student/learning-session.fxml"));
+            Parent page = loader.load();
+            LearningSessionController controller = loader.getController();
+            if (assessment) controller.startAssessment(this, id);
+            else controller.start(this, id, resume);
+            stopLearningAudio();
+            learningController = controller;
+            contentArea.getChildren().setAll(page);
+            pageTitleLabel.setText(assessment ? "Lesson Assessment" : "Learning Session");
+            setActiveButton(roadmapButton);
+        } catch (IOException | SQLException | IllegalStateException | IllegalArgumentException e) {
+            showPageError("Unable to start learning: " + e.getMessage(), e);
+        }
+    }
+
+    private void stopLearningAudio() {
+        if (learningController != null) {
+            learningController.stopAudio();
+            learningController = null;
+        }
+    }
+
+    private void showPageError(String message, Exception e) {
+        e.printStackTrace();
+        Alert alert = new Alert(Alert.AlertType.ERROR, message);
+        alert.showAndWait();
+    }
+
     private void loadPage(String path, String title) throws IOException {
         URL resource = StudentShellController.class.getResource(path);
         if(resource == null){
             throw new IOException("FXML resource not found: " + path);
         }
 
-        try{
-            FXMLLoader loader = new FXMLLoader(resource);
-            Parent page = loader.load();
-            contentArea.getChildren().setAll(page);
-            pageTitleLabel.setText(title);
+        FXMLLoader loader = new FXMLLoader(resource);
+        Parent page = loader.load();
+        if (loader.getController() instanceof RoadmapController controller) {
+            controller.setShell(this);
         }
-        catch (IOException e){
-            e.printStackTrace();
+        if (loader.getController() instanceof StudyboardController controller) {
+            controller.setShell(this);
         }
+        stopLearningAudio();
+        contentArea.getChildren().setAll(page);
+        pageTitleLabel.setText(title);
     }
 
     @FXML

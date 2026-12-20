@@ -1,6 +1,7 @@
 module com.tofudev.nori {
     requires javafx.controls;
     requires javafx.fxml;
+    requires javafx.media;
     requires jdk.compiler;
     requires java.sql;
     requires javafx.base;

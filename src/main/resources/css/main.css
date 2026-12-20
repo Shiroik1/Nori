@@ -407,3 +407,69 @@
     -fx-font-weight: bold;
     -fx-text-fill: #26352D;
 }
+/* MOD-06 learning cards */
+.learning-heading {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+.kana-character {
+    -fx-font-size: 84px;
+    -fx-text-fill: -nori-primary;
+}
+.learning-progress {
+    -fx-accent: -nori-primary;
+}
+.learning-option {
+    -fx-padding: 12px;
+    -fx-background-color: -nori-surface-alt;
+    -fx-background-radius: 8px;
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+}
+.learning-option:selected {
+    -fx-background-color: -nori-primary-soft;
+}
+.learning-correct {
+    -fx-text-fill: -nori-success;
+    -fx-font-weight: bold;
+}
+.learning-incorrect {
+    -fx-text-fill: -nori-danger;
+    -fx-font-weight: bold;
+}
+
+.learning-deck-rear {
+    -fx-background-color: -nori-border;
+    -fx-background-radius: 14px;
+}
+.learning-deck-middle {
+    -fx-background-color: -nori-primary-border;
+    -fx-background-radius: 14px;
+}
+.section-row {
+    -fx-background-color: -nori-surface;
+    -fx-background-radius: 10;
+    -fx-padding: 8 12;
+}
+.studyboard-root .titled-pane > .title {
+    -fx-background-color: -nori-primary-soft;
+    -fx-padding: 14;
+    -fx-font-weight: bold;
+}
+.studyboard-root .titled-pane > .content {
+    -fx-background-color: -nori-background;
+    -fx-border-color: -nori-border;
+    -fx-padding: 10;
+}
+.learning-tip {
+    -fx-background-color: -nori-primary-soft;
+    -fx-background-radius: 10;
+    -fx-padding: 12 16;
+    -fx-text-fill: -nori-primary-pressed;
+    -fx-max-width: 580;
+}
+.learning-passage {
+    -fx-font-size: 20px;
+    -fx-line-spacing: 6;
+    -fx-max-width: 620;
+}

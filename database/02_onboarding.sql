@@ -3,7 +3,7 @@ id bigint auto_increment primary key,
 code varchar(20) not null unique,
 title varchar(100) not null,
 selectable boolean not null default false
-)
+);
 
 create table student_profiles(
 student_id bigint PRIMARY KEY,
@@ -15,6 +15,7 @@ learning_goal varchar(30),
 available_minutes int,
 daily_goal_minutes int,
 
+has_exam_target boolean default false,
 exam_level varchar(10),
 exam_date date,
 revision_weeks int not null default 4,

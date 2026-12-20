@@ -10,6 +10,17 @@ import javafx.scene.control.Label;
 import java.sql.SQLException;
 
 public class StudyboardController {
+    private StudentShellController shell;
+
+    public void setShell(StudentShellController shell) {
+        this.shell = shell;
+    }
+
+    @FXML
+    private void handleOpenRoadmap() {
+        shell.openRoadmap();
+    }
+
 
     @FXML
     private Label courseNameLabel;
@@ -31,6 +42,7 @@ public class StudyboardController {
 
     @FXML
     private void initialize() throws SQLException {
+        errorLabel.setText("");
         loadLearningProfile();
     }
 
@@ -55,6 +67,7 @@ public class StudyboardController {
         }
 
         boolean fundamentals = "FUNDAMENTALS".equals(course.getCode());
+        courseSubtitleLabel.setText("Hiragana, Katakana and special sounds");
         courseSubtitleLabel.setVisible(fundamentals);
         courseSubtitleLabel.setManaged(fundamentals);
     }
