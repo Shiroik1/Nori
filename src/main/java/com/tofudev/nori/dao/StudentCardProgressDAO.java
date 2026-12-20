@@ -40,23 +40,36 @@ public class StudentCardProgressDAO {
     }
 
     public void savePracticeAttempt(long studentId, PracticeOption option) throws SQLException {
-        String sql = """
-                INSERT INTO practice_attempts (student_id, practice_card_id, selected_option_id, is_correct)
-                VALUES (?, ?, ?, ?)
-                """;
         try (Connection connection = DatabaseConnection.getConnection()) {
             connection.setAutoCommit(false);
-            try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-                stmt.setLong(1, studentId);
-                stmt.setLong(2, option.getPracticeCardId());
-                stmt.setLong(3, option.getId());
-                stmt.setBoolean(4, option.isCorrect());
-                stmt.executeUpdate();
-                completeCard(connection, studentId, option.getPracticeCardId());
+            try {
+                savePracticeAttempt(connection, studentId, option);
                 connection.commit();
             } catch (SQLException e) {
                 connection.rollback();
                 throw e;
+            }
+        }
+    }
+
+    // The caller owns the transaction so batch progress and the attempt commit together.
+    public long savePracticeAttempt(Connection connection, long studentId, PracticeOption option) throws SQLException {
+        String sql = """
+                INSERT INTO practice_attempts (student_id, practice_card_id, selected_option_id, is_correct)
+                SELECT ?, practice_card_id, id, is_correct FROM practice_options
+                WHERE id=? AND practice_card_id=? AND is_correct=?
+                """;
+        try (PreparedStatement stmt = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            stmt.setLong(1, studentId);
+            stmt.setLong(2, option.getId());
+            stmt.setLong(3, option.getPracticeCardId());
+            stmt.setBoolean(4, option.isCorrect());
+            if (stmt.executeUpdate() != 1) throw new SQLException("Practice option is no longer available.");
+            try (ResultSet keys = stmt.getGeneratedKeys()) {
+                if (!keys.next()) throw new SQLException("Missing practice attempt ID.");
+                long id = keys.getLong(1);
+                completeCard(connection, studentId, option.getPracticeCardId());
+                return id;
             }
         }
     }

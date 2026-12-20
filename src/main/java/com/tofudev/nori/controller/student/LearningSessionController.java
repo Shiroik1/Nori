@@ -22,6 +22,7 @@ public class LearningSessionController {
     @FXML private Label errorLabel;
     @FXML private ProgressBar progressBar;
     @FXML private Button backButton;
+    @FXML private Button exitButton;
     @FXML private Button continueButton;
 
     private final LearningSessionService service = new LearningSessionService();
@@ -97,6 +98,13 @@ public class LearningSessionController {
         renderCard();
     }
 
+    public void startPractice(StudentShellController shell,PracticeMode mode) throws SQLException {
+        this.shell=shell;
+        service.startPractice(mode);
+        exitButton.setText("Return to Practice");
+        renderCard();
+    }
+
     private void renderCard() {
         stopAudio();
         cardContainer.getChildren().clear();
@@ -104,18 +112,22 @@ public class LearningSessionController {
         answerGroup = null;
         int total = service.getTotalCards();
         progressBar.setProgress(total == 0 ? 0 : (double) service.getCompletedCount() / total);
-        progressLabel.setText(service.getCompletedCount() + " / " + total + " cards completed");
+        progressLabel.setText(service.getCompletedCount() + " / " + total
+                + (service.isPracticeBatch() ? " questions answered" : " cards completed"));
         backButton.setDisable(service.getIndex() == 0 || service.isFinished());
         continueButton.setDisable(false);
         continueButton.setText("Continue");
 
         if (service.isFinished()) {
             positionLabel.setText("Session complete");
-            Label heading = label("All cards completed!", "page-title");
+            Label heading = label(service.isPracticeBatch() ? "Practice complete!" : "All cards completed!", "page-title");
             Label estimate = label("Estimated workload: " + service.getEstimatedMinutes().stripTrailingZeros().toPlainString() + " min", "muted-text");
             String accuracy = service.getAnsweredCount() == 0 ? "No new practice answers in this session."
-                    : "Session accuracy: " + service.getCorrectCount() + " / " + service.getAnsweredCount();
+                    : (service.isPracticeBatch() ? "Batch accuracy: " : "Session accuracy: ")
+                    + service.getCorrectCount() + " / " + service.getAnsweredCount();
             cardContainer.getChildren().addAll(heading, estimate, label(accuracy, "learning-heading"));
+            if (service.isPracticeBatch()) add((service.getAnsweredCount()-service.getCorrectCount())
+                    +" incorrect · Review mistakes from Practice", "muted-text");
             continueButton.setText("Done");
             return;
         }
@@ -232,6 +244,8 @@ public class LearningSessionController {
             button.setMaxWidth(Double.MAX_VALUE);
             button.getStyleClass().add("learning-option");
             if (submitted != null) {
+                if (option.isCorrect()) button.getStyleClass().add("practice-choice-correct");
+                else if (option.getId()==submitted.getId()) button.getStyleClass().add("practice-choice-incorrect");
                 button.setDisable(true);
                 button.setSelected(option.getId() == submitted.getId());
             }
@@ -278,12 +292,12 @@ public class LearningSessionController {
             }
             renderCard();
         } catch (SQLException e) {
-            errorLabel.setText("Could not save progress. Reopen the section to check saved progress.");
+            errorLabel.setText("Could not save progress. Return and resume to check saved progress.");
             // Avoid automatically re-submitting an attempt with an unknown commit outcome.
             continueButton.setDisable(true);
             backButton.setDisable(true);
             e.printStackTrace();
-        } catch (IllegalStateException e) {
+        } catch (IllegalStateException | IllegalArgumentException e) {
             errorLabel.setText(e.getMessage());
         }
     }
@@ -295,7 +309,8 @@ public class LearningSessionController {
 
     @FXML private void handleExit() {
         stopAudio();
-        shell.openRoadmap();
+        if (service.isPracticeBatch()) shell.openPractice();
+        else shell.openRoadmap();
     }
 
     public void stopAudio() {

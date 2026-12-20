@@ -1,6 +1,7 @@
 package com.tofudev.nori.controller.student;
 
 import com.tofudev.nori.model.UserRole;
+import com.tofudev.nori.model.PracticeMode;
 import com.tofudev.nori.service.OnboardingService;
 import com.tofudev.nori.util.NavigationUtil;
 import com.tofudev.nori.util.SessionManager;
@@ -90,8 +91,7 @@ public class StudentShellController {
 
     @FXML
     void handlePractice(ActionEvent event) throws IOException {
-        loadPage("/fxml/student/practice.fxml", "Practice");
-        setActiveButton(practiceButton);
+        openPractice();
     }
 
     @FXML
@@ -115,6 +115,31 @@ public class StudentShellController {
     void handleStudyboard(ActionEvent event) throws IOException {
         loadPage("/fxml/student/studyboard.fxml", "Studyboard");
         setActiveButton(studyboardButton);
+    }
+
+    public void openPractice() {
+        try {
+            loadPage("/fxml/student/practice.fxml", "Practice");
+            setActiveButton(practiceButton);
+        } catch (IOException e) {
+            showPageError("Unable to open practice.",e);
+        }
+    }
+
+    public void openPracticeSession(PracticeMode mode) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/student/learning-session.fxml"));
+            Parent page = loader.load();
+            LearningSessionController controller = loader.getController();
+            controller.startPractice(this,mode);
+            stopLearningAudio();
+            learningController=controller;
+            contentArea.getChildren().setAll(page);
+            pageTitleLabel.setText("Practice");
+            setActiveButton(practiceButton);
+        } catch (IOException | SQLException | IllegalStateException | IllegalArgumentException e) {
+            showPageError("Unable to start practice: "+e.getMessage(),e);
+        }
     }
 
     public void openRoadmap() {
@@ -176,6 +201,9 @@ public class StudentShellController {
             controller.setShell(this);
         }
         if (loader.getController() instanceof StudyboardController controller) {
+            controller.setShell(this);
+        }
+        if (loader.getController() instanceof PracticeController controller) {
             controller.setShell(this);
         }
         stopLearningAudio();

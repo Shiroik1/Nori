@@ -18,11 +18,15 @@ public class LearningSessionService {
     private final PracticeOptionDAO optionDAO = new PracticeOptionDAO();
     private final StudentCardProgressDAO progressDAO = new StudentCardProgressDAO();
 
+    private final PracticeGradingService grading = new PracticeGradingService();
     private final List<SessionCard> cards = new ArrayList<>();
     private Set<Long> completedIds = new HashSet<>();
     private final Map<Long, PracticeOption> sessionAnswers = new HashMap<>();
     private long studentId;
     private int index;
+    private final PracticeBatchDAO batches = new PracticeBatchDAO();
+    private PracticeBatchDAO.Batch batch;
+    private final Map<Long,Integer> batchPositions = new HashMap<>();
 
     private String sectionTitle;
     private String studyTip;
@@ -52,6 +56,8 @@ public class LearningSessionService {
             throw new IllegalArgumentException("This learning section is not available.");
         }
 
+        batch = null;
+        batchPositions.clear();
         sectionTitle = section.getTitle();
         studyTip = null;
         Map<Long, SessionCard> learning = new LinkedHashMap<>();
@@ -77,10 +83,10 @@ public class LearningSessionService {
         for (Card card : practice) {
             PracticeQuestion question = questionDAO.findByCardId(card.getId());
             List<PracticeOption> options = optionDAO.findByPracticeCardId(card.getId());
-            if (question == null || !learning.containsKey(question.getTargetLearningCardId())
-                    || options.size() != 4 || options.stream().filter(PracticeOption::isCorrect).count() != 1) {
+            if (question == null || !learning.containsKey(question.getTargetLearningCardId())) {
                 throw new IllegalStateException("Invalid practice card: " + card.getTitle());
             }
+            grading.validate(question, options);
             SessionCard source = learning.get(question.getTargetLearningCardId());
             Collections.shuffle(options);
             batch.add(new SessionCard(card, source.content(), List.of(), question, options));
@@ -101,6 +107,67 @@ public class LearningSessionService {
         }
     }
 
+    public void startPractice(PracticeMode mode) throws SQLException {
+        if (!SessionManager.hasRole(UserRole.STUDENT)) throw new IllegalStateException("Student authentication is required.");
+        studentId = SessionManager.getCurrentUser().getId();
+        batch = batches.open(studentId);
+        if (batch == null) {
+            if (mode == null) throw new IllegalStateException("No unfinished practice batch.");
+            List<PracticeBatchDAO.Candidate> candidates = batches.candidates(studentId);
+            List<PracticeBatchDAO.Candidate> eligible = new ArrayList<>();
+            for (var candidate : candidates) {
+                if (mode == PracticeMode.UNANSWERED && candidate.latestCorrect() != null) continue;
+                if (mode == PracticeMode.MISTAKES && !Boolean.FALSE.equals(candidate.latestCorrect())) continue;
+                if (mode == PracticeMode.REVIEW && candidate.latestCorrect() == null) continue;
+                eligible.add(candidate);
+            }
+            if (mode != PracticeMode.UNANSWERED) Collections.shuffle(eligible);
+            if (eligible.isEmpty()) throw new IllegalStateException("No eligible questions yet.");
+            List<Long> ids = eligible.stream().limit(PracticeBatchDAO.BATCH_SIZE)
+                    .map(PracticeBatchDAO.Candidate::cardId).toList();
+            // Validate the complete batch before creating a persistent record.
+            for (var candidate : eligible.stream().limit(PracticeBatchDAO.BATCH_SIZE).toList())
+                loadPracticeCard(candidate.cardId(),candidate.sectionType());
+            batch = batches.create(studentId,mode,ids);
+        }
+        sectionTitle = batch.mode().getTitle();
+        cards.clear();
+        completedIds = new HashSet<>();
+        sessionAnswers.clear();
+        batchPositions.clear();
+        int expectedPosition = 1;
+        for (var item : batches.items(studentId,batch.id())) {
+            if (item.position() != expectedPosition++) throw new IllegalStateException("A question is no longer available. End this batch from Practice.");
+            SessionCard card = loadPracticeCard(item.cardId(),item.sectionType());
+            cards.add(card);
+            batchPositions.put(item.cardId(),item.position());
+            if (item.selectedId()!=null) {
+                PracticeOption option = grading.grade(card,item.selectedId());
+                sessionAnswers.put(item.cardId(),new PracticeOption(option.getId(),option.getPracticeCardId(),
+                        option.getOptionText(),Boolean.TRUE.equals(item.correct())));
+                completedIds.add(item.cardId());
+            }
+        }
+        if (cards.isEmpty() || cards.size()!=batches.itemCount(studentId,batch.id()))
+            throw new IllegalStateException("A question is no longer available. End this batch from Practice.");
+        index = 0;
+        while (index < cards.size() && completedIds.contains(cards.get(index).getCard().getId())) index++;
+        if (isFinished()) batches.finish(studentId,batch.id());
+    }
+
+    private SessionCard loadPracticeCard(long cardId,String sectionType) throws SQLException {
+        Card card = cardDAO.findById(cardId);
+        PracticeQuestion question = questionDAO.findByCardId(cardId);
+        List<PracticeOption> options = optionDAO.findByPracticeCardId(cardId);
+        grading.validate(question,options);
+        StudyContent content = loadContent(sectionType,question.getTargetLearningCardId());
+        if (card == null || content == null) throw new IllegalStateException("Practice content is missing.");
+        Collections.shuffle(options);
+        return new SessionCard(card,content,List.of(),question,options);
+    }
+
+    public boolean isPracticeBatch() { return batch != null; }
+
     public SessionCard getCurrentCard() {
         return isFinished() ? null : cards.get(index);
     }
@@ -120,19 +187,20 @@ public class LearningSessionService {
         if (current == null || !current.isPractice()) throw new IllegalStateException("Not a practice card.");
         long cardId = current.getCard().getId();
         if (sessionAnswers.containsKey(cardId)) return sessionAnswers.get(cardId);
-        PracticeOption option = current.getOptions().stream().filter(o -> o.getId() == optionId)
-                .findFirst().orElseThrow(() -> new IllegalArgumentException("Choose a valid answer."));
-        progressDAO.savePracticeAttempt(studentId, option);
+        PracticeOption option = grading.grade(current, optionId);
+        if (batch != null) batches.answer(studentId,batch.id(),batchPositions.get(cardId),option);
+        else progressDAO.savePracticeAttempt(studentId, option);
         completedIds.add(cardId);
         sessionAnswers.put(cardId, option);
         return option;
     }
 
-    public void nextPractice() {
+    public void nextPractice() throws SQLException {
         requireOwner();
         if (getCurrentCard() == null || !getCurrentCard().isPractice() || getCurrentAnswer() == null) {
             throw new IllegalStateException("Check your answer first.");
         }
+        if (batch != null && index == cards.size()-1) batches.finish(studentId,batch.id());
         index++;
     }
 

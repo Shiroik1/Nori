@@ -1,11 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.StackPane?>
-
-
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
-    <children>
-        <Label text="Practice" />
-    </children>
-</StackPane>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.tofudev.nori.controller.student.PracticeController">
+    <content>
+        <VBox spacing="16" styleClass="studyboard-root">
+            <Label text="Practise what you've learned" styleClass="course-title" wrapText="true"/>
+            <Label text="Up to 10 questions per batch. Answers are saved as you go." styleClass="muted-text" wrapText="true"/>
+            <HBox spacing="12">
+                <VBox styleClass="studyboard-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="Available questions" styleClass="stat-caption"/>
+                    <Label fx:id="learnedLabel" text="—" styleClass="stat-value"/>
+                </VBox>
+                <VBox styleClass="studyboard-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="First-answer accuracy" styleClass="stat-caption"/>
+                    <Label fx:id="firstAccuracyLabel" text="—" styleClass="stat-value"/>
+                </VBox>
+                <VBox styleClass="studyboard-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="Mistakes to review" styleClass="stat-caption"/>
+                    <Label fx:id="mistakesLabel" text="—" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+            <VBox fx:id="resumePanel" visible="false" managed="false" styleClass="studyboard-card" spacing="10">
+                <Label text="Unfinished practice" styleClass="learning-heading"/>
+                <Label fx:id="resumeLabel" wrapText="true"/>
+                <HBox spacing="10">
+                    <Button text="Resume" onAction="#handleResume" styleClass="primary-button"/>
+                    <Button text="End batch" onAction="#handleEnd" styleClass="secondary-button"/>
+                </HBox>
+            </VBox>
+            <HBox styleClass="studyboard-card" alignment="CENTER_LEFT" spacing="12">
+                <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" spacing="6">
+                    <Label text="Unanswered questions" styleClass="learning-heading"/>
+                    <Label fx:id="unansweredLabel" styleClass="muted-text"/>
+                    <Label text="Finish questions from cards you've already studied." wrapText="true"/>
+                </VBox>
+                <Button fx:id="unansweredButton" disable="true" text="Start" onAction="#handleUnanswered" styleClass="primary-button"/>
+            </HBox>
+            <HBox styleClass="studyboard-card" alignment="CENTER_LEFT" spacing="12">
+                <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" spacing="6">
+                    <Label text="Review mistakes" styleClass="learning-heading"/>
+                    <Label text="Try questions whose most recent answer was incorrect." wrapText="true"/>
+                </VBox>
+                <Button fx:id="mistakesButton" disable="true" text="Review" onAction="#handleMistakes" styleClass="primary-button"/>
+            </HBox>
+            <HBox styleClass="studyboard-card" alignment="CENTER_LEFT" spacing="12">
+                <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" spacing="6">
+                    <Label text="Mixed review" styleClass="learning-heading"/>
+                    <Label fx:id="reviewLabel" styleClass="muted-text"/>
+                    <Label text="Refresh previously answered questions in random order." wrapText="true"/>
+                </VBox>
+                <Button fx:id="reviewButton" disable="true" text="Review" onAction="#handleReview" styleClass="secondary-button"/>
+            </HBox>
+            <Button fx:id="roadmapButton" text="Study on Roadmap" onAction="#handleRoadmap" styleClass="secondary-button"/>
+            <Label fx:id="errorLabel" wrapText="true" styleClass="error-label"/>
+        </VBox>
+    </content>
+</ScrollPane>

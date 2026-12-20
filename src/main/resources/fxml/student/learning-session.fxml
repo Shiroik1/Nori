@@ -10,7 +10,7 @@
             <HBox alignment="CENTER_LEFT" spacing="12">
                 <Label fx:id="positionLabel" styleClass="muted-text"/>
                 <Region HBox.hgrow="ALWAYS"/>
-                <Button text="Return to roadmap" onAction="#handleExit" styleClass="secondary-button"/>
+                <Button fx:id="exitButton" text="Return to roadmap" onAction="#handleExit" styleClass="secondary-button"/>
             </HBox>
             <ProgressBar fx:id="progressBar" maxWidth="Infinity" styleClass="learning-progress"/>
             <Label fx:id="progressLabel" styleClass="muted-text"/>

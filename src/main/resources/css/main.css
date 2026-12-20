@@ -473,3 +473,16 @@
     -fx-line-spacing: 6;
     -fx-max-width: 620;
 }
+
+.learning-option.practice-choice-correct {
+    -fx-background-color: #E0F2E6;
+    -fx-border-color: #43865F;
+    -fx-border-radius: 8px;
+    -fx-opacity: 1;
+}
+.learning-option.practice-choice-incorrect {
+    -fx-background-color: #FCE5E3;
+    -fx-border-color: #BC645D;
+    -fx-border-radius: 8px;
+    -fx-opacity: 1;
+}
