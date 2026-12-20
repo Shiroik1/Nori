@@ -23,6 +23,7 @@ public class StudentShellController {
 
     private final OnboardingService onboardingService = new OnboardingService();
     private LearningSessionController learningController;
+    private AssessmentController assessmentController;
 
     @FXML
     private StackPane contentArea;
@@ -152,24 +153,35 @@ public class StudentShellController {
     }
 
     public void openLearningSession(long sectionId, boolean resume) {
-        openSession(sectionId, resume, false);
+        openSession(sectionId, resume);
     }
 
     public void openAssessment(long lessonId) {
-        openSession(lessonId, true, true);
+        try {
+            FXMLLoader loader=new FXMLLoader(getClass().getResource("/fxml/student/assessment.fxml"));
+            Parent page=loader.load();
+            AssessmentController controller=loader.getController();
+            controller.start(this,lessonId);
+            stopLearningAudio();
+            assessmentController=controller;
+            contentArea.getChildren().setAll(page);
+            pageTitleLabel.setText("Lesson Assessment");
+            setActiveButton(roadmapButton);
+        } catch(IOException | SQLException | IllegalStateException | IllegalArgumentException e) {
+            showPageError("Unable to open assessment: "+e.getMessage(),e);
+        }
     }
 
-    private void openSession(long id, boolean resume, boolean assessment) {
+    private void openSession(long id, boolean resume) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/student/learning-session.fxml"));
             Parent page = loader.load();
             LearningSessionController controller = loader.getController();
-            if (assessment) controller.startAssessment(this, id);
-            else controller.start(this, id, resume);
+            controller.start(this,id,resume);
             stopLearningAudio();
             learningController = controller;
             contentArea.getChildren().setAll(page);
-            pageTitleLabel.setText(assessment ? "Lesson Assessment" : "Learning Session");
+            pageTitleLabel.setText("Learning Session");
             setActiveButton(roadmapButton);
         } catch (IOException | SQLException | IllegalStateException | IllegalArgumentException e) {
             showPageError("Unable to start learning: " + e.getMessage(), e);
@@ -177,6 +189,10 @@ public class StudentShellController {
     }
 
     private void stopLearningAudio() {
+        if(assessmentController!=null) {
+            assessmentController.stopAudio();
+            assessmentController=null;
+        }
         if (learningController != null) {
             learningController.stopAudio();
             learningController = null;

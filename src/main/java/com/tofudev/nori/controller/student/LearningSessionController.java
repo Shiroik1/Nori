@@ -1,7 +1,6 @@
 package com.tofudev.nori.controller.student;
 
 import com.tofudev.nori.model.*;
-import com.tofudev.nori.dao.FundamentalsAssessmentDAO;
 import com.tofudev.nori.util.JapaneseSpeech;
 import javafx.application.Platform;
 import java.io.IOException;
@@ -30,67 +29,6 @@ public class LearningSessionController {
     private ToggleGroup answerGroup;
     private MediaPlayer player;
     private Process speech;
-
-    private final FundamentalsAssessmentDAO assessment = new FundamentalsAssessmentDAO();
-    private long attemptId;
-    private FundamentalsAssessmentDAO.Question question;
-
-    public void startAssessment(StudentShellController shell, long lessonId) throws SQLException {
-        this.shell = shell;
-        backButton.setVisible(false);
-        attemptId = assessment.startOrResume(lessonId);
-        showQuestion();
-    }
-
-    private void showQuestion() throws SQLException {
-        question = assessment.next(attemptId);
-        cardContainer.getChildren().clear();
-        if (question == null) {
-            int score = assessment.finish(attemptId);
-            positionLabel.setText("Assessment complete");
-            progressBar.setProgress(1);
-            progressLabel.setText("Pass mark · 12 / 15");
-            add(score >= FundamentalsAssessmentDAO.PASS ? "Lesson passed" : "Keep practising", "page-title");
-            add(score + " / 15", "course-title");
-            continueButton.setDisable(false);
-            continueButton.setText("Done");
-            return;
-        }
-        positionLabel.setText("Question " + question.number() + " of 15");
-        progressBar.setProgress((question.number() - 1) / 15.0);
-        progressLabel.setText("Each answer is saved when you continue. Results appear after submission.");
-        add(question.prompt(), "learning-heading");
-        answerGroup = new ToggleGroup();
-        int number = 0;
-        for (String choice : question.choices()) {
-            RadioButton button = new RadioButton(choice);
-            button.setUserData(++number);
-            button.setToggleGroup(answerGroup);
-            button.getStyleClass().add("learning-option");
-            button.setMaxWidth(480);
-            cardContainer.getChildren().add(button);
-        }
-        continueButton.setText(question.number() == 15 ? "Submit assessment" : "Continue");
-        continueButton.setDisable(true);
-        answerGroup.selectedToggleProperty().addListener((obs, old, selected) -> continueButton.setDisable(selected == null));
-    }
-
-    private void answerQuestion() {
-        if (question == null) {
-            handleExit();
-            return;
-        }
-        if (answerGroup.getSelectedToggle() == null) return;
-        try {
-            assessment.answer(attemptId, question.number(), (int) answerGroup.getSelectedToggle().getUserData());
-            showQuestion();
-        } catch (SQLException e) {
-            cardContainer.setDisable(true);
-            continueButton.setDisable(true);
-            errorLabel.setText("Could not confirm the result. Return to the roadmap and reopen the assessment.");
-            e.printStackTrace();
-        }
-    }
 
     public void start(StudentShellController shell, long sectionId, boolean resume) throws SQLException {
         this.shell = shell;
@@ -275,10 +213,6 @@ public class LearningSessionController {
     }
 
     @FXML private void handleContinue() {
-        if (attemptId != 0) {
-            answerQuestion();
-            return;
-        }
         if (service.isFinished()) {
             handleExit();
             return;
