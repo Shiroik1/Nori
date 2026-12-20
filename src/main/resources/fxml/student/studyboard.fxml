@@ -4,6 +4,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
@@ -15,11 +16,13 @@
             <Label fx:id="greetingLabel" styleClass="studyboard-greeting" text="Greeting" />
             <HBox prefHeight="100.0" prefWidth="200.0">
                <children>
-                  <VBox maxWidth="1.7976931348623157E308">
+                  <VBox maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" spacing="8">
                      <children>
                         <Label maxWidth="1.7976931348623157E308" text="Current course" />
                         <Label fx:id="courseNameLabel" maxWidth="1.7976931348623157E308" styleClass="course-title" text="Current course" />
                         <Label fx:id="courseSubtitleLabel" maxWidth="1.7976931348623157E308" styleClass="course-subtitle" text="Label" />
+                        <Label fx:id="courseProgressLabel" styleClass="muted-text" text="—"/>
+                        <ProgressBar fx:id="courseProgressBar" maxWidth="Infinity" styleClass="learning-progress"/>
                      </children>
                   </VBox>
                </children>
@@ -44,10 +47,14 @@
                   </VBox>
                </children>
             </HBox>
-            <VBox prefHeight="200.0" prefWidth="100.0" styleClass="studyboard-card">
+            <VBox spacing="10" styleClass="studyboard-card">
                <children>
-                  <Label maxWidth="1.7976931348623157E308" text="Learning sessions" />
-                  <Button text="Open Roadmap" onAction="#handleOpenRoadmap" styleClass="primary-button" />
+                  <Label styleClass="learning-heading" text="Continue learning"/>
+                  <Label fx:id="nextLessonLabel" wrapText="true" text="—"/>
+                  <HBox spacing="10">
+                      <Button fx:id="continueButton" text="Continue" onAction="#handleContinue" styleClass="primary-button"/>
+                      <Button text="Roadmap" onAction="#handleOpenRoadmap" styleClass="secondary-button"/>
+                  </HBox>
                </children>
             </VBox>
             <Label fx:id="errorLabel" maxWidth="1.7976931348623157E308" styleClass="warning-label" text="" />

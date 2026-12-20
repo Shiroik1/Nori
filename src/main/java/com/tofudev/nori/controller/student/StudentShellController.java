@@ -69,8 +69,7 @@ public class StudentShellController {
 
     @FXML
     void handleLibrary(ActionEvent event) throws IOException {
-        loadPage("/fxml/student/library.fxml", "Library");
-        setActiveButton(libraryButton);
+        openLibrary();
     }
 
     @FXML
@@ -116,6 +115,31 @@ public class StudentShellController {
     void handleStudyboard(ActionEvent event) throws IOException {
         loadPage("/fxml/student/studyboard.fxml", "Studyboard");
         setActiveButton(studyboardButton);
+    }
+
+    public void openLibrary() {
+        try {
+            loadPage("/fxml/student/library.fxml","Library");
+            setActiveButton(libraryButton);
+        } catch(IOException e) {
+            showPageError("Unable to open library.",e);
+        }
+    }
+
+    public void openLibraryCard(long cardId) {
+        try {
+            FXMLLoader loader=new FXMLLoader(getClass().getResource("/fxml/student/learning-session.fxml"));
+            Parent page=loader.load();
+            LearningSessionController controller=loader.getController();
+            controller.startLibrary(this,cardId);
+            stopLearningAudio();
+            learningController=controller;
+            contentArea.getChildren().setAll(page);
+            pageTitleLabel.setText("Library");
+            setActiveButton(libraryButton);
+        } catch(IOException | SQLException | IllegalArgumentException | IllegalStateException e) {
+            showPageError("Unable to open study card: "+e.getMessage(),e);
+        }
     }
 
     public void openPractice() {
@@ -220,6 +244,12 @@ public class StudentShellController {
             controller.setShell(this);
         }
         if (loader.getController() instanceof PracticeController controller) {
+            controller.setShell(this);
+        }
+        if (loader.getController() instanceof LibraryController controller) {
+            controller.setShell(this);
+        }
+        if (loader.getController() instanceof ProgressController controller) {
             controller.setShell(this);
         }
         stopLearningAudio();

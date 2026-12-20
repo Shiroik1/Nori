@@ -1,14 +1,12 @@
 package com.tofudev.nori.controller.student;
 
-import com.tofudev.nori.dao.*;
-import com.tofudev.nori.model.*;
-import com.tofudev.nori.util.SessionManager;
+import com.tofudev.nori.service.StudentProgressService;
+import com.tofudev.nori.service.StudentProgressService.*;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import java.sql.SQLException;
-import java.util.Map;
 
 public class RoadmapController {
     @FXML private VBox curriculumList;
@@ -16,98 +14,90 @@ public class RoadmapController {
     private StudentShellController shell;
 
     public void setShell(StudentShellController shell) {
-        this.shell = shell;
+        this.shell=shell;
         errorLabel.managedProperty().bind(errorLabel.visibleProperty());
         errorLabel.setVisible(false);
         try {
-            var counts = new SectionProgressDAO().findForStudent(SessionManager.getCurrentUser().getId());
-            for (Course course : new CourseDAO().findSelectableCourses()) showCourse(course, counts);
-        } catch (SQLException e) {
+            for(CourseProgress course:new StudentProgressService().roadmap()) showCourse(course);
+        } catch(SQLException | IllegalStateException e) {
             curriculumList.getChildren().clear();
-            errorLabel.setText("Could not load the roadmap. Check the connection and curriculum setup.");
+            errorLabel.setText("Could not load the roadmap. Check the database connection and curriculum setup.");
             errorLabel.setVisible(true);
             e.printStackTrace();
         }
     }
 
-    private void showCourse(Course course, Map<Long, SectionProgressDAO.Counts> counts) throws SQLException {
-        Label title = new Label(course.getTitle());
-        title.getStyleClass().add("course-title");
-        Label summary = new Label();
-        ProgressBar progress = new ProgressBar(0);
-        progress.setMaxWidth(Double.MAX_VALUE);
-        VBox header = new VBox(8, title, summary, progress);
+    private void showCourse(CourseProgress course) {
+        VBox header=new VBox(8);
         header.getStyleClass().add("studyboard-card");
+        Label title=new Label(course.course().getTitle());
+        title.getStyleClass().add("course-title");
+        header.getChildren().add(title);
+        if(!course.course().isSelectable() || course.lessons().isEmpty()) {
+            header.getChildren().add(new Label("Coming soon"));
+            curriculumList.getChildren().add(header);
+            return;
+        }
+        int completed=course.completedLessons(), total=course.lessons().size();
+        Label summary=new Label((course.complete()?"Course complete · ":"")+completed+" / "+total+" lessons completed");
+        ProgressBar progress=new ProgressBar((double)completed/total);
+        progress.setMaxWidth(Double.MAX_VALUE);
+        progress.getStyleClass().add("learning-progress");
+        header.getChildren().addAll(summary,progress);
         curriculumList.getChildren().add(header);
-        int done = 0, total = 0, drafts = 0;
-        boolean expanded = false;
-        int publishedLessons = 0;
-        int passed = 0;
-        LessonAssessmentDAO assessments = new LessonAssessmentDAO();
-        for (Lesson lesson : new LessonDAO().findByCourseId(course.getId())) {
-            if (!lesson.isPublished()) { drafts++; continue; }
-            publishedLessons++;
-            VBox rows = new VBox(8);
-            int completed = 0;
-            for (Section section : new SectionDAO().findByLessonId(lesson.getId())) {
-                if ("ASSESSMENT".equals(section.getSectionType())) continue;
-                var count = counts.getOrDefault(section.getId(), new SectionProgressDAO.Counts(0, 0));
-                if (count.complete()) completed++;
-                rows.getChildren().add(sectionRow(section, count));
+        VBox lessonRows=new VBox(8);
+        boolean expanded=false;
+        for(LessonProgress lesson:course.lessons()) {
+            if(lesson.assessment()==null || !lesson.lesson().isPublished()) {
+                Label draft=new Label(lesson.lesson().getTitle()+"  ·  Coming soon");
+                draft.getStyleClass().addAll("studyboard-card","muted-text");
+                draft.setMaxWidth(Double.MAX_VALUE);
+                lessonRows.getChildren().add(draft);
+                continue;
             }
-            int size = rows.getChildren().size();
-            var status=assessments.status(lesson.getId());
-            boolean lessonComplete=status.passed() && status.requiredComplete();
-            if(lessonComplete) passed++;
-            String description;
-            if(lessonComplete) description="Lesson complete";
-            else if(status.openAttempt()!=null) description="Assessment in progress";
-            else if(!status.requiredComplete()) description="Finish required cards to unlock";
-            else if(status.bankSize()<LessonAssessmentDAO.MIN_BANK) description="Assessment bank coming soon";
-            else description="Assessment · Pass with 12 / 15";
+            VBox rows=new VBox(8);
+            for(SectionProgress section:lesson.sections()) rows.getChildren().add(sectionRow(section));
+            var status=lesson.assessment();
+            String description=lesson.state().label();
             if(status.best()>=0) description+=" · Best "+status.best()+" / 15";
+            if(!status.requiredComplete() && lesson.counts().total()>0) description+=" · Finish required cards to unlock";
             Label info=new Label(description);
             info.setWrapText(true);
-            info.setMaxWidth(Double.MAX_VALUE);
             HBox.setHgrow(info,Priority.ALWAYS);
+            info.setMaxWidth(Double.MAX_VALUE);
             Button test=new Button("Assessment & history");
             test.getStyleClass().add("secondary-button");
-            test.setOnAction(event -> shell.openAssessment(lesson.getId()));
+            test.setOnAction(event->shell.openAssessment(lesson.lesson().getId()));
             HBox testRow=new HBox(12,info,test);
             testRow.setAlignment(Pos.CENTER_LEFT);
             testRow.getStyleClass().add("section-row");
             rows.getChildren().add(testRow);
-            TitledPane pane = new TitledPane(lesson.getTitle() + "    " + completed + " / " + size + " sections" + (lessonComplete ? " · Passed" : ""), rows);
-            pane.setExpanded(!expanded && !lessonComplete);
-            expanded |= pane.isExpanded();
-            curriculumList.getChildren().add(pane);
-            done += completed;
-            total += size;
+            TitledPane pane=new TitledPane(lesson.lesson().getTitle()+" · "+lesson.state().label()+" · "+
+                    lesson.completedSections()+"/"+lesson.sections().size()+" sections",rows);
+            pane.setExpanded(!expanded && !lesson.complete());
+            expanded|=pane.isExpanded();
+            lessonRows.getChildren().add(pane);
         }
-        int lessonCount=publishedLessons+drafts;
-        progress.setVisible(publishedLessons>0);
-        progress.setManaged(publishedLessons>0);
-        if(publishedLessons>0) progress.setProgress((double)passed/lessonCount);
-        summary.setText(publishedLessons==0?"Coming soon":
-                (passed==lessonCount?"Course complete · ":"")
-                +passed+" / "+lessonCount+" lessons completed · "+done+" / "+total+" published sections studied"
-                +(drafts>0?" · More lessons coming soon":""));
-
+        TitledPane coursePane=new TitledPane("Lessons · "+course.publishedLessons()+" / "+total+" published",lessonRows);
+        coursePane.setExpanded(course.publishedLessons()>0 && !course.complete());
+        curriculumList.getChildren().add(coursePane);
     }
 
-    private HBox sectionRow(Section section, SectionProgressDAO.Counts count) {
-        Label name = new Label(section.getTitle());
+    private HBox sectionRow(SectionProgress progress) {
+        var section=progress.section();
+        var count=progress.counts();
+        Label name=new Label(section.getTitle()+(!section.isRequired()?" (optional)":""));
         name.setWrapText(true);
         name.setMaxWidth(Double.MAX_VALUE);
-        HBox.setHgrow(name, Priority.ALWAYS);
-        Label numbers = new Label(count.done() + " / " + count.total());
-        numbers.getStyleClass().add("muted-text");
-        Button action = new Button(count.complete() ? "Review" : count.done() > 0 ? "Resume" : "Start");
-        action.setDisable(count.total() == 0);
+        VBox text=new VBox(4,name,new Label(progress.state()+" · "+count.done()+" / "+count.total()+" cards"));
+        text.getChildren().get(1).getStyleClass().add("muted-text");
+        HBox.setHgrow(text,Priority.ALWAYS);
+        Button action=new Button(count.complete()?"Review":count.done()>0?"Resume":"Start");
+        action.setDisable(count.total()==0);
         action.setMinWidth(100);
-        action.getStyleClass().add(count.complete() ? "secondary-button" : "primary-button");
-        action.setOnAction(event -> shell.openLearningSession(section.getId(), !count.complete()));
-        HBox row = new HBox(14, name, numbers, action);
+        action.getStyleClass().add(count.complete()?"secondary-button":"primary-button");
+        action.setOnAction(event->shell.openLearningSession(section.getId(),!count.complete()));
+        HBox row=new HBox(14,text,action);
         row.setAlignment(Pos.CENTER_LEFT);
         row.getStyleClass().add("section-row");
         return row;

@@ -1,11 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.StackPane?>
-
-
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
-    <children>
-        <Label text="Library" />
-    </children>
-</StackPane>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox spacing="16" styleClass="studyboard-root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.tofudev.nori.controller.student.LibraryController">
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Previously studied cards" styleClass="course-title" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        <Button text="Open Roadmap" onAction="#handleRoadmap" styleClass="secondary-button"/>
+    </HBox>
+    <TextField fx:id="searchField" promptText="Search title, reading, meaning or lesson"/>
+    <HBox spacing="12">
+        <ComboBox fx:id="courseFilter" promptText="All courses" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="categoryFilter" promptText="All categories" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+    </HBox>
+    <Label fx:id="countLabel" text="0 studied cards" styleClass="muted-text"/>
+    <ListView fx:id="cards" VBox.vgrow="ALWAYS" minHeight="160" styleClass="library-list"/>
+    <Label fx:id="errorLabel" wrapText="true" styleClass="error-label"/>
+    <HBox alignment="CENTER_RIGHT">
+        <Button fx:id="viewButton" text="View card" disable="true" onAction="#handleView" styleClass="primary-button"/>
+    </HBox>
+</VBox>

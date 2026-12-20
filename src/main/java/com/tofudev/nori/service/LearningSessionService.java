@@ -13,7 +13,7 @@ public class LearningSessionService {
     private final SectionDAO sectionDAO = new SectionDAO();
     private final LearningActivityDAO activityDAO = new LearningActivityDAO();
     private final CardDAO cardDAO = new CardDAO();
-    private final KanaContentDAO kanaDAO = new KanaContentDAO();
+    private final StudyContentService contentService = new StudyContentService();
     private final PracticeQuestionDAO questionDAO = new PracticeQuestionDAO();
     private final PracticeOptionDAO optionDAO = new PracticeOptionDAO();
     private final StudentCardProgressDAO progressDAO = new StudentCardProgressDAO();
@@ -21,6 +21,7 @@ public class LearningSessionService {
     private final PracticeGradingService grading = new PracticeGradingService();
     private final List<SessionCard> cards = new ArrayList<>();
     private Set<Long> completedIds = new HashSet<>();
+    private Set<Long> completedBeforeResume = Set.of();
     private final Map<Long, PracticeOption> sessionAnswers = new HashMap<>();
     private long studentId;
     private int index;
@@ -33,18 +34,6 @@ public class LearningSessionService {
 
     public String getSectionTitle() { return sectionTitle; }
     public String getStudyTip() { return studyTip; }
-
-    private StudyContent loadContent(String type, long id) throws SQLException {
-        return switch (type) {
-            case "KANA" -> kanaDAO.findByCardId(id);
-            case "VOCABULARY" -> new VocabularyContentDAO().findByCardId(id);
-            case "GRAMMAR", "GRAMMER" -> new GrammarContentDAO().findByCardId(id);
-            case "KANJI" -> new KanjiContentDAO().findByCardId(id);
-            case "READING" -> new ReadingContentDAO().findByCardId(id);
-            case "LISTENING" -> new ListeningContentDAO().findByCardId(id);
-            default -> throw new IllegalArgumentException("Unsupported section type.");
-        };
-    }
 
     public void start(long sectionId, boolean resume) throws SQLException {
         if (!SessionManager.hasRole(UserRole.STUDENT)) {
@@ -67,7 +56,7 @@ public class LearningSessionService {
             if ("STUDY".equals(activity.getActivityType())) {
                 studyTip = activity.getDescription();
                 for (Card card : cardDAO.findByActivityId(activity.getId())) {
-                    StudyContent content = loadContent(section.getSectionType(), card.getId());
+                    StudyContent content = contentService.load(section.getSectionType(), card.getId());
                     if (content == null) throw new IllegalStateException("Missing content for " + card.getTitle());
                     List<CardExample> examples = content instanceof KanaContent ? List.of()
                             : new CardExampleDAO().findByCardId(card.getId());
@@ -101,10 +90,19 @@ public class LearningSessionService {
         cards.clear();
         cards.addAll(batch);
         sessionAnswers.clear();
+        completedBeforeResume = resume ? Set.copyOf(completedIds) : Set.of();
         index = 0;
-        if (resume) {
-            while (index < cards.size() && completedIds.contains(cards.get(index).getCard().getId())) index++;
-        }
+        skipPreviouslyCompleted();
+    }
+
+    private void skipPreviouslyCompleted() {
+        while(index<cards.size() && completedBeforeResume.contains(cards.get(index).getCard().getId())) index++;
+    }
+
+    public boolean canGoBack() {
+        for(int i=index-1;i>=0;i--)
+            if(!completedBeforeResume.contains(cards.get(i).getCard().getId())) return true;
+        return false;
     }
 
     public void startPractice(PracticeMode mode) throws SQLException {
@@ -130,6 +128,7 @@ public class LearningSessionService {
                 loadPracticeCard(candidate.cardId(),candidate.sectionType());
             batch = batches.create(studentId,mode,ids);
         }
+        completedBeforeResume = Set.of();
         sectionTitle = batch.mode().getTitle();
         cards.clear();
         completedIds = new HashSet<>();
@@ -160,7 +159,7 @@ public class LearningSessionService {
         PracticeQuestion question = questionDAO.findByCardId(cardId);
         List<PracticeOption> options = optionDAO.findByPracticeCardId(cardId);
         grading.validate(question,options);
-        StudyContent content = loadContent(sectionType,question.getTargetLearningCardId());
+        StudyContent content = contentService.load(sectionType,question.getTargetLearningCardId());
         if (card == null || content == null) throw new IllegalStateException("Practice content is missing.");
         Collections.shuffle(options);
         return new SessionCard(card,content,List.of(),question,options);
@@ -179,6 +178,7 @@ public class LearningSessionService {
         progressDAO.completeCard(studentId, current.getCard().getId());
         completedIds.add(current.getCard().getId());
         index++;
+        skipPreviouslyCompleted();
     }
 
     public PracticeOption submitAnswer(long optionId) throws SQLException {
@@ -202,6 +202,7 @@ public class LearningSessionService {
         }
         if (batch != null && index == cards.size()-1) batches.finish(studentId,batch.id());
         index++;
+        skipPreviouslyCompleted();
     }
 
     public PracticeOption getCurrentAnswer() {
@@ -210,7 +211,9 @@ public class LearningSessionService {
 
     public void back() {
         requireOwner();
-        if (index > 0) index--;
+        for(int i=index-1;i>=0;i--) {
+            if(!completedBeforeResume.contains(cards.get(i).getCard().getId())) {index=i;return;}
+        }
     }
 
     private void requireOwner() {

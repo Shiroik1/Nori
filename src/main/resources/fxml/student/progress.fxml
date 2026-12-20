@@ -1,11 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.StackPane?>
-
-
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
-    <children>
-        <Label text="My Progress" />
-    </children>
-</StackPane>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.tofudev.nori.controller.student.ProgressController">
+    <content>
+        <VBox spacing="16" styleClass="studyboard-root">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <ComboBox fx:id="courseBox" promptText="Choose course" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Button text="Open Roadmap" onAction="#handleRoadmap" styleClass="secondary-button"/>
+            </HBox>
+            <Label fx:id="courseStatus" styleClass="muted-text"/>
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+            <HBox spacing="12">
+                <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="studyboard-card">
+                    <Label text="Lessons completed" styleClass="stat-caption"/>
+                    <Label fx:id="lessonValue" text="—" styleClass="stat-value"/>
+                </VBox>
+                <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="studyboard-card">
+                    <Label text="Study cards" styleClass="stat-caption"/>
+                    <Label fx:id="studyValue" text="—" styleClass="stat-value"/>
+                </VBox>
+                <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="studyboard-card">
+                    <Label text="Practice cards" styleClass="stat-caption"/>
+                    <Label fx:id="practiceValue" text="—" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+            <VBox styleClass="studyboard-card" spacing="8">
+                <Label text="Required card progress (published lessons)" styleClass="learning-heading" wrapText="true"/>
+                <Label fx:id="requiredValue" styleClass="muted-text"/>
+                <ProgressBar fx:id="requiredBar" maxWidth="Infinity" styleClass="learning-progress"/>
+            </VBox>
+            <HBox spacing="12">
+                <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="studyboard-card">
+                    <Label text="First-answer accuracy" styleClass="stat-caption"/>
+                    <Label fx:id="accuracyValue" text="—" styleClass="stat-value"/>
+                    <Label fx:id="accuracyDetail" wrapText="true" styleClass="muted-text"/>
+                </VBox>
+                <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="studyboard-card">
+                    <Label text="Estimated workload" styleClass="stat-caption"/>
+                    <Label fx:id="workloadValue" text="—" styleClass="learning-heading" wrapText="true"/>
+                    <Label fx:id="workloadDetail" wrapText="true" styleClass="muted-text"/>
+                </VBox>
+            </HBox>
+            <VBox styleClass="studyboard-card" spacing="10">
+                <Label text="Category breakdown" styleClass="learning-heading"/>
+                <VBox fx:id="categoryRows" spacing="12"/>
+            </VBox>
+            <TitledPane text="Lessons and assessments" expanded="true">
+                <content><VBox fx:id="lessonRows" spacing="8"/></content>
+            </TitledPane>
+            <TitledPane text="Recent activity (latest 30)" expanded="false">
+                <content><VBox fx:id="activityRows" spacing="8"/></content>
+            </TitledPane>
+        </VBox>
+    </content>
+</ScrollPane>

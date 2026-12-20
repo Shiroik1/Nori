@@ -5,6 +5,7 @@ import com.tofudev.nori.util.JapaneseSpeech;
 import javafx.application.Platform;
 import java.io.IOException;
 import com.tofudev.nori.service.LearningSessionService;
+import com.tofudev.nori.service.StudyContentService;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
@@ -29,6 +30,7 @@ public class LearningSessionController {
     private ToggleGroup answerGroup;
     private MediaPlayer player;
     private Process speech;
+    private boolean libraryMode;
 
     public void start(StudentShellController shell, long sectionId, boolean resume) throws SQLException {
         this.shell = shell;
@@ -43,6 +45,21 @@ public class LearningSessionController {
         renderCard();
     }
 
+    public void startLibrary(StudentShellController shell,long cardId) throws SQLException {
+        this.shell=shell;
+        SessionCard card=new StudyContentService().libraryCard(cardId);
+        libraryMode=true;
+        positionLabel.setText(card.getCard().getTitle());
+        progressLabel.setText("Studied material · Review only");
+        progressBar.setVisible(false);
+        progressBar.setManaged(false);
+        exitButton.setText("Return to Library");
+        backButton.setVisible(false);
+        backButton.setManaged(false);
+        continueButton.setText("Done");
+        renderStudy(card);
+    }
+
     private void renderCard() {
         stopAudio();
         cardContainer.getChildren().clear();
@@ -52,7 +69,7 @@ public class LearningSessionController {
         progressBar.setProgress(total == 0 ? 0 : (double) service.getCompletedCount() / total);
         progressLabel.setText(service.getCompletedCount() + " / " + total
                 + (service.isPracticeBatch() ? " questions answered" : " cards completed"));
-        backButton.setDisable(service.getIndex() == 0 || service.isFinished());
+        backButton.setDisable(service.isFinished() || !service.canGoBack());
         continueButton.setDisable(false);
         continueButton.setText("Continue");
 
@@ -213,6 +230,7 @@ public class LearningSessionController {
     }
 
     @FXML private void handleContinue() {
+        if(libraryMode) {handleExit();return;}
         if (service.isFinished()) {
             handleExit();
             return;
@@ -243,7 +261,8 @@ public class LearningSessionController {
 
     @FXML private void handleExit() {
         stopAudio();
-        if (service.isPracticeBatch()) shell.openPractice();
+        if(libraryMode) shell.openLibrary();
+        else if (service.isPracticeBatch()) shell.openPractice();
         else shell.openRoadmap();
     }
 

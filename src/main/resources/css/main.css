@@ -486,3 +486,17 @@
     -fx-border-radius: 8px;
     -fx-opacity: 1;
 }
+
+.library-list {
+    -fx-background-color: -nori-surface;
+    -fx-border-color: -nori-border;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+}
+.library-list .list-cell {
+    -fx-padding: 12px 14px;
+    -fx-background-color: -nori-surface;
+}
+.library-list .list-cell:filled:selected {
+    -fx-background-color: -nori-primary-soft;
+}
