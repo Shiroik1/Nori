@@ -50,6 +50,10 @@
                 </HBox>
                 <VBox fx:id="taskRows" spacing="8"/>
             </VBox>
+            <VBox fx:id="teacherPanel" managed="false" visible="false" styleClass="studyboard-card, lavender-panel" spacing="12">
+                <Label text="Optional teacher tasks" styleClass="learning-heading"/>
+                <VBox fx:id="teacherRows" spacing="10"/>
+            </VBox>
             <VBox spacing="8" styleClass="studyboard-card, mint-panel">
                 <Label text="Current course" styleClass="stat-caption"/>
                 <Label fx:id="courseNameLabel" styleClass="course-title"/>

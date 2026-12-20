@@ -679,3 +679,4 @@
     -fx-font-weight: bold;
 }
 .kana-shortcut:hover { -fx-background-color: #D0EAD9; }
+.attention-text { -fx-text-fill: -nori-warning; -fx-font-weight: bold; -fx-font-size: 13px; }

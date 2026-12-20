@@ -1,6 +1,6 @@
 package com.tofudev.nori.controller.admin;
 
-import com.tofudev.nori.controller.student.StudentShellController;
+
 import com.tofudev.nori.model.User;
 import com.tofudev.nori.model.UserRole;
 import com.tofudev.nori.util.NavigationUtil;
@@ -37,6 +37,16 @@ public class AdminShellController {
 
     @FXML
     private Button analyticsButton;
+    @FXML private Button classesButton,reportsButton;
+
+    @FXML private void handleClasses() throws IOException {
+        loadPage("/fxml/admin/classes.fxml","Classes");
+        setActiveButton(classesButton);
+    }
+    @FXML private void handleReports() throws IOException {
+        loadPage("/fxml/admin/monitoring.fxml","Reports");
+        setActiveButton(reportsButton);
+    }
 
     @FXML
     private Button curriculumButton;
@@ -55,7 +65,7 @@ public class AdminShellController {
 
     @FXML
     void handleAnalytics(ActionEvent event) throws IOException {
-        loadPage("/fxml/admin/analytics.fxml", "Analytics");
+        loadPage("/fxml/admin/monitoring.fxml", "Analytics");
         setActiveButton(analyticsButton);
     }
 
@@ -83,7 +93,7 @@ public class AdminShellController {
 
     @FXML
     void handleOverview(ActionEvent event) throws IOException {
-        loadPage("/fxml/admin/dashboard.fxml", "Dashboard Overview");
+        loadPage("/fxml/admin/monitoring.fxml", "Dashboard Overview");
         setActiveButton(overviewButton);
     }
 
@@ -101,7 +111,7 @@ public class AdminShellController {
 
     @FXML
     void handleStudents(ActionEvent event) throws IOException {
-        loadPage("/fxml/admin/students.fxml", "Students");
+        loadPage("/fxml/admin/monitoring.fxml", "Students");
         setActiveButton(studentsButton);
     }
 
@@ -112,12 +122,14 @@ public class AdminShellController {
         }
         User currentUser = SessionManager.getCurrentUser();
         usernameLabel.setText(currentUser.getDisplayName());
-        loadPage("/fxml/admin/dashboard.fxml", "Dashboard Overview");
+        classesButton.setVisible(currentUser.isSystemAdmin());
+        classesButton.setManaged(currentUser.isSystemAdmin());
+        loadPage("/fxml/admin/monitoring.fxml", "Dashboard Overview");
         setActiveButton(overviewButton);
     }
 
     private void loadPage(String path, String title) throws IOException {
-        URL resource = StudentShellController.class.getResource(path);
+        URL resource = AdminShellController.class.getResource(path);
         if(resource == null){
             throw new IOException("FXML resource not found: " + path);
         }
@@ -125,6 +137,7 @@ public class AdminShellController {
         try{
             FXMLLoader loader = new FXMLLoader(resource);
             Parent page = loader.load();
+            if(loader.getController() instanceof MonitoringController controller) controller.start(title);
             contentArea.getChildren().setAll(page);
             pageTitleLabel.setText(title);
         }

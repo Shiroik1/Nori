@@ -35,19 +35,6 @@ public class StreakService {
         return new Stats(run,best,Set.copyOf(days),today);
     }
 
-    public record Summary(String name,int current,int longest,int total) {}
-    public List<Summary> studentSummaries() throws SQLException {
-        if(!SessionManager.hasRole(UserRole.STAFF) || !SessionManager.getCurrentUser().isSystemAdmin())
-            throw new IllegalStateException("Student statistics require administrator access.");
-        List<Summary> rows=new ArrayList<>();
-        LocalDate today=DailyPlanService.today();
-        for(var student:dao.students().entrySet()) {
-            Stats s=calculate(dao.studyDays(student.getKey()),today);
-            rows.add(new Summary(student.getValue(),s.current(),s.longest(),s.total()));
-        }
-        return rows;
-    }
-
     public enum Mood { WELCOME, CHEER, PROUD, FOCUSED, HAPPY }
     public record Tip(Mood mood,String message) {}
     public static Tip sensei(Stats stats,boolean finished,boolean due,boolean weak) {

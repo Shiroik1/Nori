@@ -32,6 +32,8 @@
                 <Button fx:id="overviewButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleOverview" styleClass="nav-button" text="Overview" />
                 <Button fx:id="studentsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleStudents" styleClass="nav-button" text="Students" />
                 <Button fx:id="analyticsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleAnalytics" styleClass="nav-button" text="Analytics" />
+                <Button fx:id="reportsButton" maxWidth="Infinity" onAction="#handleReports" styleClass="nav-button" text="Reports"/>
+                <Button fx:id="classesButton" maxWidth="Infinity" onAction="#handleClasses" styleClass="nav-button" text="Classes"/>
                 <Button fx:id="curriculumButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleCurriculum" styleClass="nav-button" text="Curriculum" />
                 <Button fx:id="questionBankButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleQuestionBank" styleClass="nav-button" text="Question Bank" />
                 <Button fx:id="settingsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleSettings" styleClass="nav-button" text="Settings" />

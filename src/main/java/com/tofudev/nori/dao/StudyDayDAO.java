@@ -28,14 +28,4 @@ public class StudyDayDAO {
         }
         return result;
     }
-
-    public Map<Long,String> students() throws SQLException {
-        Map<Long,String> names=new LinkedHashMap<>();
-        try(var db=DatabaseConnection.getConnection();var ps=db.prepareStatement(
-                "SELECT id,display_name,username FROM accounts WHERE role='STUDENT' ORDER BY display_name,id");
-            var rs=ps.executeQuery()) {
-            while(rs.next()) names.put(rs.getLong(1),rs.getString(2)+" (@"+rs.getString(3)+")");
-        }
-        return names;
-    }
 }

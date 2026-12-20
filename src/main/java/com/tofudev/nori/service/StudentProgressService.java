@@ -54,7 +54,7 @@ public class StudentProgressService {
         long student=student();
         Map<Long,SectionCounts> sections=dao.sections(student);
         List<CourseProgress> result=new ArrayList<>();
-        for(Course course:new CourseDAO().findAll()) result.add(loadCourse(course,sections));
+        for(Course course:new CourseDAO().findAll()) result.add(loadCourse(course,sections,null));
         return result;
     }
 
@@ -62,10 +62,18 @@ public class StudentProgressService {
         long student=student();
         Course course=new CourseDAO().findById(courseId);
         if(course==null || !course.isSelectable()) throw new IllegalArgumentException("Course is unavailable.");
-        return loadCourse(course,dao.sections(student));
+        return loadCourse(course,dao.sections(student),null);
     }
 
-    private CourseProgress loadCourse(Course course,Map<Long,SectionCounts> available) throws SQLException {
+    public List<CourseProgress> monitoredRoadmap(long studentId) throws SQLException {
+        new MonitoringDAO().requireStudent(studentId);
+        var sections=dao.sections(studentId);
+        List<CourseProgress> result=new ArrayList<>();
+        for(var course:new CourseDAO().findSelectableCourses()) result.add(loadCourse(course,sections,studentId));
+        return result;
+    }
+
+    private CourseProgress loadCourse(Course course,Map<Long,SectionCounts> available,Long monitored) throws SQLException {
         List<LessonProgress> lessons=new ArrayList<>();
         Map<String,Category> categories=new LinkedHashMap<>();
         SectionCounts courseCounts=SectionCounts.EMPTY;
@@ -85,7 +93,8 @@ public class StudentProgressService {
                 if(c.studyTotal()>0) categories.put(category,categories.getOrDefault(category,new Category(category,0,0))
                         .add(c.studyDone(),c.studyTotal()));
             }
-            var assessment=new LessonAssessmentDAO().status(lesson.getId());
+            var assessments=new LessonAssessmentDAO();
+            var assessment=monitored==null ? assessments.status(lesson.getId()) : assessments.monitoredStatus(monitored,lesson.getId());
             lessons.add(new LessonProgress(lesson,List.copyOf(sections),counts,assessment,state(assessment,counts)));
             courseCounts=courseCounts.plus(counts);
         }

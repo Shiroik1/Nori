@@ -1,5 +1,6 @@
 package com.tofudev.nori.controller.student;
 
+import com.tofudev.nori.dao.MonitoringDAO;
 import com.tofudev.nori.dao.DailyPlanDAO.Entry;
 import com.tofudev.nori.dao.DailyPlanDAO.Plan;
 import com.tofudev.nori.service.*;
@@ -22,7 +23,38 @@ public class StudyboardController {
     @FXML private ProgressBar courseProgressBar,planProgressBar;
     @FXML private Button continueButton;
     @FXML private Spinner<Integer> goalSpinner;
-    @FXML private VBox taskRows;
+    @FXML private VBox taskRows,teacherPanel,teacherRows;
+    private final MonitoringDAO monitoring=new MonitoringDAO();
+
+    private void loadTeacherTasks() {
+        teacherRows.getChildren().clear();
+        teacherPanel.setManaged(false);
+        teacherPanel.setVisible(false);
+        try {
+            for(var task:monitoring.myTasks()) {
+                Label text=new Label(task.body());
+                text.setWrapText(true);
+                Label by=new Label(task.author()+(task.due()==null?"":"  ·  Due "+task.due()));
+                by.getStyleClass().add("muted-text");
+                VBox details=new VBox(4,text,by);
+                details.setMinWidth(0);
+                HBox.setHgrow(details,Priority.ALWAYS);
+                Button done=new Button("Mark done");
+                done.getStyleClass().add("secondary-button");
+                done.setOnAction(event->{
+                    try {monitoring.complete(task.id());refresh();}
+                    catch(SQLException | IllegalStateException e) {errorLabel.setText("Could not confirm completion. Refresh to check.");}
+                });
+                HBox row=new HBox(10,details,done);
+                row.setAlignment(Pos.CENTER_LEFT);
+                teacherRows.getChildren().add(row);
+            }
+            teacherPanel.setVisible(!teacherRows.getChildren().isEmpty());
+            teacherPanel.setManaged(teacherPanel.isVisible());
+        } catch(SQLException | IllegalStateException e) {
+            errorLabel.setText("Optional tasks unavailable. Check database script 15.");
+        }
+    }
     @FXML private Label streakLabel,senseiMessage;
     @FXML private javafx.scene.canvas.Canvas senseiFace;
     @FXML private void handleCalendar() {shell.openProgress();}
@@ -65,6 +97,7 @@ public class StudyboardController {
             planDateLabel.setText(DailyPlanService.today().format(DateTimeFormatter.ofPattern("EEE, dd MMM yyyy")));
             goalNoteLabel.setText(goal==plan.goal()?"Today's target: "+plan.goal()+" min":"Today's plan keeps its "+plan.goal()+" min target. New goal applies tomorrow.");
             render(plan);
+            loadTeacherTasks();
             var stats=new StreakService().currentStudent();
             streakLabel.setText("Streak  ·  "+stats.currentLabel()+(stats.studiedToday()?"  ·  Studied today":""));
             var active=plan.entries().stream().filter(e->e.available() && !e.done()).toList();

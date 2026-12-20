@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane fx:id="scroll" fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.tofudev.nori.controller.admin.MonitoringController">
+    <content>
+        <VBox styleClass="studyboard-root">
+            <Label fx:id="message" wrapText="true" visible="false" managed="false"/>
+            <VBox fx:id="browse" spacing="16">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <ComboBox fx:id="groups" prefWidth="185"/>
+                    <TextField fx:id="search" promptText="Search name, username or course" HBox.hgrow="ALWAYS"/>
+                    <CheckBox fx:id="attention" text="Needs attention"/>
+                    <Button onAction="#refresh" text="Refresh" styleClass="secondary-button"/>
+                </HBox>
+                <HBox fx:id="stats" spacing="12"/>
+                <VBox fx:id="breakdown" spacing="12"/>
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label fx:id="heading" styleClass="learning-heading" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="exportButton" onAction="#exportRows" text="Export selection as CSV" styleClass="secondary-button"/>
+                </HBox>
+                <VBox fx:id="rows" spacing="10"/>
+            </VBox>
+            <VBox fx:id="detail" spacing="14" visible="false" managed="false">
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Button text="Back" onAction="#refresh" styleClass="secondary-button"/>
+                    <Label fx:id="studentName" styleClass="learning-heading" maxWidth="Infinity" HBox.hgrow="ALWAYS" wrapText="true"/>
+                    <Button text="Export student CSV" onAction="#exportStudent" styleClass="secondary-button"/>
+                </HBox>
+                <Label fx:id="summary" wrapText="true" maxWidth="Infinity" styleClass="studyboard-card, mint-panel"/>
+                <HBox fx:id="adminActions" alignment="CENTER_LEFT" spacing="10" visible="false" managed="false">
+                    <ComboBox fx:id="membership" prefWidth="220"/>
+                    <Button text="Save class" onAction="#move" styleClass="secondary-button"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="activeButton" onAction="#toggleActive" styleClass="secondary-button"/>
+                </HBox>
+                <VBox fx:id="sections" spacing="10"/>
+                <VBox styleClass="studyboard-card" spacing="10">
+                    <Label text="My private notes" styleClass="learning-heading"/>
+                    <TextArea fx:id="note" wrapText="true" promptText="Visible only to you" prefRowCount="2"/>
+                    <Button text="Add note" onAction="#addNote" styleClass="secondary-button"/>
+                    <VBox fx:id="notes" spacing="8"/>
+                </VBox>
+                <VBox styleClass="studyboard-card, lavender-panel" spacing="10">
+                    <Label text="Optional tasks" styleClass="learning-heading"/>
+                    <TextArea fx:id="task" wrapText="true" promptText="Learning or revision task for this student" prefRowCount="2"/>
+                    <HBox spacing="10">
+                        <DatePicker fx:id="deadline" editable="false" promptText="Optional due date"/>
+                        <Button onAction="#clearDate" text="Clear date" styleClass="secondary-button"/>
+                        <Button onAction="#assign" text="Assign task" styleClass="primary-button"/>
+                    </HBox>
+                    <VBox fx:id="tasks" spacing="8"/>
+                </VBox>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

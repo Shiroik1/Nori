@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.tofudev.nori.controller.admin.ClassController">
+    <content>
+        <VBox styleClass="studyboard-root" spacing="16">
+            <Label fx:id="message" wrapText="true"/>
+            <VBox fx:id="controls" spacing="16" visible="false" managed="false">
+                <VBox styleClass="studyboard-card, mint-panel">
+                    <Label text="Create a class" styleClass="learning-heading"/>
+                    <HBox spacing="10">
+                        <TextField fx:id="name" promptText="Class name" HBox.hgrow="ALWAYS"/>
+                        <Button text="Create class" onAction="#create" styleClass="primary-button"/>
+                    </HBox>
+                    <Label text="Open Students and select a student to assign, transfer or remove them from a class." wrapText="true" styleClass="muted-text"/>
+                </VBox>
+                <VBox styleClass="studyboard-card">
+                    <Label text="Teacher access" styleClass="learning-heading"/>
+                    <HBox spacing="10">
+                        <ComboBox fx:id="groups" promptText="Class" prefWidth="240"/>
+                        <ComboBox fx:id="teachers" promptText="Teacher" prefWidth="300"/>
+                    </HBox>
+                    <HBox spacing="10">
+                        <Button text="Assign teacher" onAction="#grant" styleClass="primary-button"/>
+                        <Button text="Remove access" onAction="#revoke" styleClass="secondary-button"/>
+                    </HBox>
+                    <VBox fx:id="links" spacing="6"/>
+                </VBox>
+                <TitledPane text="Create a teacher account" expanded="false">
+                    <VBox spacing="12">
+                        <TextField fx:id="displayName" promptText="Display name"/>
+                        <TextField fx:id="username" promptText="Username"/>
+                        <PasswordField fx:id="password" promptText="Password"/>
+                        <PasswordField fx:id="repeat" promptText="Confirm password"/>
+                        <Button text="Create teacher" styleClass="primary-button" onAction="#createTeacher"/>
+                    </VBox>
+                </TitledPane>
+                <TitledPane text="Recent staff changes" expanded="false">
+                    <VBox fx:id="audit" spacing="6"/>
+                </TitledPane>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

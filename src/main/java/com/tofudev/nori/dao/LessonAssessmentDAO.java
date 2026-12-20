@@ -35,6 +35,11 @@ public class LessonAssessmentDAO {
         try (var db = DatabaseConnection.getConnection()) { return status(db,student(),lesson); }
     }
 
+    public Status monitoredStatus(long studentId,long lesson) throws SQLException {
+        new MonitoringDAO().requireStudent(studentId);
+        try(var db=DatabaseConnection.getConnection()) {return status(db,studentId,lesson);}
+    }
+
     private Status status(Connection db,long student,long lesson) throws SQLException {
         String sql = """
                 SELECT l.published AND c.selectable AS available,
