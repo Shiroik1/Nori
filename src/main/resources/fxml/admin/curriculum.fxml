@@ -1,11 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.StackPane?>
-
-
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
-    <children>
-        <Label text="Curriculum" />
-    </children>
-</StackPane>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.tofudev.nori.controller.admin.CurriculumController">
+    <content>
+        <VBox styleClass="studyboard-root" spacing="14">
+            <VBox styleClass="studyboard-card, mint-panel" spacing="8">
+                <Label text="Lesson workshop" styleClass="learning-heading"/>
+                <Label text="Select an empty slot to build a lesson. Each row creates a study card and a linked practice question. Add assessment questions in Question Bank." wrapText="true" styleClass="muted-text"/>
+                <ComboBox fx:id="slots" promptText="Select a lesson" maxWidth="Infinity"/>
+                <Label fx:id="summary" wrapText="true"/>
+            </VBox>
+            <VBox fx:id="editor" spacing="12">
+                <VBox styleClass="studyboard-card" spacing="10">
+                    <HBox spacing="8">
+                        <ComboBox fx:id="versions" promptText="Saved revisions" prefWidth="360" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                        <Button text="Open revision" onAction="#restore" styleClass="secondary-button"/>
+                    </HBox>
+                    <TextField fx:id="title" promptText="Lesson title"/>
+                    <Label wrapText="true" text="Type | Section | Three study fields | Prompt | A | B | C | D | Correct number (1–4) | Optional explanation"/>
+                    <TitledPane text="Study fields by type" expanded="false">
+                        <Label wrapText="true" text="VOCABULARY   word | reading | meaning&#10;GRAMMAR   pattern | meaning | formation&#10;KANJI   character | meanings | on reading&#10;KANA   character | reading | example word&#10;READING   passage | translation | reading support&#10;LISTENING   audio path | transcript | translation"/>
+                    </TitledPane>
+                    <TextArea fx:id="source" prefRowCount="5" wrapText="true" promptText="VOCABULARY|People|学生|がくせい|student|How do you read 学生?|がくせい|せんせい|ひと|ともだち|1"/>
+                    <FlowPane hgap="8" vgap="8">
+                        <Button fx:id="add" text="Add row" onAction="#addRow" styleClass="secondary-button"/>
+                        <Button fx:id="loadFile" text="Open file" onAction="#load" styleClass="secondary-button"/>
+                        <Button text="Preview" onAction="#previewRows" styleClass="secondary-button"/>
+                        <Button fx:id="save" text="Save draft" onAction="#saveRows" styleClass="primary-button"/>
+                        <Button fx:id="publish" text="Publish" onAction="#publish" styleClass="primary-button"/>
+                    </FlowPane>
+                </VBox>
+            </VBox>
+            <Label fx:id="message" wrapText="true" styleClass="course-title"/>
+            <VBox styleClass="studyboard-card, peach-panel" spacing="8">
+                <Label text="Review" styleClass="learning-heading"/>
+                <TextArea fx:id="preview" editable="false" wrapText="true" prefRowCount="8" promptText="Preview rows to check answers and explanations."/>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

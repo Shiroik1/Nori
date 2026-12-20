@@ -109,6 +109,8 @@ public class LessonAssessmentDAO {
         }
     }
 
+    int validCount(Connection db,long lesson) throws SQLException { return loadBank(db,lesson).size(); }
+
     private List<BankQuestion> loadBank(Connection db,long lesson) throws SQLException {
         List<BankQuestion> bank=new ArrayList<>();
         try(var stmt=db.prepareStatement("SELECT * FROM lesson_assessment_bank WHERE lesson_id=? AND enabled=TRUE ORDER BY id")) {

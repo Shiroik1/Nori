@@ -22,6 +22,7 @@ public class AdminShellController {
 
     @FXML
     private StackPane contentArea;
+    private CurriculumController editor;
 
     @FXML
     private Button questionBankButton;
@@ -40,10 +41,12 @@ public class AdminShellController {
     @FXML private Button classesButton,reportsButton;
 
     @FXML private void handleClasses() throws IOException {
+        if(editor!=null && !editor.canLeave()) return;
         loadPage("/fxml/admin/classes.fxml","Classes");
         setActiveButton(classesButton);
     }
     @FXML private void handleReports() throws IOException {
+        if(editor!=null && !editor.canLeave()) return;
         loadPage("/fxml/admin/monitoring.fxml","Reports");
         setActiveButton(reportsButton);
     }
@@ -65,12 +68,14 @@ public class AdminShellController {
 
     @FXML
     void handleAnalytics(ActionEvent event) throws IOException {
+        if(editor!=null && !editor.canLeave()) return;
         loadPage("/fxml/admin/monitoring.fxml", "Analytics");
         setActiveButton(analyticsButton);
     }
 
     @FXML
     void handleCurriculum(ActionEvent event) throws IOException {
+        if(editor!=null && !editor.canLeave()) return;
         loadPage("/fxml/admin/curriculum.fxml", "Curriculum");
         setActiveButton(curriculumButton);
     }
@@ -80,7 +85,7 @@ public class AdminShellController {
         Alert alert = NavigationUtil.alert(Alert.AlertType.CONFIRMATION);
 
         alert.setTitle("Logout");
-        alert.setHeaderText("Sure you wanna log out?");
+        alert.setHeaderText("Log out and discard unsaved edits?");
         alert.setContentText("You will be back to the login page.");
 
         if(alert.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK){
@@ -93,24 +98,28 @@ public class AdminShellController {
 
     @FXML
     void handleOverview(ActionEvent event) throws IOException {
+        if(editor!=null && !editor.canLeave()) return;
         loadPage("/fxml/admin/monitoring.fxml", "Dashboard Overview");
         setActiveButton(overviewButton);
     }
 
     @FXML
     void handleQuestionBank(ActionEvent event) throws IOException {
+        if(editor!=null && !editor.canLeave()) return;
         loadPage("/fxml/admin/question-bank.fxml", "Question Bank");
         setActiveButton(questionBankButton);
     }
 
     @FXML
     void handleSettings(ActionEvent event) throws IOException {
+        if(editor!=null && !editor.canLeave()) return;
         loadPage("/fxml/admin/settings.fxml", "Settings");
         setActiveButton(settingsButton);
     }
 
     @FXML
     void handleStudents(ActionEvent event) throws IOException {
+        if(editor!=null && !editor.canLeave()) return;
         loadPage("/fxml/admin/monitoring.fxml", "Students");
         setActiveButton(studentsButton);
     }
@@ -122,8 +131,10 @@ public class AdminShellController {
         }
         User currentUser = SessionManager.getCurrentUser();
         usernameLabel.setText(currentUser.getDisplayName());
-        classesButton.setVisible(currentUser.isSystemAdmin());
-        classesButton.setManaged(currentUser.isSystemAdmin());
+        for(Button button:new Button[]{classesButton,curriculumButton,questionBankButton,settingsButton}) {
+            button.setVisible(currentUser.isSystemAdmin());
+            button.setManaged(currentUser.isSystemAdmin());
+        }
         loadPage("/fxml/admin/monitoring.fxml", "Dashboard Overview");
         setActiveButton(overviewButton);
     }
@@ -138,6 +149,7 @@ public class AdminShellController {
             FXMLLoader loader = new FXMLLoader(resource);
             Parent page = loader.load();
             if(loader.getController() instanceof MonitoringController controller) controller.start(title);
+            editor=loader.getController() instanceof CurriculumController e ? e : null;
             contentArea.getChildren().setAll(page);
             pageTitleLabel.setText(title);
         }

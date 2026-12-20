@@ -1,11 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.StackPane?>
-
-
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
-    <children>
-        <Label text="Question Bank" />
-    </children>
-</StackPane>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.tofudev.nori.controller.admin.CurriculumController">
+    <content>
+        <VBox styleClass="studyboard-root" spacing="14">
+            <VBox styleClass="studyboard-card, lavender-panel" spacing="8">
+                <Label text="Assessment questions" styleClass="learning-heading"/>
+                <Label text="Add questions or open an existing one to edit its choices or status. Changes apply to future attempts." wrapText="true" styleClass="muted-text"/>
+                <ComboBox fx:id="slots" promptText="Select a lesson" maxWidth="Infinity"/>
+                <Label fx:id="summary" wrapText="true"/>
+            </VBox>
+            <VBox fx:id="editor" spacing="12">
+                <VBox styleClass="studyboard-card" spacing="10">
+                    <HBox spacing="8">
+                        <ComboBox fx:id="entries" promptText="Select a question" prefWidth="340" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                        <Button text="Edit" onAction="#edit" styleClass="secondary-button"/>
+                        <Button text="New" onAction="#fresh" styleClass="secondary-button"/>
+                    </HBox>
+                    <CheckBox fx:id="enabled" text="Enabled for assessments" selected="true"/>
+                    <Label wrapText="true" text="Prompt | A | B | C | D | Correct number (1–4) | Explanation | Passage | Audio | Transcript | Translation"/>
+                    <Label text="Fields after the correct number are optional. Keep empty separators before later fields." wrapText="true" styleClass="muted-text"/>
+                    <TextArea fx:id="source" prefRowCount="5" wrapText="true" promptText="How do you read 学生?|がくせい|せんせい|ひと|ともだち|1"/>
+                    <FlowPane hgap="8" vgap="8">
+                        <Button fx:id="add" text="Add row" onAction="#addRow" styleClass="secondary-button"/>
+                        <Button fx:id="loadFile" text="Open file" onAction="#load" styleClass="secondary-button"/>
+                        <Button text="Preview" onAction="#previewRows" styleClass="secondary-button"/>
+                        <Button fx:id="save" text="Save draft" onAction="#saveRows" styleClass="primary-button"/>
+                    </FlowPane>
+                </VBox>
+            </VBox>
+            <Label fx:id="message" wrapText="true" styleClass="course-title"/>
+            <VBox styleClass="studyboard-card, peach-panel" spacing="8">
+                <Label text="Review" styleClass="learning-heading"/>
+                <TextArea fx:id="preview" editable="false" wrapText="true" prefRowCount="8" promptText="Preview rows to check answers and explanations."/>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>
