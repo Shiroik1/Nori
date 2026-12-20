@@ -9,18 +9,26 @@
                 <ComboBox fx:id="courseBox" promptText="Choose course" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
                 <Button text="Open Roadmap" onAction="#handleRoadmap" styleClass="secondary-button"/>
             </HBox>
+            <VBox styleClass="studyboard-card, lavender-panel" spacing="8">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label fx:id="examHeading" styleClass="learning-heading" wrapText="true" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    <Button text="Exam settings" onAction="#handleExamSettings" styleClass="secondary-button"/>
+                </HBox>
+                <Label fx:id="examSummary" wrapText="true"/>
+                <Label fx:id="examWorkload" wrapText="true" styleClass="muted-text"/>
+            </VBox>
             <Label fx:id="courseStatus" styleClass="muted-text"/>
             <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
             <HBox spacing="12">
-                <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="studyboard-card">
+                <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="studyboard-card, mint-panel">
                     <Label text="Lessons completed" styleClass="stat-caption"/>
                     <Label fx:id="lessonValue" text="—" styleClass="stat-value"/>
                 </VBox>
-                <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="studyboard-card">
+                <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="studyboard-card, peach-panel">
                     <Label text="Study cards" styleClass="stat-caption"/>
                     <Label fx:id="studyValue" text="—" styleClass="stat-value"/>
                 </VBox>
-                <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="studyboard-card">
+                <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="studyboard-card, lavender-panel">
                     <Label text="Practice cards" styleClass="stat-caption"/>
                     <Label fx:id="practiceValue" text="—" styleClass="stat-value"/>
                 </VBox>

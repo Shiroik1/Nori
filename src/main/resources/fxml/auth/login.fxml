@@ -7,16 +7,18 @@
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="900.0" spacing="12.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tofudev.nori.controller.auth.LoginController">
+<StackPane prefHeight="650" prefWidth="900" styleClass="auth-background" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tofudev.nori.controller.auth.LoginController">
+   <VBox styleClass="auth-card" alignment="CENTER" maxWidth="408" maxHeight="-Infinity" spacing="10">
    <padding>
       <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
    </padding>
    <children>
       <VBox alignment="CENTER" prefWidth="100.0">
          <children>
-            <Label text="Nori">
+            <Label styleClass="wordmark" text="nori.">
                <font>
                   <Font name="System Bold" size="32.0" />
                </font>
@@ -28,20 +30,20 @@
             </Label>
          </children>
       </VBox>
-      <VBox maxWidth="320.0" prefWidth="100.0">
+      <VBox spacing="5" maxWidth="320.0" prefWidth="100.0">
          <children>
             <Label text="Username" />
             <TextField fx:id="usernameField" promptText="Enter your username" />
          </children>
       </VBox>
-      <VBox maxWidth="320.0" prefWidth="100.0">
+      <VBox spacing="5" maxWidth="320.0" prefWidth="100.0">
          <children>
             <Label text="Password" />
             <PasswordField fx:id="passwordField" promptText="Enter your password" />
          </children>
       </VBox>
-      <Label fx:id="errorLabel" />
-      <Button maxWidth="280.0" mnemonicParsing="false" onAction="#handleLogin" text="Login" />
+      <Label fx:id="errorLabel" styleClass="error-label" maxWidth="320" wrapText="true"/>
+      <Button defaultButton="true" styleClass="primary-button" maxWidth="320" mnemonicParsing="false" onAction="#handleLogin" text="Sign in" />
       <VBox alignment="CENTER" prefWidth="100.0">
          <children>
             <Hyperlink fx:id="registerLink" onAction="#handleRegister" text="Don't have an account?" />
@@ -50,3 +52,4 @@
       </VBox>
    </children>
 </VBox>
+</StackPane>

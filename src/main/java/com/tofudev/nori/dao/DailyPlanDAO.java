@@ -1,0 +1,128 @@
+package com.tofudev.nori.dao;
+
+import com.tofudev.nori.database.DatabaseConnection;
+import java.math.BigDecimal;
+import java.sql.*;
+import java.time.LocalDate;
+import java.util.*;
+
+public class DailyPlanDAO {
+    public record CardInfo(long id,long lessonId,long sectionId,String type,String title,
+                           BigDecimal minutes,boolean required,boolean done,Long sourceId,
+                           boolean sourceDone,LocalDate lastAttempt,Boolean correct) {}
+    public record Task(String type,long lessonId,Long cardId,LocalDate origin,BigDecimal minutes,String reason) {
+        public String key() {return type+":"+(cardId==null?lessonId:cardId);}
+    }
+    public record Entry(Task task,Long sectionId,String lesson,String section,String title,boolean done,boolean available) {}
+    public record Plan(long id,int goal,List<Entry> entries) {}
+
+    public List<CardInfo> cards(long student,long course) throws SQLException {
+        String sql="""
+            SELECT k.id,l.id,s.id,a.activity_type,k.title,k.estimated_minutes,
+                s.is_required AND a.is_required AND k.is_required,p.card_id IS NOT NULL,
+                q.target_learning_card_id,source.card_id IS NOT NULL,DATE(t.attempted_at),t.is_correct
+            FROM cards k JOIN activities a ON a.id=k.activity_id JOIN sections s ON s.id=a.section_id
+            JOIN lessons l ON l.id=s.lesson_id JOIN courses c ON c.id=l.course_id
+            LEFT JOIN student_card_progress p ON p.card_id=k.id AND p.student_id=?
+            LEFT JOIN practice_questions q ON q.card_id=k.id
+            LEFT JOIN student_card_progress source ON source.card_id=q.target_learning_card_id AND source.student_id=?
+            LEFT JOIN practice_attempts t ON t.id=(SELECT MAX(x.id) FROM practice_attempts x
+                WHERE x.student_id=? AND x.practice_card_id=k.id)
+            WHERE l.course_id=? AND l.published AND c.selectable AND s.section_type<>'ASSESSMENT'
+                AND a.activity_type IN ('STUDY','PRACTICE')
+            ORDER BY l.lesson_number,s.sort_order,CASE WHEN a.activity_type='STUDY' THEN 0 ELSE 1 END,a.sort_order,k.sort_order
+            """;
+        List<CardInfo> result=new ArrayList<>();
+        try(var db=DatabaseConnection.getConnection();var ps=db.prepareStatement(sql)) {
+            for(int i=1;i<=3;i++) ps.setLong(i,student);
+            ps.setLong(4,course);
+            try(var r=ps.executeQuery()) {while(r.next()) result.add(new CardInfo(r.getLong(1),r.getLong(2),r.getLong(3),
+                r.getString(4),r.getString(5),r.getBigDecimal(6),r.getBoolean(7),r.getBoolean(8),r.getObject(9,Long.class),
+                r.getBoolean(10),r.getObject(11,LocalDate.class),r.getObject(12,Boolean.class)));}
+        }
+        return result;
+    }
+
+    private static final String ENTRIES="""
+        SELECT t.task_type,t.lesson_id,t.card_id,t.origin_date,t.estimated_minutes,t.reason,s.id,l.title,s.title,
+          COALESCE(k.title,'Lesson assessment'),
+          CASE WHEN t.task_type='ASSESSMENT' THEN EXISTS(SELECT 1 FROM fundamentals_attempts f
+               WHERE f.student_id=p.student_id AND f.lesson_id=t.lesson_id AND f.submitted_at IS NOT NULL
+                 AND (f.score>=12 OR f.submitted_at>=t.origin_date))
+               WHEN t.task_type='REVIEW' THEN EXISTS(SELECT 1 FROM practice_attempts x
+               WHERE x.student_id=p.student_id AND x.practice_card_id=t.card_id AND x.attempted_at>=t.origin_date)
+               ELSE EXISTS(SELECT 1 FROM student_card_progress x WHERE x.student_id=p.student_id AND x.card_id=t.card_id)
+          END done,
+          l.published AND c.selectable AND l.course_id=p.course_id AND
+              (t.task_type='ASSESSMENT' OR (s.lesson_id=l.id AND a.activity_type=CASE WHEN t.task_type='REVIEW' THEN 'PRACTICE' ELSE t.task_type END)) available
+        FROM daily_study_tasks t JOIN daily_study_plans p ON p.id=t.plan_id
+        JOIN lessons l ON l.id=t.lesson_id JOIN courses c ON c.id=l.course_id
+        LEFT JOIN cards k ON k.id=t.card_id LEFT JOIN activities a ON a.id=k.activity_id LEFT JOIN sections s ON s.id=a.section_id
+        """;
+
+    private List<Entry> entries(Connection db,String filter,long student,long course,LocalDate date) throws SQLException {
+        List<Entry> result=new ArrayList<>();
+        try(var ps=db.prepareStatement(ENTRIES+filter)) {
+            ps.setLong(1,student);ps.setLong(2,course);ps.setObject(3,date);
+            try(var r=ps.executeQuery()) {while(r.next()) result.add(new Entry(new Task(r.getString(1),r.getLong(2),
+                    r.getObject(3,Long.class),r.getObject(4,LocalDate.class),r.getBigDecimal(5),r.getString(6)),
+                    r.getObject(7,Long.class),r.getString(8),r.getString(9),r.getString(10),r.getBoolean(11),r.getBoolean(12)));}
+        }
+        return result;
+    }
+
+    public List<Entry> previous(long student,long course,LocalDate date) throws SQLException {
+        try(var db=DatabaseConnection.getConnection()) {
+            return entries(db," WHERE p.student_id=? AND p.course_id=? AND p.plan_date<? ORDER BY p.plan_date,t.position_no",student,course,date);
+        }
+    }
+
+    private Plan find(Connection db,long student,long course,LocalDate date) throws SQLException {
+        try(var ps=db.prepareStatement("SELECT id,goal_minutes FROM daily_study_plans WHERE student_id=? AND course_id=? AND plan_date=?")) {
+            ps.setLong(1,student);ps.setLong(2,course);ps.setObject(3,date);
+            try(var r=ps.executeQuery()) {
+                if(!r.next()) return null;
+                long id=r.getLong(1); int goal=r.getInt(2);
+                return new Plan(id,goal,entries(db," WHERE p.student_id=? AND p.course_id=? AND p.plan_date=? ORDER BY t.position_no",student,course,date));
+            }
+        }
+    }
+    public Plan find(long student,long course,LocalDate date) throws SQLException {
+        try(var db=DatabaseConnection.getConnection()) {return find(db,student,course,date);}
+    }
+
+    public Plan create(long student,long course,LocalDate date,int goal,List<Task> tasks) throws SQLException {
+        try(var db=DatabaseConnection.getConnection()) {
+            db.setAutoCommit(false);
+            try {
+                // Same account lock used by assessment starts; prevents duplicate plans across LAN clients.
+                try(var lock=db.prepareStatement("SELECT id FROM accounts WHERE id=? FOR UPDATE")) {
+                    lock.setLong(1,student);try(var r=lock.executeQuery()) {if(!r.next()) throw new SQLException("Account unavailable.");}
+                }
+                Plan existing=find(db,student,course,date);
+                if(existing!=null) {db.commit();return existing;}
+                long id;
+                try(var ps=db.prepareStatement("INSERT INTO daily_study_plans(student_id,course_id,plan_date,goal_minutes) VALUES(?,?,?,?)",Statement.RETURN_GENERATED_KEYS)) {
+                    ps.setLong(1,student);ps.setLong(2,course);ps.setObject(3,date);ps.setInt(4,goal);ps.executeUpdate();
+                    try(var r=ps.getGeneratedKeys()) {if(!r.next()) throw new SQLException("Missing plan ID.");id=r.getLong(1);}
+                }
+                try(var ps=db.prepareStatement("INSERT INTO daily_study_tasks(plan_id,position_no,task_type,lesson_id,card_id,origin_date,estimated_minutes,reason) VALUES(?,?,?,?,?,?,?,?)")) {
+                    int position=0;
+                    for(Task task:tasks) {
+                        ps.setLong(1,id);ps.setInt(2,++position);ps.setString(3,task.type());ps.setLong(4,task.lessonId());
+                        ps.setObject(5,task.cardId());ps.setObject(6,task.origin());ps.setBigDecimal(7,task.minutes());ps.setString(8,task.reason());ps.addBatch();
+                    }
+                    if(!tasks.isEmpty()) ps.executeBatch();
+                }
+                db.commit();
+            } catch(SQLException | RuntimeException e) {db.rollback();throw e;}
+        }
+        return find(student,course,date);
+    }
+
+    public void updateGoal(long student,int goal) throws SQLException {
+        try(var db=DatabaseConnection.getConnection();var ps=db.prepareStatement("UPDATE student_profiles SET daily_goal_minutes=? WHERE student_id=?")) {
+            ps.setInt(1,goal);ps.setLong(2,student);ps.executeUpdate();
+        }
+    }
+}

@@ -97,6 +97,21 @@ public class StudentProfileDAO {
         }
     }
 
+    public void updateExam(long studentId, String level, LocalDate date, int weeks) throws SQLException {
+        String sql = """
+                UPDATE student_profiles SET has_exam_target=?, exam_level=?, exam_date=?, revision_weeks=?
+                WHERE student_id=? AND onboarding_completed=TRUE
+                """;
+        try (Connection db=DatabaseConnection.getConnection(); PreparedStatement stmt=db.prepareStatement(sql)) {
+            stmt.setBoolean(1,level!=null);
+            stmt.setString(2,level);
+            stmt.setObject(3,date,Types.DATE);
+            stmt.setInt(4,weeks);
+            stmt.setLong(5,studentId);
+            if (stmt.executeUpdate()!=1) throw new SQLException("Unable to update exam target.");
+        }
+    }
+
     private StudentProfile mapProfile(ResultSet rs) throws SQLException {
         long studentId = rs.getLong("student_id");
 

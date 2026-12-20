@@ -5,6 +5,24 @@
     <content>
         <VBox spacing="16" styleClass="studyboard-root">
             <Label fx:id="greetingLabel" styleClass="studyboard-greeting" wrapText="true"/>
+            <HBox spacing="12">
+                <VBox spacing="8" styleClass="studyboard-card, peach-panel" minWidth="275" prefWidth="280">
+                    <Label text="Daily study goal" styleClass="stat-caption"/>
+                    <Label fx:id="dailyGoalLabel" styleClass="stat-value"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Spinner fx:id="goalSpinner" prefWidth="95"/>
+                        <Button text="Save goal" onAction="#handleSaveGoal" styleClass="secondary-button"/>
+                    </HBox>
+                </VBox>
+                <VBox spacing="8" styleClass="studyboard-card, lavender-panel" HBox.hgrow="ALWAYS" minWidth="0" maxWidth="Infinity">
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Exam target" styleClass="stat-caption" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                        <Hyperlink text="Exam settings" onAction="#handleExamSettings"/>
+                    </HBox>
+                    <Label fx:id="examTargetLabel" styleClass="learning-heading" wrapText="true"/>
+                    <Label fx:id="paceLabel" styleClass="muted-text" wrapText="true"/>
+                </VBox>
+            </HBox>
             <VBox spacing="10" styleClass="studyboard-card">
                 <HBox spacing="12" alignment="CENTER_LEFT">
                     <Label text="Today's study plan" styleClass="learning-heading" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
@@ -14,13 +32,13 @@
                 <Label fx:id="planStatusLabel" wrapText="true" styleClass="muted-text"/>
                 <ProgressBar fx:id="planProgressBar" maxWidth="Infinity" styleClass="learning-progress"/>
                 <Label fx:id="goalNoteLabel" wrapText="true" styleClass="muted-text"/>
-                <VBox fx:id="taskRows" spacing="8"/>
                 <HBox spacing="10">
                     <Button fx:id="continueButton" text="Start next task" onAction="#handleContinue" styleClass="primary-button"/>
                     <Button text="Roadmap" onAction="#handleOpenRoadmap" styleClass="secondary-button"/>
                 </HBox>
+                <VBox fx:id="taskRows" spacing="8"/>
             </VBox>
-            <VBox spacing="8" styleClass="studyboard-card">
+            <VBox spacing="8" styleClass="studyboard-card, mint-panel">
                 <Label text="Current course" styleClass="stat-caption"/>
                 <Label fx:id="courseNameLabel" styleClass="course-title"/>
                 <Label fx:id="courseSubtitleLabel" styleClass="course-subtitle"/>
@@ -28,21 +46,6 @@
                 <ProgressBar fx:id="courseProgressBar" maxWidth="Infinity" styleClass="learning-progress"/>
                 <Label fx:id="nextLessonLabel" wrapText="true"/>
             </VBox>
-            <HBox spacing="12">
-                <VBox spacing="8" styleClass="studyboard-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
-                    <Label text="Daily study goal" styleClass="stat-caption"/>
-                    <Label fx:id="dailyGoalLabel" styleClass="stat-value"/>
-                    <HBox spacing="8" alignment="CENTER_LEFT">
-                        <Spinner fx:id="goalSpinner" prefWidth="95"/>
-                        <Button text="Save goal" onAction="#handleSaveGoal" styleClass="secondary-button"/>
-                    </HBox>
-                </VBox>
-                <VBox spacing="8" styleClass="studyboard-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
-                    <Label text="Exam target" styleClass="stat-caption"/>
-                    <Label fx:id="examTargetLabel" styleClass="learning-heading" wrapText="true"/>
-                    <Label fx:id="paceLabel" styleClass="muted-text" wrapText="true"/>
-                </VBox>
-            </HBox>
             <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
         </VBox>
     </content>

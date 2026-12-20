@@ -1,4 +1,4 @@
-/* Nori â€” Matcha & Washi
+/* Nori — Matcha & Washi
    Single shared JavaFX stylesheet (main.css)
    Theme tokens are defined once and inherited by the scene.
    Onboarding-specific selectors are scoped to onboarding-root.
@@ -9,30 +9,34 @@
    ========================= */
 
 .root {
-    -nori-primary: #27775D;
-    -nori-primary-hover: #205F49;
-    -nori-primary-pressed: #194D3C;
-    -nori-primary-soft: #E4F1E9;
-    -nori-primary-border: #A8CDB8;
+    -nori-primary: #356B58;
+    -nori-primary-hover: #295946;
+    -nori-primary-pressed: #224A3D;
+    -nori-primary-soft: #DDF1E5;
+    -nori-primary-border: #B1D8C3;
     -nori-accent: #8A5B20;
-    -nori-accent-soft: #F7E7C6;
-    -nori-background: #F7F8F5;
-    -nori-surface: #FFFFFF;
-    -nori-surface-alt: #EDF1EC;
-    -nori-border: #DCE5DE;
-    -nori-control-border: #819389;
-    -nori-text: #26352D;
-    -nori-text-secondary: #51645A;
-    -nori-text-on-primary: #FFFFFF;
-    -nori-success: #27775D;
-    -nori-success-bg: #E4F1E9;
+    -nori-accent-soft: #FFEBD9;
+    -nori-background: #FAF9F4;
+    -nori-surface: #FFFEFB;
+    -nori-surface-alt: #F1F5EE;
+    -nori-border: #E2E8DE;
+    -nori-control-border: #A6BEB0;
+    -nori-text: #2B4038;
+    -nori-text-secondary: #51675D;
+    -nori-text-on-primary: #204C39;
+    -nori-mint: #AFDEC2;
+    -nori-peach: #FDECDD;
+    -nori-lavender: #F0EDFC;
+    -fx-accent: -nori-primary;
+    -nori-success: #356B58;
+    -nori-success-bg: #DDF1E5;
     -nori-warning: #835412;
     -nori-warning-bg: #FFF2D5;
     -nori-danger: #A7333D;
-    -nori-danger-bg: #FCEBEC;
+    -nori-danger-bg: #FCE4E5;
 
     -nori-info: #315E89;
-    -nori-info-bg: #EAF1F9;
+    -nori-info-bg: #EEEAFB;
 
     -fx-background-color: -nori-background;
     -fx-font-size: 14px;
@@ -73,7 +77,7 @@
     -fx-background-color: transparent;
     -fx-text-fill: -nori-text;
     -fx-alignment: center-left;
-    -fx-background-radius: 8px;
+    -fx-background-radius: 12px;
     -fx-padding: 12px;
     -fx-cursor: hand;
 }
@@ -93,7 +97,7 @@
 .logout-button {
     -fx-background-color: transparent;
     -fx-text-fill: -nori-text-secondary;
-    -fx-background-radius: 8px;
+    -fx-background-radius: 12px;
     -fx-padding: 10px 16px;
     -fx-alignment: center-left;
     -fx-cursor: hand;
@@ -112,7 +116,7 @@
 .nav-button:focused,
 .logout-button:focused {
     -fx-border-color: -nori-primary;
-    -fx-border-radius: 8px;
+    -fx-border-radius: 12px;
     -fx-border-width: 1px;
 }
 
@@ -123,8 +127,8 @@
 /* Shared action buttons */
 .primary-button,
 .secondary-button {
-    -fx-background-radius: 8px;
-    -fx-border-radius: 8px;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
     -fx-border-width: 1px;
     -fx-padding: 10px 18px;
     -fx-min-height: 42px;
@@ -133,19 +137,19 @@
 }
 
 .primary-button {
-    -fx-background-color: -nori-primary;
-    -fx-border-color: -nori-primary;
+    -fx-background-color: -nori-mint;
+    -fx-border-color: #9ACFB1;
     -fx-text-fill: -nori-text-on-primary;
     -fx-font-weight: bold;
 }
 
 .primary-button:hover {
-    -fx-background-color: -nori-primary-hover;
+    -fx-background-color: #9BD4B3;
     -fx-border-color: -nori-primary-hover;
 }
 
 .primary-button:pressed {
-    -fx-background-color: -nori-primary-pressed;
+    -fx-background-color: #8BC7A5;
     -fx-border-color: -nori-primary-pressed;
 }
 
@@ -200,13 +204,13 @@
 
 .onboarding-root .onboarding-progress > .track {
     -fx-background-color: -nori-surface-alt;
-    -fx-background-radius: 8px;
+    -fx-background-radius: 12px;
     -fx-background-insets: 0;
 }
 
 .onboarding-root .onboarding-progress > .bar {
     -fx-background-color: -nori-primary;
-    -fx-background-radius: 8px;
+    -fx-background-radius: 12px;
     -fx-background-insets: 0;
     -fx-padding: 3px;
 }
@@ -305,8 +309,8 @@
     -fx-background-color: -nori-surface;
     -fx-border-color: -nori-control-border;
     -fx-border-width: 1px;
-    -fx-background-radius: 8px;
-    -fx-border-radius: 8px;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
     -fx-font-size: 14px;
     -fx-min-height: 40px;
 }
@@ -339,7 +343,7 @@
     -fx-font-size: 13px;
     -fx-text-fill: -nori-warning;
     -fx-background-color: -nori-warning-bg;
-    -fx-background-radius: 8px;
+    -fx-background-radius: 12px;
     -fx-padding: 8px 12px;
     -fx-wrap-text: true;
 }
@@ -361,27 +365,28 @@
    ========================= */
 
 .studyboard-root {
-    -fx-background-color: #F7F8F5;
+    -fx-background-color: #FAF9F4;
     -fx-padding: 24;
     -fx-spacing: 20;
 }
 
 .studyboard-greeting {
-    -fx-font-size: 14px;
-    -fx-text-fill: #76877B;
+    -fx-font-weight: bold;
+    -fx-font-size: 21px;
+    -fx-text-fill: #51675D;
 }
 
 .studyboard-card {
-    -fx-background-color: #FFFFFF;
+    -fx-background-color: #FFFEFB;
     -fx-background-radius: 14;
-    -fx-border-color: #E0E5E1;
+    -fx-border-color: #E2E8DE;
     -fx-border-radius: 14;
     -fx-padding: 20;
     -fx-spacing: 10;
 }
 
 .current-course-card {
-    -fx-background-color: #E4F1E9;
+    -fx-background-color: #DDF1E5;
     -fx-border-color: #C9DED0;
     -fx-alignment: center-left;
 }
@@ -389,7 +394,7 @@
 .course-title {
     -fx-font-size: 26px;
     -fx-font-weight: bold;
-    -fx-text-fill: #27775D;
+    -fx-text-fill: #356B58;
 }
 
 .course-characters {
@@ -399,13 +404,13 @@
 
 .stat-caption {
     -fx-font-size: 13px;
-    -fx-text-fill: #76877B;
+    -fx-text-fill: #51675D;
 }
 
 .stat-value {
     -fx-font-size: 26px;
     -fx-font-weight: bold;
-    -fx-text-fill: #26352D;
+    -fx-text-fill: #2B4038;
 }
 /* MOD-06 learning cards */
 .learning-heading {
@@ -422,7 +427,7 @@
 .learning-option {
     -fx-padding: 12px;
     -fx-background-color: -nori-surface-alt;
-    -fx-background-radius: 8px;
+    -fx-background-radius: 12px;
     -fx-font-size: 16px;
     -fx-cursor: hand;
 }
@@ -447,7 +452,7 @@
     -fx-background-radius: 14px;
 }
 .section-row {
-    -fx-background-color: -nori-surface;
+    -fx-background-color: #F4F7F2;
     -fx-background-radius: 10;
     -fx-padding: 8 12;
 }
@@ -477,13 +482,13 @@
 .learning-option.practice-choice-correct {
     -fx-background-color: #E0F2E6;
     -fx-border-color: #43865F;
-    -fx-border-radius: 8px;
+    -fx-border-radius: 12px;
     -fx-opacity: 1;
 }
 .learning-option.practice-choice-incorrect {
     -fx-background-color: #FCE5E3;
     -fx-border-color: #BC645D;
-    -fx-border-radius: 8px;
+    -fx-border-radius: 12px;
     -fx-opacity: 1;
 }
 
@@ -500,3 +505,95 @@
 .library-list .list-cell:filled:selected {
     -fx-background-color: -nori-primary-soft;
 }
+
+/* Pastel Matcha & Washi */
+.auth-background {
+    -fx-background-color: linear-gradient(to bottom right, #E0F2E8 0%, #FBF8ED 52%, #F9E5E0 100%);
+}
+.auth-card {
+    -fx-background-color: -nori-surface;
+    -fx-background-radius: 26;
+    -fx-border-color: #F2F5EC;
+    -fx-border-radius: 26;
+    -fx-effect: dropshadow(gaussian, rgba(62, 92, 72, 0.12), 32, 0, 0, 9);
+}
+.wordmark {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -nori-primary;
+}
+.auth-card .wordmark { -fx-font-size: 38px; }
+.sidebar {
+    -fx-background-color: #EAF4EB;
+    -fx-border-color: #DCE9DE;
+    -fx-border-width: 0 1 0 0;
+}
+.sidebar .wordmark { -fx-padding: 4 12 8 12; }
+.sidebar .separator .line { -fx-border-color: #D5E6D9 transparent transparent transparent; }
+.app-header {
+    -fx-background-color: -nori-surface;
+    -fx-border-color: -nori-border;
+    -fx-border-width: 0 0 1 0;
+}
+.nav-button:hover { -fx-background-color: #F8FCF6; }
+.nav-button-active, .nav-button-active:hover {
+    -fx-background-color: #C8E8D5;
+    -fx-text-fill: #244D3C;
+}
+.user-chip, .done-state, .next-state {
+    -fx-background-color: -nori-primary-soft;
+    -fx-text-fill: -nori-primary-pressed;
+    -fx-padding: 6 13;
+    -fx-background-radius: 18;
+    -fx-font-weight: bold;
+}
+.next-state { -fx-background-color: #FBE4CE; -fx-text-fill: #77461C; }
+.user-chip { -fx-background-color: -nori-lavender; -fx-text-fill: #52496D; }
+.mint-panel { -fx-background-color: #E3F3E9; -fx-border-color: #D4EADB; }
+.peach-panel { -fx-background-color: -nori-peach; -fx-border-color: #F2DECF; }
+.lavender-panel { -fx-background-color: -nori-lavender; -fx-border-color: #E6E0F5; }
+.studyboard-card { -fx-background-radius: 18; -fx-border-radius: 18; }
+.hyperlink { -fx-text-fill: -nori-primary; -fx-font-weight: bold; }
+.hyperlink:hover { -fx-underline: true; }
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: -nori-background; }
+.scroll-pane { -fx-background-insets: 0; -fx-padding: 0; }
+.scroll-bar { -fx-background-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: #BED5C7; -fx-background-radius: 8; }
+.text-field, .combo-box-base, .spinner {
+    -fx-background-color: -nori-surface;
+    -fx-border-color: -nori-control-border;
+    -fx-border-radius: 11;
+    -fx-background-radius: 11;
+    -fx-text-fill: -nori-text;
+    -fx-prompt-text-fill: #667B70;
+    -fx-min-height: 38;
+}
+.text-field { -fx-padding: 8 12; }
+.text-field:focused, .combo-box-base:focused, .spinner:focused {
+    -fx-border-color: -nori-primary;
+    -fx-effect: dropshadow(gaussian, rgba(63, 127, 90, 0.16), 6, 0, 0, 0);
+}
+.spinner .text-field, .date-picker .text-field {
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+    -fx-min-height: 32;
+}
+.spinner .increment-arrow-button, .spinner .decrement-arrow-button, .date-picker > .arrow-button {
+    -fx-background-color: -nori-primary-soft;
+    -fx-background-insets: 1;
+    -fx-background-radius: 7;
+    -fx-cursor: hand;
+}
+.learning-progress { -fx-pref-height: 10; -fx-min-height: 10; }
+.learning-progress > .track, .learning-progress > .bar {
+    -fx-background-insets: 0;
+    -fx-background-radius: 9;
+    -fx-padding: 5;
+}
+.learning-progress > .track { -fx-background-color: #DCE7DF; }
+.learning-progress > .bar { -fx-background-color: #68AA8B; }
+.learning-deck-rear { -fx-background-color: #E2DCF4; }
+.learning-deck-middle { -fx-background-color: #C5E4D1; }
+.studyboard-root .titled-pane > .title { -fx-background-radius: 12; }
+.studyboard-root .titled-pane:expanded > .title { -fx-background-radius: 12 12 0 0; }
+.studyboard-root .titled-pane > .content { -fx-border-radius: 0 0 12 12; }

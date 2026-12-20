@@ -117,6 +117,10 @@ public class StudentShellController {
         setActiveButton(studyboardButton);
     }
 
+    public void openExamSettings() {
+        try {handleSettings(null);} catch(IOException e) {showPageError("Unable to open exam settings.",e);}
+    }
+
     public void openStudyboard() {
         try {handleStudyboard(null);} catch(IOException e) {showPageError("Unable to open Studyboard.",e);}
     }

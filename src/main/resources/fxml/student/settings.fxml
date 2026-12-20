@@ -1,11 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.StackPane?>
-
-
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
-    <children>
-        <Label text="Settings" />
-    </children>
-</StackPane>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.tofudev.nori.controller.student.ExamSettingsController">
+    <content>
+        <VBox styleClass="studyboard-root" spacing="16">
+            <VBox styleClass="studyboard-card, mint-panel" spacing="10">
+                <Label text="JLPT exam planner" styleClass="stat-caption"/>
+                <Label fx:id="target" styleClass="course-title" wrapText="true"/>
+                <Label fx:id="summary" wrapText="true"/>
+                <Label fx:id="workload" styleClass="muted-text" wrapText="true"/>
+            </VBox>
+            <VBox styleClass="studyboard-card" spacing="14">
+                <Label text="Exam target" styleClass="learning-heading"/>
+                <HBox spacing="18" alignment="CENTER_LEFT">
+                    <VBox spacing="6">
+                        <Label text="JLPT level"/>
+                        <ComboBox fx:id="level" prefWidth="116" promptText="Level"/>
+                    </VBox>
+                    <VBox spacing="6">
+                        <Label text="Exam date"/>
+                        <DatePicker fx:id="date" editable="false" prefWidth="190" promptText="Choose a date"/>
+                    </VBox>
+                    <VBox spacing="6">
+                        <Label text="Revision weeks"/>
+                        <Spinner fx:id="weeks" prefWidth="124"/>
+                    </VBox>
+                </HBox>
+                <Label fx:id="preview" wrapText="true" styleClass="muted-text"/>
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Button fx:id="save" text="Save target" styleClass="primary-button" onAction="#handleSave"/>
+                    <Button fx:id="remove" text="Remove target" styleClass="secondary-button" onAction="#handleRemove"/>
+                </HBox>
+                <Label fx:id="message" wrapText="true"/>
+            </VBox>
+            <VBox styleClass="studyboard-card, peach-panel">
+                <Label text="How the estimate works" styleClass="learning-heading"/>
+                <Label wrapText="true" text="The estimate uses your daily goal, remaining required cards and 15 minutes per outstanding assessment. Extra practice, retakes and breaks can move the finish date later."/>
+                <Label wrapText="true" text="Final revision fills spare time with previously answered questions. Changes apply to new daily plans. Today's saved tasks stay in place."/>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

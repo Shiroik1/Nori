@@ -26,6 +26,7 @@ public class StudyboardController {
 
     public void setShell(StudentShellController shell) {this.shell=shell;}
     @FXML private void initialize() {refresh();}
+    @FXML private void handleExamSettings() {shell.openExamSettings();}
     @FXML private void handleRefresh() {refresh();}
     @FXML private void handleOpenRoadmap() {shell.openRoadmap();}
     @FXML private void handleContinue() {shell.openDailySession();}
@@ -47,7 +48,6 @@ public class StudyboardController {
             int goal=profile.getDailyGoalMinutes()==null?15:profile.getDailyGoalMinutes();
             dailyGoalLabel.setText(goal+" min/day");
             goalSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(10,240,Math.max(10,Math.min(240,goal)),5));
-            examTargetLabel.setText(Boolean.TRUE.equals(profile.getHasExamTarget())?"JLPT "+profile.getExamLevel()+" · "+profile.getExamDate():"Not set");
             var progress=new StudentProgressService().course(course.getId());
             int size=progress.lessons().size();
             courseProgressBar.setProgress(size==0?0:progress.completedLessons()/(double)size);
@@ -55,7 +55,9 @@ public class StudyboardController {
             var next=progress.nextLesson();
             nextLessonLabel.setText(progress.complete()?"Course complete. Review your material on Roadmap.":
                     next==null?"No lesson slots available.":next.lesson().getTitle()+" · "+next.state().label());
-            paceLabel.setText(DailyPlanService.pace(profile,progress,DailyPlanService.today()));
+            var exam=ExamPlannerService.calculate(profile,progress,DailyPlanService.today());
+            examTargetLabel.setText(exam.heading());
+            paceLabel.setText(exam.summary());
             Plan plan=planner.load(progress);
             planDateLabel.setText(DailyPlanService.today().format(DateTimeFormatter.ofPattern("EEE, dd MMM yyyy")));
             goalNoteLabel.setText(goal==plan.goal()?"Today's target: "+plan.goal()+" min":"Today's plan keeps its "+plan.goal()+" min target. New goal applies tomorrow.");
@@ -86,7 +88,7 @@ public class StudyboardController {
         for(var group:groups) {
             Entry first=group.getFirst();
             String title=switch(first.task().type()) {case "STUDY" -> "Learn";case "PRACTICE" -> "Practice";case "REVIEW" -> "Review";default -> "Assessment";};
-            String reason=switch(first.task().reason()) {case "CARRY" -> "Carried forward";case "DUE" -> "Due review";case "WEAK" -> "Previous mistakes";default -> "Sequential learning";};
+            String reason=switch(first.task().reason()) {case "CARRY" -> "Carried forward";case "DUE" -> "Due review";case "REVISION" -> "Final revision";case "WEAK" -> "Previous mistakes";default -> "Sequential learning";};
             long finished=group.stream().filter(Entry::done).count();
             long blocked=group.stream().filter(e->!e.done()&&!e.available()).count();
             BigDecimal estimate=group.stream().map(e->e.task().minutes()).reduce(BigDecimal.ZERO,BigDecimal::add);
@@ -96,7 +98,7 @@ public class StudyboardController {
             detail.setWrapText(true);detail.getStyleClass().add("muted-text");
             VBox info=new VBox(4,heading,detail);HBox.setHgrow(info,Priority.ALWAYS);
             Label state=new Label(finished==group.size()?"Completed":blocked==group.size()?"Unavailable":group.stream().anyMatch(next::contains)?"Up next":"Pending");
-            state.getStyleClass().add("muted-text");
+            state.getStyleClass().add(finished==group.size()?"done-state":group.stream().anyMatch(next::contains)?"next-state":"muted-text");
             HBox row=new HBox(12,info,state);row.setAlignment(Pos.CENTER_LEFT);row.getStyleClass().add("section-row");taskRows.getChildren().add(row);
         }
         if(plan.entries().isEmpty()) taskRows.getChildren().add(new Label("No assigned work today. Browse available lessons or return tomorrow for reviews."));

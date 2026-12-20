@@ -5,6 +5,8 @@ import com.tofudev.nori.model.*;
 import com.tofudev.nori.service.StudentProgressService;
 import com.tofudev.nori.service.StudentProgressService.*;
 import com.tofudev.nori.service.StudyboardService;
+import com.tofudev.nori.service.ExamPlannerService;
+import com.tofudev.nori.service.DailyPlanService;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
@@ -17,6 +19,8 @@ import java.time.format.DateTimeFormatter;
 public class ProgressController {
     @FXML private ComboBox<Course> courseBox;
     @FXML private Label courseStatus;
+    @FXML private Label examHeading, examSummary, examWorkload;
+    @FXML private void handleExamSettings() {shell.openExamSettings();}
     @FXML private Label lessonValue;
     @FXML private Label studyValue;
     @FXML private Label practiceValue;
@@ -56,6 +60,10 @@ public class ProgressController {
         if(selected==null) return;
         try {
             CourseProgress progress=service.course(selected.getId());
+            var exam=ExamPlannerService.calculate(new StudyboardService().getCurrentProfile(),progress,DailyPlanService.today());
+            examHeading.setText(exam.heading());
+            examSummary.setText(exam.summary());
+            examWorkload.setText(exam.workload(progress));
             var counts=progress.counts();
             int lessonCount=progress.lessons().size();
             courseStatus.setText(progress.complete()?"Course complete":
@@ -138,7 +146,7 @@ public class ProgressController {
 
     @FXML private void handleRoadmap() {shell.openRoadmap();}
     private void clear() {
-        for(Label l:new Label[]{courseStatus,lessonValue,studyValue,practiceValue,requiredValue,
+        for(Label l:new Label[]{examHeading,examSummary,examWorkload,courseStatus,lessonValue,studyValue,practiceValue,requiredValue,
                 accuracyValue,accuracyDetail,workloadValue,workloadDetail}) l.setText("—");
         requiredBar.setProgress(0);
         categoryRows.getChildren().clear();

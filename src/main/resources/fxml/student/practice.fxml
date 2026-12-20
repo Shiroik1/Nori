@@ -8,15 +8,15 @@
             <Label text="Practise what you've learned" styleClass="course-title" wrapText="true"/>
             <Label text="Up to 10 questions per batch. Answers are saved as you go." styleClass="muted-text" wrapText="true"/>
             <HBox spacing="12">
-                <VBox styleClass="studyboard-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <VBox styleClass="studyboard-card, mint-panel" HBox.hgrow="ALWAYS" maxWidth="Infinity">
                     <Label text="Available questions" styleClass="stat-caption"/>
                     <Label fx:id="learnedLabel" text="—" styleClass="stat-value"/>
                 </VBox>
-                <VBox styleClass="studyboard-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <VBox styleClass="studyboard-card, peach-panel" HBox.hgrow="ALWAYS" maxWidth="Infinity">
                     <Label text="First-answer accuracy" styleClass="stat-caption"/>
                     <Label fx:id="firstAccuracyLabel" text="—" styleClass="stat-value"/>
                 </VBox>
-                <VBox styleClass="studyboard-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <VBox styleClass="studyboard-card, lavender-panel" HBox.hgrow="ALWAYS" maxWidth="Infinity">
                     <Label text="Mistakes to review" styleClass="stat-caption"/>
                     <Label fx:id="mistakesLabel" text="—" styleClass="stat-value"/>
                 </VBox>
