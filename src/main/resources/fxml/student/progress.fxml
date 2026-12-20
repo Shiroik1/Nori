@@ -5,6 +5,17 @@
             fx:controller="com.tofudev.nori.controller.student.ProgressController">
     <content>
         <VBox spacing="16" styleClass="studyboard-root">
+            <VBox styleClass="studyboard-card" spacing="8">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Study calendar" styleClass="learning-heading" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    <Button fx:id="previousMonth" text="‹" accessibleText="Previous month" disable="true" onAction="#handlePreviousMonth" styleClass="secondary-button"/>
+                    <Label fx:id="monthLabel" minWidth="135" alignment="CENTER"/>
+                    <Button fx:id="nextMonth" text="›" accessibleText="Next month" disable="true" onAction="#handleNextMonth" styleClass="secondary-button"/>
+                </HBox>
+                <Label fx:id="streakSummary" wrapText="true"/>
+                <GridPane fx:id="calendar" hgap="6" vgap="4"/>
+                <Label text="Green days include study, practice, submitted assessments or flashcard ratings across all courses." styleClass="muted-text" wrapText="true"/>
+            </VBox>
             <HBox alignment="CENTER_LEFT" spacing="12">
                 <ComboBox fx:id="courseBox" promptText="Choose course" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
                 <Button text="Open Roadmap" onAction="#handleRoadmap" styleClass="secondary-button"/>

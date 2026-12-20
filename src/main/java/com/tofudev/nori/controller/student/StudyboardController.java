@@ -23,6 +23,9 @@ public class StudyboardController {
     @FXML private Button continueButton;
     @FXML private Spinner<Integer> goalSpinner;
     @FXML private VBox taskRows;
+    @FXML private Label streakLabel,senseiMessage;
+    @FXML private javafx.scene.canvas.Canvas senseiFace;
+    @FXML private void handleCalendar() {shell.openProgress();}
 
     public void setShell(StudentShellController shell) {this.shell=shell;}
     @FXML private void initialize() {refresh();}
@@ -62,8 +65,17 @@ public class StudyboardController {
             planDateLabel.setText(DailyPlanService.today().format(DateTimeFormatter.ofPattern("EEE, dd MMM yyyy")));
             goalNoteLabel.setText(goal==plan.goal()?"Today's target: "+plan.goal()+" min":"Today's plan keeps its "+plan.goal()+" min target. New goal applies tomorrow.");
             render(plan);
+            var stats=new StreakService().currentStudent();
+            streakLabel.setText("Streak  ·  "+stats.currentLabel()+(stats.studiedToday()?"  ·  Studied today":""));
+            var active=plan.entries().stream().filter(e->e.available() && !e.done()).toList();
+            boolean finished=active.isEmpty() && plan.entries().stream().anyMatch(Entry::done);
+            var tip=StreakService.sensei(stats,finished,
+                    active.stream().anyMatch(e->"DUE".equals(e.task().reason())),
+                    active.stream().anyMatch(e->"WEAK".equals(e.task().reason())));
+            senseiMessage.setText(tip.message());
+            SenseiFace.draw(senseiFace,tip.mood());
         } catch(SQLException | IllegalArgumentException | IllegalStateException e) {
-            errorLabel.setText("Unable to load today's plan. Check database setup (scripts 12 and 13) and connection.");
+            errorLabel.setText("Unable to load today's plan. Check database setup (scripts 12–14) and connection.");
             e.printStackTrace();
         }
     }

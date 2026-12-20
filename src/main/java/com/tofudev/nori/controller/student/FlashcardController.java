@@ -16,6 +16,7 @@ import java.util.stream.Collectors;
 public class FlashcardController {
     @FXML private VBox browse,editor,review,answerBox;
     @FXML private Label dueCount,weakCount,totalCount,editTitle,position,deckLabel,prompt,answer,noteLabel,error;
+    @FXML private Button hiragana,katakana;
     @FXML private Button dueButton,weakButton,allButton,editButton,archiveButton,singleButton,leaveButton,revealButton;
     @FXML private ComboBox<String> decks,deckName;
     @FXML private TextField search;
@@ -43,15 +44,19 @@ public class FlashcardController {
                 Label title=new Label(text);
                 title.maxWidthProperty().bind(view.widthProperty().subtract(60));
                 title.getStyleClass().add("learning-heading");
-                Label detail=new Label(card.deck()+"  ·  Due "+card.due()+"  ·  "+card.reviews()+" reviews"
+                Label detail=new Label(card.deckLabel()+"  ·  "+card.scheduleLabel()+"  ·  "+card.reviews()+" reviews"
                         +(card.rating()==null?"":"  ·  "+card.rating()));
                 detail.getStyleClass().add("muted-text");
                 detail.maxWidthProperty().bind(view.widthProperty().subtract(60));
                 setGraphic(new VBox(4,title,detail));
             }
         });
-        for(Button button:List.of(editButton,archiveButton,singleButton))
-            button.disableProperty().bind(list.getSelectionModel().selectedItemProperty().isNull());
+        var selected=list.getSelectionModel().selectedItemProperty();
+        singleButton.disableProperty().bind(selected.isNull());
+        var readOnly=javafx.beans.binding.Bindings.createBooleanBinding(
+                ()->selected.get()==null || selected.get().builtIn(),selected);
+        editButton.disableProperty().bind(readOnly);
+        archiveButton.disableProperty().bind(readOnly);
         search.textProperty().addListener((obs,old,value)->filter());
         decks.valueProperty().addListener((obs,old,value)->filter());
         reload(null);
@@ -67,18 +72,33 @@ public class FlashcardController {
 
     private void reload(String selected) throws SQLException {
         cards=service.list();
-        var names=cards.stream().map(Flashcard::deck).distinct().sorted().toList();
+        shortcut(hiragana,"Hiragana","あ");
+        shortcut(katakana,"Katakana","ア");
+        var names=cards.stream().sorted(Comparator.comparing(Flashcard::builtIn).reversed()
+                .thenComparing(Flashcard::deck)).map(Flashcard::deckLabel).distinct().toList();
         decks.getItems().setAll("All decks");
         decks.getItems().addAll(names);
-        deckName.getItems().setAll(names);
+        deckName.getItems().setAll(cards.stream().filter(c->!c.builtIn()).map(Flashcard::deck).distinct().sorted().toList());
         decks.getSelectionModel().select(selected==null?0:Math.max(0,names.indexOf(selected)+1));
         filter();
         show(browse);
     }
 
+    private void shortcut(Button button,String name,String symbol) {
+        var deck=cards.stream().filter(c->c.builtIn() && c.deck().equals(name)).toList();
+        button.setDisable(deck.isEmpty());
+        long started=deck.stream().filter(c->!c.unstarted()).count();
+        button.setText(symbol+"   "+name+"   ·   "+(deck.isEmpty()?"Unavailable":started+" / "+deck.size()+" studied"));
+        button.setOnAction(event->{
+            search.clear();
+            decks.setValue(deck.getFirst().deckLabel());
+            begin(deck);
+        });
+    }
+
     private void filter() {
         String query=search.getText().strip().toLowerCase(Locale.ROOT);
-        var filtered=cards.stream().filter(c->decks.getSelectionModel().getSelectedIndex()<=0 || c.deck().equals(decks.getValue()))
+        var filtered=cards.stream().filter(c->decks.getSelectionModel().getSelectedIndex()<=0 || c.deckLabel().equals(decks.getValue()))
                 .filter(c->(c.front()+" "+c.back()+" "+c.notes()).toLowerCase(Locale.ROOT).contains(query)).toList();
         list.getItems().setAll(filtered);
         list.setPlaceholder(new Label(cards.isEmpty()?"Create your first card or choose a studied card from Library.":"No cards match your search."));
@@ -105,7 +125,7 @@ public class FlashcardController {
 
     @FXML private void library() {shell.openLibrary();}
     @FXML private void create() {
-        showEditor(null,decks.getSelectionModel().getSelectedIndex()>0?decks.getValue():"Personal","","","");
+        showEditor(null,deckName.getItems().contains(decks.getValue())?decks.getValue():"Personal","","","");
     }
     @FXML private void edit() {
         var c=list.getSelectionModel().getSelectedItem();
@@ -178,7 +198,7 @@ public class FlashcardController {
         }
         var card=queue.get(index);
         position.setText("Card "+(index+1)+" of "+queue.size());
-        deckLabel.setText(card.deck()+"  ·  Due "+card.due());
+        deckLabel.setText(card.deckLabel()+"  ·  "+card.scheduleLabel());
         prompt.setText(card.front());
         answer.setText(card.back());
         noteLabel.setText(card.notes());

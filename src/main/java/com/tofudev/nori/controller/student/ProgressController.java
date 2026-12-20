@@ -5,6 +5,9 @@ import com.tofudev.nori.model.*;
 import com.tofudev.nori.service.StudentProgressService;
 import com.tofudev.nori.service.StudentProgressService.*;
 import com.tofudev.nori.service.StudyboardService;
+import com.tofudev.nori.service.StreakService;
+import java.time.YearMonth;
+import java.util.Locale;
 import com.tofudev.nori.service.ExamPlannerService;
 import com.tofudev.nori.service.DailyPlanService;
 import javafx.fxml.FXML;
@@ -18,6 +21,47 @@ import java.time.format.DateTimeFormatter;
 
 public class ProgressController {
     @FXML private ComboBox<Course> courseBox;
+    @FXML private Label streakSummary,monthLabel;
+    @FXML private GridPane calendar;
+    @FXML private Button nextMonth,previousMonth;
+    private StreakService.Stats stats;
+    private YearMonth month;
+    private YearMonth firstMonth;
+
+    @FXML private void handlePreviousMonth() {month=month.minusMonths(1);renderCalendar();}
+    @FXML private void handleNextMonth() {month=month.plusMonths(1);renderCalendar();}
+
+    private void renderCalendar() {
+        monthLabel.setText(month.format(DateTimeFormatter.ofPattern("MMMM yyyy",Locale.ENGLISH)));
+        previousMonth.setDisable(!month.isAfter(firstMonth));
+        nextMonth.setDisable(!month.isBefore(YearMonth.from(stats.today())));
+        calendar.getChildren().clear();
+        String[] headers={"Mon","Tue","Wed","Thu","Fri","Sat","Sun"};
+        for(int i=0;i<7;i++) {
+            var label=new Label(headers[i]);
+            label.getStyleClass().add("muted-text");
+            GridPane.setHalignment(label,javafx.geometry.HPos.CENTER);
+            calendar.add(label,i,0);
+        }
+        int start=month.atDay(1).getDayOfWeek().getValue()-1;
+        for(int i=1;i<=month.lengthOfMonth();i++) {
+            var day=month.atDay(i);
+            Label cell=new Label(String.valueOf(i));
+            cell.setMaxWidth(Double.MAX_VALUE);
+            cell.setAlignment(Pos.CENTER);
+            cell.getStyleClass().add("calendar-day");
+            boolean active=stats.days().contains(day);
+            if(active) cell.getStyleClass().add("calendar-studied");
+            if(day.equals(stats.today())) cell.getStyleClass().add("calendar-today");
+            if(day.isAfter(stats.today())) cell.setOpacity(0.42);
+            String description=day+(active?" · Studied":day.isAfter(stats.today())?" · Upcoming":" · No activity");
+            cell.setAccessibleText(description);
+            cell.setTooltip(new Tooltip(description));
+            int offset=start+i-1;
+            calendar.add(cell,offset%7,1+offset/7);
+        }
+    }
+
     @FXML private Label courseStatus;
     @FXML private Label examHeading, examSummary, examWorkload;
     @FXML private void handleExamSettings() {shell.openExamSettings();}
@@ -43,6 +87,17 @@ public class ProgressController {
         errorLabel.setVisible(false);
         try {
             var profile=new StudyboardService().getCurrentProfile();
+            stats=new StreakService().currentStudent();
+            month=YearMonth.from(stats.today());
+            firstMonth=YearMonth.from(stats.days().stream().min(java.time.LocalDate::compareTo).orElse(stats.today()));
+            streakSummary.setText("Current streak  "+stats.currentLabel()+"     ·     Longest  "+stats.longest()
+                    +"     ·     Total study days  "+stats.total());
+            for(int i=0;i<7;i++) {
+                var column=new ColumnConstraints();
+                column.setPercentWidth(100.0/7);
+                calendar.getColumnConstraints().add(column);
+            }
+            renderCalendar();
             courseBox.getItems().setAll(new CourseDAO().findSelectableCourses());
             Course selected=courseBox.getItems().stream().filter(c->Long.valueOf(c.getId()).equals(profile.getSelectedCourseId()))
                     .findFirst().orElse(courseBox.getItems().isEmpty()?null:courseBox.getItems().getFirst());

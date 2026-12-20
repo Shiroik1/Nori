@@ -77,7 +77,7 @@ public class StudentShellController {
             pageTitleLabel.setText("Flashcards");
             setActiveButton(assigned.isEmpty()?flashcardsButton:studyboardButton);
         } catch(IOException | SQLException | IllegalArgumentException | IllegalStateException e) {
-            showPageError("Unable to open flashcards. Check database script 13. "+e.getMessage(),e);
+            showPageError("Unable to open flashcards. Check database scripts 13 and 14. "+e.getMessage(),e);
         }
     }
 
@@ -133,6 +133,10 @@ public class StudentShellController {
 
     public void openExamSettings() {
         try {handleSettings(null);} catch(IOException e) {showPageError("Unable to open exam settings.",e);}
+    }
+
+    public void openProgress() {
+        try {handleProgress(null);} catch(IOException e) {showPageError("Unable to open progress.",e);}
     }
 
     public void openStudyboard() {

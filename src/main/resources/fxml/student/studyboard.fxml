@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.canvas.Canvas?>
 <?import javafx.scene.layout.*?>
 <ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tofudev.nori.controller.student.StudyboardController">
     <content>
         <VBox spacing="16" styleClass="studyboard-root">
             <Label fx:id="greetingLabel" styleClass="studyboard-greeting" wrapText="true"/>
+            <HBox spacing="16" alignment="CENTER_LEFT" styleClass="sensei-panel">
+                <Canvas fx:id="senseiFace" width="88" height="84" accessibleText="Nori Sensei"/>
+                <VBox spacing="6" HBox.hgrow="ALWAYS" minWidth="0" maxWidth="Infinity">
+                    <Label text="Nori Sensei" styleClass="learning-heading"/>
+                    <Label fx:id="senseiMessage" wrapText="true"/>
+                </VBox>
+                <VBox spacing="4" alignment="CENTER_RIGHT">
+                    <Label fx:id="streakLabel" styleClass="done-state"/>
+                    <Hyperlink text="Study calendar" onAction="#handleCalendar"/>
+                </VBox>
+            </HBox>
             <HBox spacing="12">
                 <VBox spacing="8" styleClass="studyboard-card, peach-panel" minWidth="275" prefWidth="280">
                     <Label text="Daily study goal" styleClass="stat-caption"/>

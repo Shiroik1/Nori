@@ -11,6 +11,11 @@
                     <Button text="From Library" onAction="#library" styleClass="secondary-button"/>
                     <Button text="New card" onAction="#create" styleClass="primary-button"/>
                 </HBox>
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Label text="Built-in decks" styleClass="stat-caption"/>
+                    <Button fx:id="hiragana" text="あ  Hiragana" styleClass="secondary-button, kana-shortcut" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="katakana" text="ア  Katakana" styleClass="secondary-button, kana-shortcut" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                </HBox>
                 <HBox spacing="14">
                     <VBox styleClass="studyboard-card, mint-panel" prefWidth="250" HBox.hgrow="ALWAYS">
                         <Label text="Due now" styleClass="stat-caption"/>

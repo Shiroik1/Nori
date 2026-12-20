@@ -7,11 +7,32 @@ import java.time.*;
 import java.util.*;
 
 public class FlashcardDAO {
+    // Only the 46 basic characters of each script. Special sounds belong to lesson 3.
+    public void ensureKanaDecks(long student, LocalDate today) throws SQLException {
+        String sql = """
+            INSERT INTO flashcards(student_id,deck,front_text,back_text,notes,due_date,builtin_card_id)
+            SELECT ?,CASE WHEN l.lesson_number=1 THEN 'Hiragana' ELSE 'Katakana' END,
+                   kc.character_text,CONCAT_WS(CHAR(10),kc.reading,kc.example_word,kc.example_meaning),'',?,k.id
+            FROM courses c JOIN lessons l ON l.course_id=c.id JOIN sections s ON s.lesson_id=l.id
+            JOIN activities a ON a.section_id=s.id JOIN cards k ON k.activity_id=a.id
+            JOIN kana_content kc ON kc.card_id=k.id
+            LEFT JOIN flashcards f ON f.student_id=? AND f.builtin_card_id=k.id
+            WHERE c.code='FUNDAMENTALS' AND l.lesson_number IN (1,2) AND l.published AND c.selectable
+              AND s.section_type='KANA' AND a.activity_type='STUDY' AND f.id IS NULL
+            ORDER BY l.lesson_number,s.sort_order,a.sort_order,k.sort_order
+            ON DUPLICATE KEY UPDATE builtin_card_id=VALUES(builtin_card_id)
+            """;
+        try(var db=DatabaseConnection.getConnection();var ps=db.prepareStatement(sql)) {
+            ps.setLong(1,student); ps.setObject(2,today); ps.setLong(3,student);
+            ps.executeUpdate();
+        }
+    }
+
     public List<Flashcard> list(long student) throws SQLException {
         String sql = """
             SELECT f.id, f.deck, f.front_text, f.back_text, f.notes, f.due_date,
                    f.interval_days, f.last_rating, f.revision,
-                   (SELECT COUNT(*) FROM flashcard_reviews r WHERE r.flashcard_id=f.id)
+                   (SELECT COUNT(*) FROM flashcard_reviews r WHERE r.flashcard_id=f.id), f.builtin_card_id IS NOT NULL
             FROM flashcards f WHERE f.student_id=? AND f.archived=FALSE
             ORDER BY f.due_date, CASE WHEN f.last_rating IN ('AGAIN','HARD') THEN 0 ELSE 1 END, f.id
             """;
@@ -21,7 +42,7 @@ public class FlashcardDAO {
             try (var rs=ps.executeQuery()) {
                 while(rs.next()) result.add(new Flashcard(rs.getLong(1),student,rs.getString(2),rs.getString(3),
                         rs.getString(4),rs.getString(5),rs.getObject(6,LocalDate.class),rs.getInt(7),
-                        rs.getString(8),rs.getInt(9),rs.getInt(10)));
+                        rs.getString(8),rs.getInt(9),rs.getInt(10),rs.getBoolean(11)));
             }
         }
         return result;
@@ -29,7 +50,7 @@ public class FlashcardDAO {
 
     public List<Long> dueIds(long student, LocalDate date) throws SQLException {
         String sql = """
-            SELECT id FROM flashcards WHERE student_id=? AND archived=FALSE AND due_date<=?
+            SELECT id FROM flashcards WHERE student_id=? AND archived=FALSE AND due_date<=? AND (builtin_card_id IS NULL OR last_rating IS NOT NULL)
             ORDER BY due_date, CASE WHEN last_rating IN ('AGAIN','HARD') THEN 0 ELSE 1 END, id
             """;
         List<Long> ids=new ArrayList<>();
@@ -41,11 +62,44 @@ public class FlashcardDAO {
         return ids;
     }
 
+    public List<String> personalDecks(long student) throws SQLException {
+        List<String> decks=new ArrayList<>();
+        try(var db=DatabaseConnection.getConnection();var ps=db.prepareStatement(
+                "SELECT DISTINCT deck FROM flashcards WHERE student_id=? AND archived=FALSE AND builtin_card_id IS NULL ORDER BY deck")) {
+            ps.setLong(1,student);
+            try(var rs=ps.executeQuery()) {while(rs.next()) decks.add(rs.getString(1));}
+        }
+        return decks;
+    }
+
+    public boolean addWord(long student,String deck,String front,String back,LocalDate date) throws SQLException {
+        try(var db=DatabaseConnection.getConnection()) {
+            db.setAutoCommit(false);
+            try {
+                try(var ps=db.prepareStatement("SELECT id FROM accounts WHERE id=? FOR UPDATE")) {
+                    ps.setLong(1,student);
+                    try(var rs=ps.executeQuery()) {if(!rs.next()) throw new SQLException("Student unavailable.");}
+                }
+                // Binary comparison preserves distinctions such as か vs が and あ vs ア.
+                try(var ps=db.prepareStatement("SELECT id FROM flashcards WHERE student_id=? AND archived=FALSE AND builtin_card_id IS NULL AND deck=? AND CAST(front_text AS BINARY)=CAST(? AS BINARY) AND CAST(back_text AS BINARY)=CAST(? AS BINARY)")) {
+                    ps.setLong(1,student); ps.setString(2,deck); ps.setString(3,front); ps.setString(4,back);
+                    try(var rs=ps.executeQuery()) {if(rs.next()) {db.commit();return false;}}
+                }
+                try(var ps=db.prepareStatement("INSERT INTO flashcards(student_id,deck,front_text,back_text,notes,due_date) VALUES(?,?,?,?,'',?)")) {
+                    ps.setLong(1,student);ps.setString(2,deck);ps.setString(3,front);ps.setString(4,back);ps.setObject(5,date);
+                    ps.executeUpdate();
+                }
+                db.commit();
+                return true;
+            } catch(SQLException e) {db.rollback();throw e;}
+        }
+    }
+
     public void save(long student, Flashcard original, String deck, String front, String back,
                      String notes, LocalDate today) throws SQLException {
         String sql = original==null
                 ? "INSERT INTO flashcards(deck,front_text,back_text,notes,student_id,due_date) VALUES(?,?,?,?,?,?)"
-                : "UPDATE flashcards SET deck=?,front_text=?,back_text=?,notes=?,revision=revision+1 WHERE student_id=? AND id=? AND revision=? AND archived=FALSE";
+                : "UPDATE flashcards SET deck=?,front_text=?,back_text=?,notes=?,revision=revision+1 WHERE student_id=? AND id=? AND revision=? AND archived=FALSE AND builtin_card_id IS NULL";
         try (var db=DatabaseConnection.getConnection(); var ps=db.prepareStatement(sql)) {
             ps.setString(1,deck); ps.setString(2,front); ps.setString(3,back);
             ps.setString(4,notes); ps.setLong(5,student);
@@ -56,7 +110,7 @@ public class FlashcardDAO {
     }
 
     public void archive(long student, Flashcard card) throws SQLException {
-        String sql="UPDATE flashcards SET archived=TRUE,revision=revision+1 WHERE student_id=? AND id=? AND revision=? AND archived=FALSE";
+        String sql="UPDATE flashcards SET archived=TRUE,revision=revision+1 WHERE student_id=? AND id=? AND revision=? AND archived=FALSE AND builtin_card_id IS NULL";
         try (var db=DatabaseConnection.getConnection(); var ps=db.prepareStatement(sql)) {
             ps.setLong(1,student); ps.setLong(2,card.id()); ps.setInt(3,card.revision());
             check(ps.executeUpdate());

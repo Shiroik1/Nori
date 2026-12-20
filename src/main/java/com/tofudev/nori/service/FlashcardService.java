@@ -18,14 +18,32 @@ public class FlashcardService {
         return id;
     }
 
-    public List<Flashcard> list() throws SQLException {return dao.list(student(null));}
+    public List<Flashcard> list() throws SQLException {
+        long owner=student(null);
+        dao.ensureKanaDecks(owner,DailyPlanService.today());
+        return dao.list(owner);
+    }
+
+    public List<String> personalDecks() throws SQLException {return dao.personalDecks(student(null));}
+
+    public boolean addWord(String deck,Draft word) throws SQLException {
+        validate(deck,word.front(),word.back(),"");
+        return dao.addWord(student(null),deck.strip(),word.front().strip(),word.back().strip(),DailyPlanService.today());
+    }
 
     public void save(Flashcard original,String deck,String front,String back,String notes) throws SQLException {
-        if(deck.isBlank() || front.isBlank() || back.isBlank()) throw new IllegalArgumentException("Enter a deck, front and back.");
+        if(original!=null && original.builtIn()) throw new IllegalArgumentException("Built-in cards are read-only.");
+        validate(deck,front,back,notes);
+        dao.save(student(original),original,deck.strip(),front.strip(),back.strip(),notes.strip(),DailyPlanService.today());
+    }
+
+    private void validate(String deck,String front,String back,String notes) {
+        if(deck==null || front==null || back==null || deck.isBlank() || front.isBlank() || back.isBlank()) throw new IllegalArgumentException("Enter a deck, front and back.");
         if(deck.strip().length()>60) throw new IllegalArgumentException("Use at most 60 characters for the deck name.");
         if(front.length()>10000 || back.length()>10000 || notes.length()>10000)
             throw new IllegalArgumentException("Keep each side and notes within 10,000 characters.");
-        dao.save(student(original),original,deck.strip(),front.strip(),back.strip(),notes.strip(),DailyPlanService.today());
+        if(deck.strip().endsWith(" · Built-in") || deck.strip().equals("All decks"))
+            throw new IllegalArgumentException("Choose another personal deck name.");
     }
 
     public void archive(Flashcard card) throws SQLException {dao.archive(student(card),card);}
@@ -35,7 +53,9 @@ public class FlashcardService {
 
     public record Draft(String deck,String front,String back) {}
     public Draft fromLibrary(long cardId) throws SQLException {
-        var card=new StudyContentService().libraryCard(cardId);
+        return draft(new StudyContentService().libraryCard(cardId));
+    }
+    public Draft draft(SessionCard card) {
         return switch(card.content()) {
             case KanaContent k -> new Draft("Kana",k.getCharacterText(),lines(k.getReading(),k.getExampleWord(),k.getExampleMeaning()));
             case VocabularyContent v -> new Draft("Vocabulary",v.word(),lines(v.reading(),v.meaning(),v.partOfSpeech()));

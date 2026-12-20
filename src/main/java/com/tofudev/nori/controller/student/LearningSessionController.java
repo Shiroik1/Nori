@@ -6,6 +6,9 @@ import javafx.application.Platform;
 import java.io.IOException;
 import com.tofudev.nori.service.LearningSessionService;
 import com.tofudev.nori.service.StudyContentService;
+import com.tofudev.nori.service.FlashcardService;
+import javafx.scene.layout.HBox;
+import javafx.geometry.Pos;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
@@ -26,6 +29,8 @@ public class LearningSessionController {
     @FXML private Button continueButton;
 
     private final LearningSessionService service = new LearningSessionService();
+    private final FlashcardService flashcards = new FlashcardService();
+    private String preferredDeck;
     private StudentShellController shell;
     private ToggleGroup answerGroup;
     private MediaPlayer player;
@@ -151,11 +156,59 @@ public class LearningSessionController {
             }
             default -> throw new IllegalStateException("Unknown study card.");
         }
+        if(card.content() instanceof VocabularyContent || card.content() instanceof KanjiContent)
+            addDeckPicker("Add to deck",flashcards.draft(card));
+        if(card.content() instanceof KanaContent kana && kana.getExampleWord()!=null && !kana.getExampleWord().isBlank()
+                && kana.getExampleMeaning()!=null && !kana.getExampleMeaning().isBlank())
+            addDeckPicker("Save example word",new FlashcardService.Draft("Vocabulary",kana.getExampleWord(),kana.getExampleMeaning()));
         for (CardExample example : card.examples()) {
             add(example.japaneseText(), "learning-passage");
             reveal("Reading", example.reading());
             add(example.englishText(), "muted-text");
         }
+    }
+
+    private void addDeckPicker(String action, FlashcardService.Draft draft) {
+        Button open=new Button(action);
+        open.getStyleClass().add("secondary-button");
+        HBox controls=new HBox(8,open);
+        controls.setAlignment(Pos.CENTER);
+        Label feedback=label("","muted-text");
+        feedback.managedProperty().bind(feedback.textProperty().isNotEmpty());
+        cardContainer.getChildren().addAll(controls,feedback);
+        open.setOnAction(event->{
+            ComboBox<String> deck=new ComboBox<>();
+            try {
+                deck.getItems().setAll(flashcards.personalDecks());
+            } catch(SQLException | IllegalStateException ex) {
+                feedback.setText("Unable to load decks. Check your connection and database script 14.");
+                return;
+            }
+            deck.setEditable(true);
+            deck.setPrefWidth(235);
+            deck.setPromptText("Choose or type a deck");
+            deck.setValue(preferredDeck==null?draft.deck():preferredDeck);
+            Button save=new Button("Save");
+            save.getStyleClass().add("primary-button");
+            Button cancel=new Button("Cancel");
+            cancel.getStyleClass().add("secondary-button");
+            cancel.setOnAction(e->{controls.getChildren().setAll(open);feedback.setText("");});
+            save.setOnAction(e->{
+                try {
+                    String name=deck.getEditor().getText().strip();
+                    boolean added=flashcards.addWord(name,draft);
+                    preferredDeck=name;
+                    feedback.setText((added?"Saved to ":"Already in ")+name+".");
+                    controls.getChildren().setAll(open);
+                } catch(IllegalArgumentException | IllegalStateException ex) {
+                    feedback.setText(ex.getMessage());
+                } catch(SQLException ex) {
+                    feedback.setText("Could not confirm the save. Retry when connected.");
+                }
+            });
+            feedback.setText("Choose a personal deck or type a new name.");
+            controls.getChildren().setAll(deck,save,cancel);
+        });
     }
 
     private void add(String text, String style) {

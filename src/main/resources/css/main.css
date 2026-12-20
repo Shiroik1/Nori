@@ -651,3 +651,31 @@
 .scroll-bar .increment-arrow, .scroll-bar .decrement-arrow, .titled-pane > .title > .arrow-button > .arrow {
     -fx-background-color: -nori-primary-pressed;
 }
+
+.sensei-panel {
+    -fx-background-color: #E3F3E9;
+    -fx-background-radius: 18;
+    -fx-padding: 10 18;
+}
+.sensei-panel .done-state { -fx-background-color: #C5E9D3; }
+.calendar-day {
+    -fx-padding: 4 6;
+    -fx-background-color: -nori-surface-alt;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-border-color: transparent;
+}
+.calendar-studied {
+    -fx-background-color: -nori-mint;
+    -fx-text-fill: -nori-primary-pressed;
+    -fx-font-weight: bold;
+}
+.calendar-today { -fx-border-color: -nori-primary; }
+
+.kana-shortcut {
+    -fx-background-color: #E8F4E9;
+    -fx-border-color: #C4DDCA;
+    -fx-text-fill: -nori-primary-pressed;
+    -fx-font-weight: bold;
+}
+.kana-shortcut:hover { -fx-background-color: #D0EAD9; }
