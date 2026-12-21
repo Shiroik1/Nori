@@ -3,12 +3,13 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<ScrollPane fitToWidth="true" fitToHeight="false" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.tofudev.nori.controller.student.LearningSessionController">
-    <content>
+    <center>
+    <ScrollPane fx:id="cardScroll" fitToWidth="true">
         <VBox spacing="16" styleClass="studyboard-root">
             <HBox alignment="CENTER_LEFT" spacing="12">
-                <Label fx:id="positionLabel" styleClass="muted-text"/>
+                <Label fx:id="positionLabel" styleClass="learning-heading" minWidth="0" wrapText="true"/>
                 <Region HBox.hgrow="ALWAYS"/>
                 <Button fx:id="exitButton" text="Return to roadmap" onAction="#handleExit" styleClass="secondary-button"/>
             </HBox>
@@ -25,6 +26,11 @@
                     <StackPane.margin><Insets bottom="14"/></StackPane.margin>
                 </VBox>
             </StackPane>
+        </VBox>
+    </ScrollPane>
+    </center>
+    <bottom>
+        <VBox spacing="6" styleClass="session-footer">
             <Label fx:id="errorLabel" wrapText="true" styleClass="error-label"/>
             <HBox alignment="CENTER_RIGHT" spacing="12">
                 <Button fx:id="backButton" text="Back" onAction="#handleBack" styleClass="secondary-button"/>
@@ -32,5 +38,5 @@
                 <Button fx:id="continueButton" text="Continue" onAction="#handleContinue" styleClass="primary-button"/>
             </HBox>
         </VBox>
-    </content>
-</ScrollPane>
+    </bottom>
+</BorderPane>

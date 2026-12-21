@@ -22,6 +22,7 @@ public class StudyboardController {
             examTargetLabel,paceLabel,errorLabel,planDateLabel,planStatusLabel,nextLessonLabel,goalNoteLabel;
     @FXML private ProgressBar courseProgressBar,planProgressBar;
     @FXML private Button continueButton;
+    @FXML private Label taskCaption, taskTitle, taskDetail;
     @FXML private Spinner<Integer> goalSpinner;
     @FXML private VBox taskRows,teacherPanel,teacherRows;
     private final MonitoringDAO monitoring=new MonitoringDAO();
@@ -60,7 +61,27 @@ public class StudyboardController {
     @FXML private void handleCalendar() {shell.openProgress();}
 
     public void setShell(StudentShellController shell) {this.shell=shell;}
-    @FXML private void initialize() {refresh();}
+    @FXML private GridPane goals;
+    @FXML private VBox dailyGoal, examGoal;
+
+    @FXML private void initialize() {
+        for (Label note : List.of(goalNoteLabel,errorLabel,taskDetail)) {
+            note.managedProperty().bind(note.textProperty().isNotEmpty());
+            note.visibleProperty().bind(note.managedProperty());
+        }
+        continueButton.managedProperty().bind(continueButton.visibleProperty());
+        goals.widthProperty().addListener((obs, before, after) -> {
+            if ((before.doubleValue() < 650) != (after.doubleValue() < 650))
+                arrangeGoals(after.doubleValue() < 650);
+        });
+        arrangeGoals(true);
+        refresh();
+    }
+
+    private void arrangeGoals(boolean narrow) {
+        GridPane.setConstraints(examGoal, narrow ? 0 : 1, narrow ? 1 : 0);
+        GridPane.setHgrow(dailyGoal, narrow ? Priority.ALWAYS : Priority.NEVER);
+    }
     @FXML private void handleExamSettings() {shell.openExamSettings();}
     @FXML private void handleRefresh() {refresh();}
     @FXML private void handleOpenRoadmap() {shell.openRoadmap();}
@@ -72,6 +93,10 @@ public class StudyboardController {
 
     private void refresh() {
         errorLabel.setText("");taskRows.getChildren().clear();continueButton.setDisable(true);
+        continueButton.setVisible(false);
+        taskCaption.setText("TODAY’S PLAN");
+        taskTitle.setText("Your study plan");
+        taskDetail.setText("");
         planProgressBar.setProgress(0);planStatusLabel.setText("—");goalNoteLabel.setText("");paceLabel.setText("");
         try {
             var profile=studyboard.getCurrentProfile();var course=studyboard.getSelectedCourse(profile);
@@ -95,7 +120,7 @@ public class StudyboardController {
             paceLabel.setText(exam.summary());
             Plan plan=planner.load(progress);
             planDateLabel.setText(DailyPlanService.today().format(DateTimeFormatter.ofPattern("EEE, dd MMM yyyy")));
-            goalNoteLabel.setText(goal==plan.goal()?"Today's target: "+plan.goal()+" min":"Today's plan keeps its "+plan.goal()+" min target. New goal applies tomorrow.");
+            goalNoteLabel.setText(goal==plan.goal()?"":"Today's plan keeps its "+plan.goal()+" min target. New goal applies tomorrow.");
             render(plan);
             loadTeacherTasks();
             var stats=new StreakService().currentStudent();
@@ -129,22 +154,54 @@ public class StudyboardController {
                 +(unavailable>0?" · "+unavailable+" unavailable":""));
         var next=DailyPlanService.nextGroup(plan);
         continueButton.setDisable(next.isEmpty());
-        continueButton.setText(next.isEmpty()?"No remaining tasks":"Start next task");
+        continueButton.setVisible(!next.isEmpty());
+        if (next.isEmpty()) {
+            taskCaption.setText("TODAY’S PLAN");
+            taskTitle.setText(available > 0 ? "You’re all caught up" : "Explore your course");
+            taskDetail.setText(unavailable > 0 ? "Some tasks are unavailable. You can still browse lessons."
+                    : "Pick a lesson to study at your own pace.");
+        } else {
+            Entry first = next.getFirst();
+            String type = first.task().type();
+            String action = switch (type) {
+                case "STUDY" -> "Study";
+                case "PRACTICE" -> "Practice";
+                case "REVIEW" -> "Review";
+                case "FLASHCARD" -> "Review flashcards";
+                default -> "Open assessment";
+            };
+            BigDecimal duration = next.stream().map(e -> e.task().minutes()).reduce(BigDecimal.ZERO, BigDecimal::add);
+            taskCaption.setText("UP NEXT   ·   " + minutes(duration) + " MIN");
+            taskTitle.setText(first.lesson());
+            taskDetail.setText(Objects.toString(first.section(), type.equals("FLASHCARD") ? "Due for review" : "Lesson assessment")
+                    + (type.equals("ASSESSMENT") ? "  ·  15 questions" : "  ·  " + next.size() + (next.size()==1 ? " card" : " cards")));
+            continueButton.setText(action + "  →");
+        }
         for(var group:groups) {
             Entry first=group.getFirst();
-            String title=switch(first.task().type()) {case "FLASHCARD" -> "Review";case "STUDY" -> "Learn";case "PRACTICE" -> "Practice";case "REVIEW" -> "Review";default -> "Assessment";};
-            String reason=switch(first.task().reason()) {case "CARRY" -> "Carried forward";case "DUE" -> "Due review";case "REVISION" -> "Final revision";case "WEAK" -> "Previous mistakes";default -> "Sequential learning";};
+            String title=switch(first.task().type()) {
+                case "STUDY" -> "Study";
+                case "PRACTICE" -> "Practice";
+                case "REVIEW", "FLASHCARD" -> "Review";
+                default -> "Assessment";
+            };
+            String reason=switch(first.task().reason()) {case "CARRY" -> "Carried forward";case "DUE" -> "Due review";case "REVISION" -> "Final revision";case "WEAK" -> "Previous mistakes";default -> "New material";};
             long finished=group.stream().filter(Entry::done).count();
             long blocked=group.stream().filter(e->!e.done()&&!e.available()).count();
             BigDecimal estimate=group.stream().map(e->e.task().minutes()).reduce(BigDecimal.ZERO,BigDecimal::add);
-            Label heading=new Label(title+" · "+first.lesson()+(first.section()==null?"":" / "+first.section()));
-            heading.setWrapText(true);heading.getStyleClass().add("learning-heading");
-            Label detail=new Label(reason+" · "+finished+" / "+group.size()+" done · "+minutes(estimate)+" min"+(blocked>0?" · "+blocked+" unavailable":""));
+            Label heading=new Label(title+" · "+Objects.toString(first.section(),first.lesson()));
+            heading.setWrapText(true);heading.getStyleClass().add("plan-summary");
+            Label detail=new Label((first.section()==null ? "" : first.lesson()+" · ")+("NEW".equals(first.task().reason()) ? "" : reason+" · ")+finished+" / "+group.size()+" done · "+minutes(estimate)+" min"+(blocked>0?" · "+blocked+" unavailable":""));
             detail.setWrapText(true);detail.getStyleClass().add("muted-text");
-            VBox info=new VBox(4,heading,detail);HBox.setHgrow(info,Priority.ALWAYS);
+            VBox info=new VBox(4,heading,detail);info.setMinWidth(0);HBox.setHgrow(info,Priority.ALWAYS);
             Label state=new Label(finished==group.size()?"Completed":blocked==group.size()?"Unavailable":group.stream().anyMatch(next::contains)?"Up next":"Pending");
             state.getStyleClass().add(finished==group.size()?"done-state":group.stream().anyMatch(next::contains)?"next-state":"muted-text");
-            HBox row=new HBox(12,info,state);row.setAlignment(Pos.CENTER_LEFT);row.getStyleClass().add("section-row");taskRows.getChildren().add(row);
+            boolean active = group.stream().anyMatch(next::contains);
+            Label step = new Label(finished == group.size() ? "✓" : String.valueOf(taskRows.getChildren().size()+1));
+            step.getStyleClass().add("step-marker");
+            HBox row=new HBox(12,step,info,state);
+            if (active) row.getStyleClass().add("current-step");
+            row.setAlignment(Pos.CENTER_LEFT);row.getStyleClass().add("section-row");taskRows.getChildren().add(row);
         }
         if(plan.entries().isEmpty()) taskRows.getChildren().add(new Label("No assigned work today. Browse available lessons or return tomorrow for reviews."));
         else if(next.isEmpty()) taskRows.getChildren().add(new Label(unavailable>0?"Available tasks finished. Some content is unavailable.":"Today's plan is complete!"));

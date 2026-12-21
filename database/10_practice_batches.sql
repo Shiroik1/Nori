@@ -24,3 +24,5 @@ CREATE TABLE IF NOT EXISTS practice_batch_items (
     FOREIGN KEY(attempt_id) REFERENCES practice_attempts(id),
     CHECK(position_no > 0)
 );
+
+use nori;

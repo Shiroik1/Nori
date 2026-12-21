@@ -42,6 +42,8 @@
             <PasswordField fx:id="passwordField" promptText="Enter your password" />
          </children>
       </VBox>
+      <Hyperlink fx:id="connectionCheck" text="Check database connection" onAction="#checkConnection"/>
+      <Label fx:id="connectionStatus" styleClass="muted-text" managed="false" visible="false" maxWidth="320" wrapText="true"/>
       <Label fx:id="errorLabel" styleClass="error-label" maxWidth="320" wrapText="true"/>
       <Button defaultButton="true" styleClass="primary-button" maxWidth="320" mnemonicParsing="false" onAction="#handleLogin" text="Sign in" />
       <VBox alignment="CENTER" prefWidth="100.0">

@@ -1,0 +1,997 @@
+lesson	word	reading	meaning
+1	あなた	あなた	you
+1	あの方	あのかた	that person (polite)
+1	あの人	あのひと	that person
+1	いいえ	いいえ	no
+1	医者	いしゃ	doctor
+1	おいくつ	おいくつ	how old? (polite)
+1	お名前は？	おなまえは？	what is your name?
+1	会社員	かいしゃいん	company employee
+1	学生	がくせい	student
+1	～から来ました	～からきました	I come from …
+1	教師	きょうし	teacher (occupation)
+1	銀行員	ぎんこういん	bank employee
+1	研究者	けんきゅうしゃ	researcher
+1	こちらは～さんです	こちらは～さんです	this is Mr. or Ms. …
+1	～歳	～さい	… years old
+1	～さん	～さん	polite name suffix
+1	失礼ですが	しつれいですが	excuse me, but …
+1	社員	しゃいん	employee of a specific company
+1	～人	～じん	person of a nationality
+1	先生	せんせい	teacher; instructor (title)
+1	大学	だいがく	university
+1	だれ	だれ	who?
+1	～ちゃん	～ちゃん	affectionate name suffix
+1	［どうぞ］よろしく［お願いします］	［どうぞ］よろしく［おねがいします］	pleased to meet you
+1	どなた	どなた	who? (polite)
+1	何歳	なんさい	how old?
+1	はい	はい	yes
+1	初めまして	はじめまして	nice to meet you
+1	よろしく［お願いします］	よろしく［おねがいします］	I look forward to knowing you
+1	わたし	わたし	I; me
+2	あ	あ	ah; oh
+2	あの～	あの～	that … over there
+2	あのう	あのう	excuse me; um
+2	ありがとう［ございます］	ありがとう［ございます］	thank you
+2	あれ	あれ	that one over there
+2	いす	いす	chair
+2	英語	えいご	English language
+2	えっ	えっ	what?; really?
+2	鉛筆	えんぴつ	pencil
+2	［お］土産	［お］みやげ	souvenir
+2	カード	カード	card
+2	かぎ	かぎ	key
+2	傘	かさ	umbrella
+2	かばん	かばん	bag
+2	カメラ	カメラ	camera
+2	車	くるま	car
+2	～語	～ご	… language
+2	コーヒー	コーヒー	coffee
+2	こちらこそ［どうぞ］よろしく［お願いします］	こちらこそ［どうぞ］よろしく［おねがいします］	likewise, pleased to meet you
+2	この～	この～	this …
+2	これ	これ	this one
+2	これからお世話になります	これからおせわになります	I look forward to your support
+2	コンピューター	コンピューター	computer
+2	雑誌	ざっし	magazine
+2	CD	シーディー	compact disc
+2	辞書	じしょ	dictionary
+2	シャープペンシル	シャープペンシル	mechanical pencil
+2	新聞	しんぶん	newspaper
+2	そう	そう	so; that way
+2	そうですか	そうですか	I see; is that so?
+2	その～	その～	that … near you
+2	それ	それ	that one near you
+2	違います	ちがいます	that's incorrect; differ
+2	チョコレート	チョコレート	chocolate
+2	机	つくえ	desk
+2	手帳	てちょう	pocket organizer
+2	テレビ	テレビ	television
+2	どうぞ	どうぞ	here you are; go ahead
+2	［どうも］ありがとう［ございます］	［どうも］ありがとう［ございます］	thank you very much
+2	時計	とけい	clock; watch
+2	何	なん	what? (before certain sounds)
+2	日本語	にほんご	Japanese language
+2	ノート	ノート	notebook
+2	ボールペン	ボールペン	ballpoint pen
+2	本	ほん	book
+2	土産	みやげ	souvenir
+2	名刺	めいし	business card
+2	ラジオ	ラジオ	radio
+3	あそこ	あそこ	over there
+3	あちら	あちら	over there (polite)
+3	いくら	いくら	how much?
+3	いらっしゃいませ	いらっしゃいませ	welcome (to a shop)
+3	受付	うけつけ	reception desk
+3	うち	うち	home; our company
+3	売り場	うりば	sales floor; department
+3	エスカレーター	エスカレーター	escalator
+3	エレベーター	エレベーター	elevator
+3	～円	～えん	… yen
+3	［お］国	［お］くに	country; home country
+3	お手洗い	おてあらい	restroom
+3	～階	～かい／がい	floor of a building
+3	会議室	かいぎしつ	meeting room
+3	会社	かいしゃ	company
+3	階段	かいだん	stairs
+3	教室	きょうしつ	classroom
+3	［～を］ください	［～を］ください	… please; please give me …
+3	靴	くつ	shoes
+3	国	くに	country
+3	ここ	ここ	here
+3	こちら	こちら	this way; here (polite)
+3	自動販売機	じどうはんばいき	vending machine
+3	事務所	じむしょ	office
+3	じゃ	じゃ	well then
+3	食堂	しょくどう	dining hall
+3	すみません	すみません	excuse me; sorry
+3	千	せん	thousand
+3	そこ	そこ	there
+3	そちら	そちら	that way; there (polite)
+3	地下	ちか	basement; underground
+3	電話	でんわ	telephone
+3	トイレ	トイレ	toilet; restroom
+3	どうも	どうも	thanks; very much
+3	どこ	どこ	where?
+3	どちら	どちら	which way?; where? (polite)
+3	何階	なんがい	which floor?
+3	ネクタイ	ネクタイ	necktie
+3	百	ひゃく	hundred
+3	部屋	へや	room
+3	万	まん	ten thousand
+3	［～を］見せてください	［～を］みせてください	please show me …
+3	ロビー	ロビー	lobby
+3	ワイン	ワイン	wine
+4	朝	あさ	morning
+4	あさって	あさって	day after tomorrow
+4	あした	あした	tomorrow
+4	今	いま	now
+4	映画	えいが	film; movie
+4	起きます	おきます	get up; wake up
+4	おととい	おととい	day before yesterday
+4	終わります	おわります	finish
+4	会議	かいぎ	meeting
+4	火曜日	かようび	Tuesday
+4	～から	～から	from; starting at
+4	きのう	きのう	yesterday
+4	きょう	きょう	today
+4	銀行	ぎんこう	bank
+4	金曜日	きんようび	Friday
+4	けさ	けさ	this morning
+4	月曜日	げつようび	Monday
+4	午後	ごご	afternoon; p.m.
+4	午前	ごぜん	morning; a.m.
+4	今晩	こんばん	tonight
+4	～時	～じ	… o'clock
+4	試験	しけん	exam
+4	水曜日	すいようび	Wednesday
+4	そちら	そちら	that way; there (polite)
+4	大変ですね	たいへんですね	that sounds tough
+4	デパート	デパート	department store
+4	～と～	～と～	… and …
+4	図書館	としょかん	library
+4	土曜日	どようび	Saturday
+4	何時	なんじ	what time?
+4	何番	なんばん	what number?
+4	何分	なんぷん	how many minutes?; what minute?
+4	何曜日	なんようび	what day of the week?
+4	日曜日	にちようび	Sunday
+4	寝ます	ねます	go to bed; sleep
+4	働きます	はたらきます	work
+4	半	はん	half past
+4	晩	ばん	evening
+4	番号	ばんごう	number
+4	美術館	びじゅつかん	art museum
+4	病院	びょういん	hospital
+4	昼	ひる	noon; daytime
+4	昼休み	ひるやすみ	lunch break
+4	～分	～ふん／ぷん	… minutes
+4	勉強します	べんきょうします	study
+4	毎朝	まいあさ	every morning
+4	毎日	まいにち	every day
+4	毎晩	まいばん	every evening
+4	～まで	～まで	until; up to
+4	木曜日	もくようび	Thursday
+4	休み	やすみ	break; day off
+4	休みます	やすみます	rest; take a break
+4	郵便局	ゆうびんきょく	post office
+4	夜	よる	night
+5	ありがとうございました	ありがとうございました	thank you for what you did
+5	歩いて	あるいて	on foot
+5	行きます	いきます	go
+5	いつ	いつ	when?
+5	５日	いつか	fifth day of the month; five days
+5	駅	えき	station
+5	帰ります	かえります	return home
+5	家族	かぞく	family
+5	～月	～がつ	month of the year
+5	学校	がっこう	school
+5	彼女	かのじょ	she; girlfriend
+5	彼	かれ	he; boyfriend
+5	来ます	きます	come
+5	急行	きゅうこう	express train
+5	去年	きょねん	last year
+5	９日	ここのか	ninth day of the month; nine days
+5	ことし	ことし	this year
+5	今月	こんげつ	this month
+5	今週	こんしゅう	this week
+5	自転車	じてんしゃ	bicycle
+5	１４日	じゅうよっか	fourteenth day of the month; fourteen days
+5	新幹線	しんかんせん	bullet train
+5	スーパー	スーパー	supermarket
+5	先月	せんげつ	last month
+5	先週	せんしゅう	last week
+5	そうですね	そうですね	that's right; let me think
+5	タクシー	タクシー	taxi
+5	誕生日	たんじょうび	birthday
+5	地下鉄	ちかてつ	subway
+5	１日	ついたち	first day of the month
+5	次の	つぎの	the next …
+5	電車	でんしゃ	train
+5	どういたしまして	どういたしまして	you're welcome
+5	［どうも］ありがとうございました	［どうも］ありがとうございました	thank you very much for what you did
+5	１０日	とおか	tenth day of the month; ten days
+5	特急	とっきゅう	limited express train
+5	友達	ともだち	friend
+5	７日	なのか	seventh day of the month; seven days
+5	何月	なんがつ	which month?
+5	何日	なんにち	what day of the month?
+5	何年	なんねん	what year?
+5	２４日	にじゅうよっか	twenty-fourth day of the month; twenty-four days
+5	～日	～にち	day of the month; days
+5	～年	～ねん	calendar year
+5	バス	バス	bus
+5	２０日	はつか	twentieth day of the month; twenty days
+5	～番線	～ばんせん	track number; platform number
+5	飛行機	ひこうき	airplane
+5	人	ひと	person
+5	一人で	ひとりで	alone
+5	普通	ふつう	local train; ordinary
+5	２日	ふつか	second day of the month; two days
+5	船	ふね	ship; boat
+5	３日	みっか	third day of the month; three days
+5	６日	むいか	sixth day of the month; six days
+5	８日	ようか	eighth day of the month; eight days
+5	４日	よっか	fourth day of the month; four days
+5	来月	らいげつ	next month
+5	来週	らいしゅう	next week
+5	来年	らいねん	next year
+6	会います	あいます	meet someone
+6	朝ごはん	あさごはん	breakfast
+6	いいですね	いいですね	sounds good
+6	いっしょに	いっしょに	together
+6	いつも	いつも	always
+6	ええ	ええ	yes; that's right
+6	［お］酒	［お］さけ	alcohol; sake
+6	お茶	おちゃ	green tea
+6	［お］花見	［お］はなみ	cherry blossom viewing
+6	買います	かいます	buy
+6	書きます	かきます	write
+6	聞きます	ききます	listen; hear
+6	牛乳	ぎゅうにゅう	milk
+6	果物	くだもの	fruit
+6	紅茶	こうちゃ	black tea
+6	ごはん	ごはん	cooked rice; meal
+6	魚	さかな	fish
+6	酒	さけ	alcoholic drink
+6	サッカー	サッカー	soccer
+6	します	します	do
+6	写真	しゃしん	photograph
+6	じゃ、また［あした］	じゃ、また［あした］	see you [tomorrow]
+6	ジュース	ジュース	juice; soft drink
+6	宿題	しゅくだい	homework
+6	吸います	すいます	smoke a cigarette
+6	それから	それから	after that; also
+6	たばこ	たばこ	cigarette; tobacco
+6	食べます	たべます	eat
+6	卵	たまご	egg
+6	ちょっと	ちょっと	a little; briefly
+6	手紙	てがみ	letter
+6	テニス	テニス	tennis
+6	時々	ときどき	sometimes
+6	撮ります	とります	take a photograph
+6	何	なに	what?
+6	何ですか	なんですか	what is it?
+6	肉	にく	meat
+6	庭	にわ	garden
+6	飲みます	のみます	drink
+6	花見	はなみ	flower viewing
+6	パン	パン	bread
+6	晩ごはん	ばんごはん	dinner
+6	ビール	ビール	beer
+6	ビデオ	ビデオ	video
+6	昼ごはん	ひるごはん	lunch
+6	水	みず	water
+6	店	みせ	shop
+6	見ます	みます	see; watch; look
+6	ミルク	ミルク	milk
+6	野菜	やさい	vegetables
+6	読みます	よみます	read
+6	レポート	レポート	report
+6	わかりました	わかりました	understood; got it
+7	あげます	あげます	give
+7	［～は］いかがですか	［～は］いかがですか	would you like …?
+7	いただきます	いただきます	said before eating
+7	いらっしゃい	いらっしゃい	welcome (to my home)
+7	お母さん	おかあさん	mother (someone else's or when addressing her)
+7	お金	おかね	money
+7	送ります	おくります	send
+7	教えます	おしえます	teach
+7	お父さん	おとうさん	father (someone else's or when addressing him)
+7	かけます（電話を～）	かけます（でんわを～）	make a phone call
+7	貸します	かします	lend
+7	紙	かみ	paper
+7	借ります	かります	borrow
+7	切符	きっぷ	ticket
+7	切ります	きります	cut
+7	クリスマス	クリスマス	Christmas
+7	ケータイ	ケータイ	mobile phone
+7	消しゴム	けしゴム	eraser
+7	ごちそうさま［でした］	ごちそうさま［でした］	thank you for the meal
+7	これから	これから	from now on
+7	失礼します	しつれいします	excuse me (entering or leaving)
+7	シャツ	シャツ	shirt
+7	［～、］すてきですね	［～、］すてきですね	how lovely!
+7	スプーン	スプーン	spoon
+7	セロテープ	セロテープ	clear adhesive tape
+7	父	ちち	my father
+7	手	て	hand
+7	どうぞお上がりください	どうぞおあがりください	please come in
+7	ナイフ	ナイフ	knife
+7	習います	ならいます	learn from someone
+7	荷物	にもつ	luggage; parcel
+7	年賀状	ねんがじょう	New Year's card
+7	はさみ	はさみ	scissors
+7	はし	はし	chopsticks
+7	パソコン	パソコン	personal computer
+7	花	はな	flower
+7	母	はは	my mother
+7	パンチ	パンチ	hole punch
+7	フォーク	フォーク	fork
+7	プレゼント	プレゼント	gift
+7	ホッチキス	ホッチキス	stapler
+7	まだ	まだ	not yet; still
+7	メール	メール	email
+7	もう	もう	already
+7	もらいます	もらいます	receive
+8	青い	あおい	blue
+8	赤い	あかい	red
+8	新しい	あたらしい	new
+8	暑い・熱い	あつい	hot (weather or object)
+8	あまり	あまり	not very (with a negative)
+8	いい	いい	good
+8	いいえ	いいえ	no
+8	［いいえ、］けっこうです	［いいえ、］けっこうです	no, thank you
+8	忙しい	いそがしい	busy
+8	おいしい	おいしい	delicious
+8	大きい	おおきい	big
+8	お元気ですか	おげんきですか	how are you?
+8	［お］仕事	［お］しごと	work; occupation
+8	おもしろい	おもしろい	interesting; funny
+8	～が、～	～が、～	… but …
+8	きれい［な］	きれい［な］	beautiful; clean
+8	黒い	くろい	black
+8	けっこうです	けっこうです	no thanks; that's fine
+8	元気［な］	げんき［な］	healthy; energetic
+8	桜	さくら	cherry blossom
+8	寒い	さむい	cold (weather)
+8	仕事	しごと	job; work
+8	静か［な］	しずか［な］	quiet
+8	白い	しろい	white
+8	親切［な］	しんせつ［な］	kind; helpful
+8	すてき［な］	すてき［な］	lovely; wonderful
+8	生活	せいかつ	daily life
+8	そうですね	そうですね	that's right; let me think
+8	そして	そして	and; and then
+8	そろそろ失礼します	そろそろしつれいします	I should be leaving soon
+8	高い	たかい	high; expensive
+8	楽しい	たのしい	enjoyable; fun
+8	食べ物	たべもの	food
+8	小さい	ちいさい	small
+8	冷たい	つめたい	cold to the touch
+8	どう	どう	how?
+8	所	ところ	place
+8	とても	とても	very
+8	どんな～	どんな～	what kind of …?
+8	にぎやか［な］	にぎやか［な］	lively; bustling
+8	ハンサム［な］	ハンサム［な］	handsome
+8	低い	ひくい	low; short in height
+8	暇［な］	ひま［な］	free; not busy
+8	古い	ふるい	old (things)
+8	便利［な］	べんり［な］	convenient
+8	またいらっしゃってください	またいらっしゃってください	please visit again
+8	町	まち	town
+8	難しい	むずかしい	difficult
+8	［～、］もう一杯いかがですか	［～、］もういっぱいいかがですか	would you like another cup?
+8	もう～です［ね］	もう～です［ね］	it's already …, isn't it?
+8	易しい	やさしい	easy
+8	安い	やすい	inexpensive
+8	山	やま	mountain
+8	有名［な］	ゆうめい［な］	famous
+8	よい	よい	good
+8	寮	りょう	dormitory
+8	レストラン	レストラン	restaurant
+8	悪い	わるい	bad
+9	ああ	ああ	oh, I see
+9	あります	あります	have; possess
+9	アルバイト	アルバイト	part-time job
+9	いいですよ	いいですよ	sure; all right
+9	いっしょにいかがですか	いっしょにいかがですか	would you like to join me?
+9	歌	うた	song
+9	絵	え	picture; painting
+9	奥さん	おくさん	someone else's wife
+9	夫	おっと	my husband
+9	音楽	おんがく	music
+9	貸してください	かしてください	please lend it to me
+9	かたかな	かたかな	katakana script
+9	家内	かない	my wife
+9	歌舞伎	かぶき	kabuki theater
+9	～から	～から	because
+9	カラオケ	カラオケ	karaoke
+9	漢字	かんじ	Chinese characters in Japanese
+9	嫌い［な］	きらい［な］	disliked
+9	クラシック	クラシック	classical music
+9	ご主人	ごしゅじん	someone else's husband
+9	子ども	こども	child
+9	細かいお金	こまかいおかね	small change
+9	コンサート	コンサート	concert
+9	残念です［が］	ざんねんです［が］	unfortunately; it's a pity
+9	字	じ	written character
+9	時間	じかん	time
+9	ジャズ	ジャズ	jazz
+9	主人	しゅじん	my husband
+9	上手［な］	じょうず［な］	skilled; good at
+9	好き［な］	すき［な］	liked; favorite
+9	少し	すこし	a little
+9	スポーツ	スポーツ	sports
+9	全然	ぜんぜん	not at all
+9	だいたい	だいたい	mostly; roughly
+9	たくさん	たくさん	a lot; many
+9	だめですか	だめですか	is that not possible?
+9	ダンス	ダンス	dancing
+9	チケット	チケット	ticket for an event
+9	［～は］ちょっと……	［～は］ちょっと……	that might be difficult (polite refusal)
+9	妻	つま	my wife
+9	どうして	どうして	why?
+9	飲み物	のみもの	beverage
+9	早く・速く	はやく	early; quickly
+9	ひらがな	ひらがな	hiragana script
+9	下手［な］	へた［な］	unskilled; bad at
+9	また今度お願いします	またこんどおねがいします	another time, please
+9	野球	やきゅう	baseball
+9	約束	やくそく	promise; appointment
+9	用事	ようじ	errand; business to attend to
+9	よく	よく	well
+9	料理	りょうり	cooking; cuisine
+9	旅行	りょこう	travel; trip
+9	ローマ字	ローマじ	Roman letters
+9	わかります	わかります	understand
+10	間	あいだ	between
+10	あります	あります	exist (inanimate things)
+10	いちばん下	いちばんした	very bottom
+10	犬	いぬ	dog
+10	います	います	exist (people or animals)
+10	いろいろ［な］	いろいろ［な］	various; diverse
+10	上	うえ	above; on top
+10	うしろ	うしろ	behind
+10	ATM	エーティーエム	cash machine
+10	男の子	おとこのこ	boy
+10	男の人	おとこのひと	man
+10	女の子	おんなのこ	girl
+10	女の人	おんなのひと	woman
+10	木	き	tree
+10	喫茶店	きっさてん	coffee shop
+10	県	けん	prefecture
+10	公園	こうえん	park
+10	コーナー	コーナー	section; corner
+10	コンビニ	コンビニ	convenience store
+10	下	した	below; underneath
+10	スイッチ	スイッチ	switch
+10	すみません	すみません	excuse me; sorry
+10	象	ぞう	elephant
+10	外	そと	outside
+10	棚	たな	shelf
+10	近く	ちかく	nearby; vicinity
+10	テーブル	テーブル	table
+10	電池	でんち	battery
+10	ドア	ドア	door
+10	［どうも］すみません	［どうも］すみません	I'm very sorry; thank you for the trouble
+10	隣	となり	next to; next door
+10	中	なか	inside
+10	ナンプラー	ナンプラー	fish sauce
+10	猫	ねこ	cat
+10	乗り場	のりば	boarding point; taxi stand
+10	箱	はこ	box
+10	パンダ	パンダ	panda
+10	左	ひだり	left
+10	ビル	ビル	building (multi-story)
+10	ベッド	ベッド	bed
+10	ポスト	ポスト	mailbox
+10	前	まえ	in front of; before
+10	窓	まど	window
+10	右	みぎ	right
+10	物	もの	thing; object
+10	～屋	～や	shop selling …
+10	～や～［など］	～や～［など］	things such as … and …
+10	冷蔵庫	れいぞうこ	refrigerator
+11	アイスクリーム	アイスクリーム	ice cream
+11	兄	あに	my older brother
+11	姉	あね	my older sister
+11	いい［お］天気ですね	いい［お］てんきですね	nice weather, isn't it?
+11	いくつ	いくつ	how many?
+11	５つ	いつつ	five things
+11	行ってきます	いってきます	I'm off; see you later
+11	行ってらっしゃい	いってらっしゃい	take care; see you when you get back
+11	います（子どもが～）	います（こどもが～）	have (children)
+11	います（日本に～）	います（にほんに～）	stay (in Japan)
+11	妹	いもうと	my younger sister
+11	妹さん	いもうとさん	someone else's younger sister
+11	エアメール	エアメール	airmail
+11	お出かけですか	おでかけですか	are you going out?
+11	弟	おとうと	my younger brother
+11	弟さん	おとうとさん	someone else's younger brother
+11	お兄さん	おにいさん	someone else's older brother
+11	お姉さん	おねえさん	someone else's older sister
+11	お願いします	おねがいします	please; I would appreciate it
+11	～回	～かい	number of times
+11	外国	がいこく	foreign country
+11	かかります	かかります	take time; cost money
+11	～か月	～かげつ	… months
+11	かしこまりました	かしこまりました	certainly; understood (formal)
+11	カレー［ライス］	カレー［ライス］	curry and rice
+11	切手	きって	postage stamp
+11	兄弟	きょうだい	siblings
+11	～ぐらい	～ぐらい	about; approximately
+11	クラス	クラス	class
+11	航空便	こうくうびん	airmail service
+11	９つ	ここのつ	nine things
+11	サンドイッチ	サンドイッチ	sandwich
+11	～時間	～じかん	… hours
+11	～週間	～しゅうかん	… weeks
+11	全部で	ぜんぶで	in total
+11	～台	～だい	counter for machines and vehicles
+11	～だけ	～だけ	only; just
+11	ちょっと～まで	ちょっと～まで	just going to …
+11	１０	とお	ten things
+11	どのくらい	どのくらい	how long?; how much?
+11	７つ	ななつ	seven things
+11	～人	～にん	counter for people
+11	～年	～ねん	… years
+11	はがき	はがき	postcard
+11	１つ	ひとつ	one thing
+11	１人	ひとり	one person
+11	封筒	ふうとう	envelope
+11	２つ	ふたつ	two things
+11	２人	ふたり	two people
+11	船便	ふなびん	surface mail
+11	～枚	～まい	counter for flat objects
+11	みかん	みかん	mandarin orange
+11	３つ	みっつ	three things
+11	みんな	みんな	everyone; all
+11	６つ	むっつ	six things
+11	休みます（会社を～）	やすみます（かいしゃを～）	take time off work
+11	８つ	やっつ	eight things
+11	４つ	よっつ	four things
+11	留学生	りゅうがくせい	international student
+11	両親	りょうしん	parents
+11	りんご	りんご	apple
+12	秋	あき	autumn
+12	暖かい・温かい	あたたかい	warm
+12	甘い	あまい	sweet
+12	雨	あめ	rain
+12	いい（コーヒーが～）	いい（コーヒーが～）	prefer (coffee)
+12	生け花	いけばな	Japanese flower arrangement
+12	いちばん	いちばん	most; best
+12	海	うみ	sea
+12	多い	おおい	many; numerous
+12	お帰りなさい	おかえりなさい	welcome home
+12	［お］すし	［お］すし	sushi
+12	遅い	おそい	slow; late
+12	［お］祭り	［お］まつり	festival
+12	重い	おもい	heavy
+12	辛い	からい	spicy
+12	軽い	かるい	light in weight
+12	簡単［な］	かんたん［な］	simple; easy
+12	季節	きせつ	season
+12	牛肉	ぎゅうにく	beef
+12	空港	くうこう	airport
+12	曇り	くもり	cloudy weather
+12	刺身	さしみ	sliced raw fish
+12	すき焼き	すきやき	sukiyaki hot pot
+12	少ない	すくない	few; scarce
+12	すし	すし	sushi
+12	涼しい	すずしい	cool (weather)
+12	ずっと	ずっと	much more; by far
+12	世界	せかい	world
+12	ただいま	ただいま	I'm home
+12	近い	ちかい	near
+12	疲れました	つかれました	I'm tired
+12	天気	てんき	weather
+12	てんぷら	てんぷら	tempura; battered and fried food
+12	遠い	とおい	far
+12	どちら	どちら	which of the two?
+12	どちらも	どちらも	both
+12	とり肉	とりにく	chicken meat
+12	夏	なつ	summer
+12	パーティー	パーティー	party
+12	初めて	はじめて	for the first time
+12	速い・早い	はやい	fast; early
+12	春	はる	spring
+12	豚肉	ぶたにく	pork
+12	冬	ふゆ	winter
+12	ホテル	ホテル	hotel
+12	祭り	まつり	festival
+12	紅葉	もみじ	autumn leaves
+12	雪	ゆき	snow
+12	レモン	レモン	lemon
+12	わあ、すごい人ですね	わあ、すごいひとですね	wow, what a crowd!
+13	遊びます	あそびます	play; have fun
+13	おなかがすきます	おなかがすきます	get hungry
+13	お待ちください	おまちください	please wait
+13	泳ぎます	およぎます	swim
+13	買い物します	かいものします	go shopping
+13	川	かわ	river
+13	牛どん	ぎゅうどん	beef rice bowl
+13	結婚します	けっこんします	get married
+13	ご注文は？	ごちゅうもんは？	what would you like to order?
+13	～ごろ	～ごろ	around (a time)
+13	散歩します	さんぽします	take a walk
+13	週末	しゅうまつ	weekend
+13	［少々］お待ちください	［しょうしょう］おまちください	please wait a moment
+13	食事します	しょくじします	have a meal
+13	スキー	スキー	skiing
+13	狭い	せまい	narrow; cramped
+13	そうしましょう	そうしましょう	let's do that
+13	大変［な］	たいへん［な］	difficult; tough
+13	疲れます	つかれます	get tired
+13	釣り	つり	fishing
+13	定食	ていしょく	set meal
+13	～でございます	～でございます	is; am; are (very polite)
+13	どこか	どこか	somewhere
+13	何か	なにか	something
+13	のどがかわきます	のどがかわきます	get thirsty
+13	美術	びじゅつ	fine art
+13	広い	ひろい	spacious; wide
+13	プール	プール	swimming pool
+13	別々に	べつべつに	separately
+13	欲しい	ほしい	want something
+13	迎えます	むかえます	go to meet; pick someone up
+14	開けます	あけます	open
+14	あとで	あとで	later
+14	あれ？	あれ？	huh?; how odd!
+14	急ぎます	いそぎます	hurry
+14	エアコン	エアコン	air conditioner
+14	教えます（住所を～）	おしえます（じゅうしょを～）	tell someone (an address)
+14	お釣り	おつり	change (money)
+14	～方	～かた	way of doing something
+14	消します	けします	turn off; erase
+14	答え	こたえ	answer
+14	コピーします	コピーします	photocopy
+14	これでお願いします	これでおねがいします	I'll pay with this
+14	さあ	さあ	well; come on
+14	砂糖	さとう	sugar
+14	塩	しお	salt
+14	閉めます	しめます	close
+14	住所	じゅうしょ	address
+14	信号を右へ曲がってください	しんごうをみぎへまがってください	please turn right at the traffic light
+14	すぐ	すぐ	immediately
+14	座ります	すわります	sit down
+14	立ちます	たちます	stand up
+14	地図	ちず	map
+14	使います	つかいます	use
+14	つけます	つけます	turn on
+14	手伝います	てつだいます	help
+14	出ます（喫茶店を～）	でます（きっさてんを～）	leave (a coffee shop)
+14	電気	でんき	electricity; light
+14	止めます	とめます	stop something
+14	取ります	とります	take; pick up
+14	名前	なまえ	name
+14	入ります（喫茶店に～）	はいります（きっさてんに～）	enter (a coffee shop)
+14	パスポート	パスポート	passport
+14	話します	はなします	speak; talk
+14	降ります（雨が～）	ふります（あめが～）	fall (rain or snow)
+14	また	また	again
+14	待ちます	まちます	wait
+14	まっすぐ	まっすぐ	straight ahead
+14	見せます	みせます	show
+14	もう～	もう～	another …; … more
+14	もう少し	もうすこし	a little more
+14	持ちます	もちます	hold; carry
+14	問題	もんだい	question; problem
+14	ゆっくり	ゆっくり	slowly; at leisure
+14	呼びます	よびます	call; summon
+14	読み方	よみかた	how to read; pronunciation
+15	いらっしゃいます	いらっしゃいます	be present (honorific)
+15	売ります	うります	sell
+15	置きます	おきます	put; place
+15	思い出します	おもいだします	recall
+15	カタログ	カタログ	catalog
+15	経済	けいざい	economy
+15	研究します	けんきゅうします	conduct research
+15	高校	こうこう	high school
+15	時刻表	じこくひょう	timetable
+15	市役所	しやくしょ	city hall
+15	知ります	しります	get to know; learn of
+15	資料	しりょう	reference materials
+15	住みます	すみます	live; reside
+15	すみません	すみません	excuse me; sorry
+15	製品	せいひん	manufactured product
+15	ソフト	ソフト	software
+15	作ります・造ります	つくります	make; build
+15	電子辞書	でんしじしょ	electronic dictionary
+15	独身	どくしん	single; unmarried
+15	歯医者	はいしゃ	dentist
+15	服	ふく	clothes
+15	皆さん	みなさん	everyone (polite address)
+16	明るい	あかるい	bright
+16	足	あし	foot; leg
+16	頭	あたま	head
+16	浴びます	あびます	take a shower
+16	暗証番号	あんしょうばんごう	PIN; personal identification number
+16	［いいえ、］まだまだです	［いいえ、］まだまだです	I still have a long way to go
+16	入れます	いれます	put in; insert
+16	押します	おします	press; push
+16	［お］寺	［お］てら	Buddhist temple
+16	おなか	おなか	stomach; belly
+16	お引き出しですか	おひきだしですか	are you making a withdrawal?
+16	降ります	おります	get off a vehicle
+16	下ろします	おろします	withdraw money
+16	顔	かお	face
+16	確認	かくにん	confirmation
+16	髪	かみ	hair
+16	体	からだ	body
+16	キャッシュカード	キャッシュカード	bank card
+16	金額	きんがく	amount of money
+16	口	くち	mouth
+16	暗い	くらい	dark
+16	見学します	けんがくします	visit to observe and learn
+16	サービス	サービス	service
+16	シャワー	シャワー	shower
+16	ジョギング	ジョギング	jogging
+16	神社	じんじゃ	Shinto shrine
+16	すごいですね	すごいですね	that's impressive!
+16	背	せ	height; stature
+16	出します	だします	take out; submit
+16	次に	つぎに	next; then
+16	出ます（大学を～）	でます（だいがくを～）	graduate from university
+16	寺	てら	Buddhist temple
+16	電話します	でんわします	call by phone
+16	どうやって	どうやって	how?; by what means?
+16	どの～	どの～	which …?
+16	どれ	どれ	which one?
+16	長い	ながい	long
+16	飲みます	のみます	drink
+16	乗り換えます	のりかえます	transfer; change trains
+16	乗ります	のります	board; ride
+16	歯	は	tooth
+16	入ります（大学に～）	はいります（だいがくに～）	enter university
+16	始めます	はじめます	start something
+16	鼻	はな	nose
+16	～番	～ばん	number …; position in order
+16	ボタン	ボタン	button
+16	まず	まず	first of all
+16	まだまだです	まだまだです	I still have much to learn
+16	短い	みじかい	short in length
+16	緑	みどり	green; greenery
+16	耳	みみ	ear
+16	目	め	eye
+16	若い	わかい	young
+17	危ない	あぶない	dangerous
+17	［～が］痛いです	［～が］いたいです	… hurts
+17	上着	うわぎ	jacket; outerwear
+17	お大事に	おだいじに	get well soon
+17	［お］ふろ	［お］ふろ	bath
+17	覚えます	おぼえます	memorize; remember
+17	返します	かえします	return something
+17	かぜ	かぜ	cold (illness)
+17	禁煙	きんえん	no smoking
+17	薬	くすり	medicine
+17	［健康］保険証	［けんこう］ほけんしょう	health insurance card
+17	残業します	ざんぎょうします	work overtime
+17	下着	したぎ	underwear
+17	出張します	しゅっちょうします	go on a business trip
+17	心配します	しんぱいします	worry
+17	それから	それから	after that; also
+17	大丈夫［な］	だいじょうぶ［な］	all right; safe
+17	大切［な］	たいせつ［な］	important; precious
+17	出かけます	でかけます	go out
+17	ですから	ですから	therefore; so
+17	どうしましたか	どうしましたか	what's wrong?
+17	なくします	なくします	lose something
+17	２、３～	に、さん～	two or three …
+17	２、３日	に、さんにち	two or three days
+17	脱ぎます	ぬぎます	take off clothing
+17	熱	ねつ	fever
+17	のど	のど	throat
+17	飲みます（薬を～）	のみます（くすりを～）	take medicine
+17	入ります（おふろに～）	はいります（おふろに～）	take a bath
+17	払います	はらいます	pay
+17	病気	びょうき	illness
+17	ふろ	ふろ	bath
+17	保険証	ほけんしょう	insurance card
+17	～までに	～までに	by (a deadline)
+17	持って行きます	もっていきます	take something along
+17	持って来ます	もってきます	bring something along
+17	忘れます	わすれます	forget
+18	集めます	あつめます	collect
+18	洗います	あらいます	wash
+18	インターネット	インターネット	internet
+18	歌います	うたいます	sing
+18	馬	うま	horse
+18	運転します	うんてんします	drive
+18	お祈り	おいのり	prayer
+18	換えます	かえます	exchange
+18	課長	かちょう	section manager
+18	現金	げんきん	cash
+18	社長	しゃちょう	company president
+18	趣味	しゅみ	hobby
+18	捨てます	すてます	throw away
+18	ぜひ	ぜひ	by all means
+18	それはおもしろいですね	それはおもしろいですね	that sounds interesting
+18	できます	できます	can do; be able to
+18	動物	どうぶつ	animal
+18	特に	とくに	especially
+18	なかなか	なかなか	not easily (with a negative)
+18	日記	にっき	diary
+18	ピアノ	ピアノ	piano
+18	弾きます	ひきます	play a piano or string instrument
+18	部長	ぶちょう	department manager
+18	へえ	へえ	really?; wow
+18	ほんとうですか	ほんとうですか	is that true?
+18	～メートル	～メートル	… meters
+18	予約します	よやくします	reserve; book
+19	一度	いちど	once
+19	一度も	いちども	never; not even once
+19	おかげさまで	おかげさまで	thanks to you; fortunately
+19	お茶	おちゃ	tea ceremony
+19	体にいい	からだにいい	good for your health
+19	乾杯	かんぱい	cheers!
+19	ゴルフ	ゴルフ	golf
+19	相撲	すもう	sumo wrestling
+19	洗濯します	せんたくします	do laundry
+19	掃除します	そうじします	clean
+19	ダイエット	ダイエット	dieting
+19	だんだん	だんだん	gradually
+19	調子	ちょうし	condition; state
+19	強い	つよい	strong
+19	でも	でも	but; however
+19	泊まります	とまります	stay overnight
+19	なります	なります	become
+19	眠い	ねむい	sleepy
+19	登ります・上ります	のぼります	climb; go up
+19	日	ひ	day
+19	無理［な］	むり［な］	impossible; unreasonable
+19	もうすぐ	もうすぐ	very soon
+19	弱い	よわい	weak
+19	練習	れんしゅう	practice
+20	あっち	あっち	over there (casual)
+20	要ります	いります	need
+20	いろいろ	いろいろ	various things
+20	ううん	ううん	no (casual)
+20	うん	うん	yes (casual)
+20	おなかがいっぱいです	おなかがいっぱいです	I'm full
+20	終わり	おわり	end
+20	君	きみ	you (informal)
+20	着物	きもの	kimono
+20	～君	～くん	familiar suffix for a younger person
+20	～けど	～けど	but; though
+20	こっち	こっち	this way (casual)
+20	ことば	ことば	word; language
+20	修理します	しゅうりします	repair
+20	調べます	しらべます	check; look up
+20	そっち	そっち	that way (casual)
+20	どっち	どっち	which way?; which one? (casual)
+20	初め	はじめ	beginning
+20	ビザ	ビザ	visa
+20	僕	ぼく	I (informal, often masculine)
+20	みんなで	みんなで	all together
+20	よかったら	よかったら	if you like
+21	アニメ	アニメ	animation; anime
+21	あります（お祭り）	あります（おまつり）	take place (an event)
+21	言います	いいます	say
+21	意見	いけん	opinion
+21	動きます	うごきます	move; operate
+21	うそ	うそ	lie; untruth
+21	思います	おもいます	think
+21	勝ちます	かちます	win
+21	きっと	きっと	surely; certainly
+21	気をつけます	きをつけます	be careful
+21	交通	こうつう	traffic; transportation
+21	最近	さいきん	recently
+21	試合	しあい	match; game
+21	自動車	じどうしゃ	automobile
+21	すごい	すごい	amazing
+21	そんなに	そんなに	that much
+21	たぶん	たぶん	probably
+21	地球	ちきゅう	Earth
+21	月	つき	moon
+21	デザイン	デザイン	design
+21	～でも飲みませんか	～でものみませんか	would you like … or something to drink?
+21	天才	てんさい	genius
+21	～について	～について	about; concerning
+21	ニュース	ニュース	news
+21	話	はなし	story; talk
+21	久しぶりですね	ひさしぶりですね	long time no see
+21	物価	ぶっか	prices; cost of living
+21	不便［な］	ふべん［な］	inconvenient
+21	放送	ほうそう	broadcast
+21	ほんとう	ほんとう	truth; real
+21	ほんとうに	ほんとうに	really; truly
+21	負けます	まけます	lose a game
+21	マンガ	マンガ	comics; manga
+21	むだ［な］	むだ［な］	wasteful; useless
+21	もう帰らないと……	もうかえらないと……	I have to go home now
+21	もちろん	もちろん	of course
+21	役に立ちます	やくにたちます	be useful
+21	やめます（会社を～）	やめます（かいしゃを～）	quit (a job)
+21	夢	ゆめ	dream
+21	留学します	りゅうがくします	study abroad
+22	生まれます	うまれます	be born
+22	えーと	えーと	let me see; um
+22	お探しですか	おさがしですか	are you looking for something?
+22	押し入れ	おしいれ	Japanese-style closet
+22	［お］弁当	［お］べんとう	boxed lunch
+22	おめでとう［ございます］	おめでとう［ございます］	congratulations
+22	かけます（眼鏡を～）	かけます（めがねを～）	put on glasses
+22	かぶります	かぶります	put on a hat
+22	着ます	きます	put on upper-body clothing
+22	ケーキ	ケーキ	cake
+22	コート	コート	coat
+22	こちら	こちら	this one (polite)
+22	します（ネクタイを～）	します（ネクタイを～）	wear a tie
+22	スーツ	スーツ	suit
+22	セーター	セーター	sweater
+22	ダイニングキッチン	ダイニングキッチン	kitchen with dining area
+22	都合	つごう	convenience; availability
+22	では	では	well then (formal)
+22	はきます	はきます	put on shoes or lower-body clothing
+22	布団	ふとん	Japanese bedding
+22	弁当	べんとう	boxed lunch
+22	帽子	ぼうし	hat; cap
+22	眼鏡	めがね	eyeglasses
+22	家賃	やちん	rent
+22	ユーモア	ユーモア	humor
+22	よく	よく	often
+22	ロボット	ロボット	robot
+22	和室	わしつ	Japanese-style room
+22	わたしたち	わたしたち	we; us
+23	歩きます	あるきます	walk
+23	音	おと	sound
+23	［お］湯	［お］ゆ	hot water
+23	変えます	かえます	change something
+23	角	かど	corner
+23	聞きます（先生に～）	ききます（せんせいに～）	ask (a teacher)
+23	交差点	こうさてん	intersection
+23	故障	こしょう	breakdown; malfunction
+23	サイズ	サイズ	size
+23	寂しい	さびしい	lonely
+23	触ります	さわります	touch
+23	信号	しんごう	traffic light
+23	建物	たてもの	building
+23	駐車場	ちゅうしゃじょう	parking lot
+23	出ます（お釣りが～）	でます（おつりが～）	come out (change)
+23	何回も	なんかいも	many times
+23	橋	はし	bridge
+23	引きます	ひきます	pull
+23	曲がります	まがります	turn (at a corner)
+23	回します	まわします	turn; rotate something
+23	道	みち	road; way
+23	～目	～め	ordinal suffix (first, second, etc.)
+23	湯	ゆ	hot water
+23	渡ります	わたります	cross (a bridge or road)
+24	案内します	あんないします	guide; show around
+24	［お］菓子	［お］かし	sweets; snacks
+24	送ります（人を～）	おくります（ひとを～）	see someone off; give someone a ride
+24	おじいさん	おじいさん	grandfather; elderly man
+24	おじいちゃん	おじいちゃん	grandpa
+24	おばあさん	おばあさん	grandmother; elderly woman
+24	おばあちゃん	おばあちゃん	grandma
+24	菓子	かし	confectionery
+24	くれます	くれます	give to me or my group
+24	自分で	じぶんで	by oneself
+24	準備	じゅんび	preparation
+24	紹介します	しょうかいします	introduce
+24	説明します	せつめいします	explain
+24	全部	ぜんぶ	all; everything
+24	連れて行きます	つれていきます	take someone along
+24	連れて来ます	つれてきます	bring someone along
+24	直します	なおします	fix; correct
+24	引っ越し	ひっこし	moving house
+24	ホームステイ	ホームステイ	homestay
+24	ほかに	ほかに	besides; in addition
+25	田舎	いなか	countryside; hometown
+25	意味	いみ	meaning
+25	いろいろお世話になりました	いろいろおせわになりました	thank you for all your help
+25	億	おく	one hundred million
+25	お世話になりました	おせわになりました	thank you for your help
+25	考えます	かんがえます	consider; think over
+25	頑張ります	がんばります	do one's best
+25	こと	こと	thing; matter
+25	足ります	たります	be enough
+25	チャンス	チャンス	opportunity
+25	着きます	つきます	arrive
+25	転勤	てんきん	job transfer
+25	どうぞお元気で	どうぞおげんきで	take care; stay well
+25	取ります（年を～）	とります（としを～）	grow older
+25	暇	ひま	spare time
+25	もし［～たら］	もし［～たら］	if; supposing
+25	もしもし	もしもし	hello (on the phone)

@@ -1,5 +1,7 @@
 package com.tofudev.nori.controller.auth;
 
+import com.tofudev.nori.database.DatabaseConnection;
+import javafx.concurrent.Task;
 import com.tofudev.nori.model.User;
 import com.tofudev.nori.model.UserRole;
 import com.tofudev.nori.service.AuthService;
@@ -39,6 +41,38 @@ public class LoginController {
     @FXML
     private TextField usernameField;
 
+    @FXML private Hyperlink connectionCheck;
+    @FXML private Label connectionStatus;
+
+    @FXML private void checkConnection() {
+        connectionCheck.setDisable(true);
+        connectionStatus.setManaged(true);
+        connectionStatus.setVisible(true);
+        connectionStatus.setText("Checking the classroom database…");
+        var check = new Task<String>() {
+            @Override protected String call() throws SQLException {
+                String address = DatabaseConnection.endpoint();
+                try (var db = DatabaseConnection.getConnection();
+                     var statement = db.prepareStatement("SELECT 1 FROM courses WHERE code='N5'");
+                     var rows = statement.executeQuery()) {
+                    return rows.next() ? "Connected to " + address : "Connected, but N5 is missing.";
+                }
+            }
+        };
+        check.setOnSucceeded(e -> {
+            connectionStatus.setText(check.getValue());
+            connectionCheck.setDisable(false);
+        });
+        check.setOnFailed(e -> {
+            var cause = check.getException();
+            connectionStatus.setText(cause instanceof SQLException sql && sql.getSQLState() == null
+                    && sql.getMessage() != null && sql.getMessage().contains("NORI_DB_")
+                    ? sql.getMessage() : "Connection failed. Check the server address, network and database account.");
+            connectionCheck.setDisable(false);
+        });
+        Thread.ofPlatform().daemon().name("connection-check").start(check);
+    }
+
     @FXML
     private void handleLogin(){
         String username = usernameField.getText();
@@ -66,7 +100,8 @@ public class LoginController {
                 case STAFF -> NavigationUtil.navigate("/fxml/admin/admin-shell.fxml");
             }
         } catch (SQLException e) {
-            errorLabel.setText(e.getMessage());
+            SessionManager.endSession();
+            errorLabel.setText("Unable to sign in. Check the database connection and try again.");
         } catch (IOException e) {
             errorLabel.setText(e.getMessage());
         }

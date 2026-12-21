@@ -1,25 +1,23 @@
 package com.tofudev.nori.controller.student;
 
+import com.tofudev.nori.util.VoicePlayer;
 import com.tofudev.nori.model.*;
-import com.tofudev.nori.util.JapaneseSpeech;
-import javafx.application.Platform;
-import java.io.IOException;
+import com.tofudev.nori.service.N5Listening;
 import com.tofudev.nori.service.LearningSessionService;
 import com.tofudev.nori.service.StudyContentService;
 import com.tofudev.nori.service.FlashcardService;
-import javafx.scene.layout.HBox;
-import javafx.geometry.Pos;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
+import javafx.scene.layout.HBox;
+import javafx.geometry.Pos;
+import javafx.scene.text.TextAlignment;
 
-import java.net.URL;
 import java.sql.SQLException;
 
 public class LearningSessionController {
     @FXML private VBox cardContainer;
+    @FXML private ScrollPane cardScroll;
     @FXML private Label positionLabel;
     @FXML private Label progressLabel;
     @FXML private Label errorLabel;
@@ -30,11 +28,10 @@ public class LearningSessionController {
 
     private final LearningSessionService service = new LearningSessionService();
     private final FlashcardService flashcards = new FlashcardService();
-    private String preferredDeck;
+    private final DeckPicker decks = new DeckPicker();
     private StudentShellController shell;
     private ToggleGroup answerGroup;
-    private MediaPlayer player;
-    private Process speech;
+    private final VoicePlayer voice = new VoicePlayer();
     private boolean libraryMode;
     private boolean dailyMode;
 
@@ -75,6 +72,7 @@ public class LearningSessionController {
     }
 
     private void renderCard() {
+        cardScroll.setVvalue(0);
         stopAudio();
         cardContainer.getChildren().clear();
         errorLabel.setText("");
@@ -85,7 +83,7 @@ public class LearningSessionController {
                 + (service.isPracticeBatch() ? " questions answered" : " cards completed"));
         backButton.setDisable(service.isFinished() || !service.canGoBack());
         continueButton.setDisable(false);
-        continueButton.setText("Continue");
+        continueButton.setText(service.getIndex()+1==total ? "Finish session" : "Next card  →");
 
         if (service.isFinished()) {
             positionLabel.setText("Session complete");
@@ -125,32 +123,33 @@ public class LearningSessionController {
             }
             case VocabularyContent v -> {
                 add(v.partOfSpeech(), "muted-text");
-                add(v.word(), "course-title");
-                reveal("Reading", v.reading());
+                addCentered(RubyText.word(v.word(), v.reading(), "course-title"));
+                if (!v.word().equals(v.reading())) reveal("Reading", v.reading());
                 add(v.meaning(), "learning-heading");
                 audio(v.audioPath());
             }
             case GrammarContent g -> {
-                add(g.patternText(), "course-title");
+                addCentered(RubyText.passage(g.patternText(), "course-title"));
                 add(g.meaning(), "learning-heading");
-                add(g.formation(), "learning-tip");
-                add(g.explanation(), "muted-text");
+                addJapanese(g.formation(), "learning-tip");
+                addJapanese(g.explanation(), "muted-text");
             }
             case KanjiContent k -> {
                 add(k.characterText(), "kana-character");
                 add(k.meanings(), "learning-heading");
-                reveal("On reading", k.onyomi());
-                reveal("Kun reading", k.kunyomi());
+                reveal("Kun’yomi", k.kunyomi());
+                reveal("On’yomi", k.onyomi());
                 if (k.strokeCount() != null) add(k.strokeCount() + " strokes", "muted-text");
             }
             case ReadingContent r -> {
-                add(r.passage(), "learning-passage");
+                addJapanese(r.passage(), "learning-passage");
                 reveal("Reading support", r.readingSupport());
                 reveal("Translation", r.translation());
             }
             case ListeningContent l -> {
-                add("Listen to the recording", "learning-heading");
-                audio(l.audioPath());
+                add(l.audioPath().startsWith("/audio/n5/Kaiwa/") ? "Kaiwa  ·  Conversation" : "Listen and respond",
+                        "learning-heading");
+                listeningAudio(l);
                 reveal("Transcript", l.transcript());
                 reveal("Translation", l.translation());
             }
@@ -161,54 +160,33 @@ public class LearningSessionController {
         if(card.content() instanceof KanaContent kana && kana.getExampleWord()!=null && !kana.getExampleWord().isBlank()
                 && kana.getExampleMeaning()!=null && !kana.getExampleMeaning().isBlank())
             addDeckPicker("Save example word",new FlashcardService.Draft("Vocabulary",kana.getExampleWord(),kana.getExampleMeaning()));
+        int exampleNumber = 0;
         for (CardExample example : card.examples()) {
-            add(example.japaneseText(), "learning-passage");
+            if (card.content() instanceof KanjiContent) {
+                if (exampleNumber == 0) add("Base word", "learning-heading");
+                if (exampleNumber == 1) add("Connected words", "learning-heading");
+                exampleNumber++;
+            }
+            addCentered(RubyText.word(example.japaneseText(), example.reading(), "learning-passage"));
             reveal("Reading", example.reading());
             add(example.englishText(), "muted-text");
+            if (card.content() instanceof KanjiContent)
+                addDeckPicker("Save word", new FlashcardService.Draft("Vocabulary", example.japaneseText(),
+                        (example.reading() == null ? "" : example.reading() + "\n") + example.englishText()));
         }
     }
 
     private void addDeckPicker(String action, FlashcardService.Draft draft) {
-        Button open=new Button(action);
-        open.getStyleClass().add("secondary-button");
-        HBox controls=new HBox(8,open);
-        controls.setAlignment(Pos.CENTER);
-        Label feedback=label("","muted-text");
-        feedback.managedProperty().bind(feedback.textProperty().isNotEmpty());
-        cardContainer.getChildren().addAll(controls,feedback);
-        open.setOnAction(event->{
-            ComboBox<String> deck=new ComboBox<>();
-            try {
-                deck.getItems().setAll(flashcards.personalDecks());
-            } catch(SQLException | IllegalStateException ex) {
-                feedback.setText("Unable to load decks. Check your connection and database script 14.");
-                return;
-            }
-            deck.setEditable(true);
-            deck.setPrefWidth(235);
-            deck.setPromptText("Choose or type a deck");
-            deck.setValue(preferredDeck==null?draft.deck():preferredDeck);
-            Button save=new Button("Save");
-            save.getStyleClass().add("primary-button");
-            Button cancel=new Button("Cancel");
-            cancel.getStyleClass().add("secondary-button");
-            cancel.setOnAction(e->{controls.getChildren().setAll(open);feedback.setText("");});
-            save.setOnAction(e->{
-                try {
-                    String name=deck.getEditor().getText().strip();
-                    boolean added=flashcards.addWord(name,draft);
-                    preferredDeck=name;
-                    feedback.setText((added?"Saved to ":"Already in ")+name+".");
-                    controls.getChildren().setAll(open);
-                } catch(IllegalArgumentException | IllegalStateException ex) {
-                    feedback.setText(ex.getMessage());
-                } catch(SQLException ex) {
-                    feedback.setText("Could not confirm the save. Retry when connected.");
-                }
-            });
-            feedback.setText("Choose a personal deck or type a new name.");
-            controls.getChildren().setAll(deck,save,cancel);
-        });
+        cardContainer.getChildren().add(decks.picker(action, draft));
+    }
+
+    private void addCentered(RubyText text) {
+        text.setTextAlignment(TextAlignment.CENTER);
+        cardContainer.getChildren().add(text);
+    }
+
+    private void addJapanese(String text, String style) {
+        if (text != null && !text.isBlank()) cardContainer.getChildren().add(RubyText.passage(text, style));
     }
 
     private void add(String text, String style) {
@@ -217,7 +195,8 @@ public class LearningSessionController {
 
     private void reveal(String heading, String text) {
         if (text == null || text.isBlank()) return;
-        TitledPane pane = new TitledPane(heading, label(text, "learning-passage"));
+        TitledPane pane = new TitledPane(heading, heading.equals("Transcript")
+                ? RubyText.passage(text, "learning-passage") : label(text, "learning-passage"));
         pane.setMaxWidth(560);
         pane.setExpanded(false);
         cardContainer.getChildren().add(pane);
@@ -231,22 +210,30 @@ public class LearningSessionController {
         cardContainer.getChildren().add(button);
     }
 
+    private void listeningAudio(ListeningContent listening) {
+        String path = N5Listening.resolveAudio(listening.audioPath(), listening.transcript());
+        var play = new Button("Play / Replay");
+        var stop = new Button("Stop");
+        play.getStyleClass().add("secondary-button");
+        stop.getStyleClass().add("secondary-button");
+        play.setOnAction(event -> {
+            if (N5Listening.VOICE.equals(path)) speak(listening.transcript());
+            else playAudio(path);
+        });
+        stop.setOnAction(event -> stopAudio());
+        var controls = new HBox(8, play, stop);
+        controls.setAlignment(Pos.CENTER);
+        cardContainer.getChildren().add(controls);
+    }
+
     private void speak(String text) {
         stopAudio();
-        errorLabel.setText("");
-        try {
-            speech = JapaneseSpeech.speak(text);
-            speech.onExit().thenAccept(process -> Platform.runLater(() -> {
-                if (speech == process && process.exitValue() != 0) errorLabel.setText("Japanese voice unavailable.");
-            }));
-        } catch (IOException e) {
-            errorLabel.setText("A Japanese system voice is required.");
-        }
+        voice.play(text, errorLabel);
     }
 
     private void renderPractice(SessionCard current) {
-        if (current.content() instanceof ReadingContent reading) add(reading.passage(), "learning-passage");
-        if (current.content() instanceof ListeningContent listening) audio(listening.audioPath());
+        if (current.content() instanceof ReadingContent reading) addJapanese(reading.passage(), "learning-passage");
+        if (current.content() instanceof ListeningContent listening) listeningAudio(listening);
         cardContainer.getChildren().addAll(label("Practice", "muted-text"),
                 label(current.getPracticeQuestion().getQuestionText(), "learning-heading"));
         answerGroup = new ToggleGroup();
@@ -303,6 +290,9 @@ public class LearningSessionController {
             else {
                 if (answerGroup.getSelectedToggle() == null) return;
                 service.submitAnswer((long) answerGroup.getSelectedToggle().getUserData());
+                renderCard();
+                cardScroll.setVvalue(1);
+                return;
             }
             renderCard();
         } catch (SQLException e) {
@@ -330,30 +320,11 @@ public class LearningSessionController {
     }
 
     public void stopAudio() {
-        if (speech != null) {
-            speech.destroy();
-            speech = null;
-        }
-        if (player != null) {
-            player.dispose();
-            player = null;
-        }
+        voice.stop();
     }
 
     private void playAudio(String path) {
-        stopAudio();
-        try {
-            URL resource = getClass().getResource(path.startsWith("/") ? path : "/" + path);
-            if (resource == null) {
-                errorLabel.setText("Pronunciation audio is unavailable.");
-                return;
-            }
-            player = new MediaPlayer(new Media(resource.toExternalForm()));
-            player.setOnError(() -> errorLabel.setText("Unable to play pronunciation audio."));
-            player.play();
-        } catch (RuntimeException e) {
-            errorLabel.setText("Unable to play pronunciation audio.");
-        }
+        voice.recording(path, errorLabel);
     }
 
     private Label label(String text, String style) {

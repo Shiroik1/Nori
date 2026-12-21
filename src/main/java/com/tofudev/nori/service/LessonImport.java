@@ -68,7 +68,9 @@ public final class LessonImport {
                     bank.add(q);
                     continue;
                 }
-                require(f.size()>=11 && f.size()<=12,"Expected type, section, three content fields, prompt, choices A–D, key and optional explanation.");
+                // Extended kanji rows append kun’yomi, then zero or more word/reading/meaning triples.
+                boolean extended = f.getFirst().equals("KANJI") && f.size() >= 13;
+                require(extended || (f.size()>=11 && f.size()<=12),"Expected type, section, three content fields, prompt, choices A–D, key and optional explanation.");
                 String type=f.get(0), section=f.get(1);
                 require(!section.isBlank() && section.length()<=150,"Enter a section title up to 150 characters.");
                 sections.putIfAbsent(section,type);
@@ -86,8 +88,22 @@ public final class LessonImport {
                 for(int i=0;i<3;i++) require(fields.get(i).length()<=limits[i],"Content field "+(i+1)+" exceeds "+limits[i]+" characters.");
                 require(!fields.get(0).isBlank() && !fields.get(1).isBlank() &&
                         (!fields.get(2).isBlank() || Set.of("KANA","KANJI","READING").contains(type)),"Fill in required study fields.");
-                if(type.equals("LISTENING")) audio(fields.getFirst());
-                pairs.add(new Pair(type,section,fields,question(f.subList(5,f.size()))));
+                if(type.equals("LISTENING") && !N5Listening.VOICE.equals(fields.getFirst())) audio(fields.getFirst());
+                if (type.equals("LISTENING")) {
+                    fields = List.of(fields.getFirst(), fields.get(1).replace('¶','\n'), fields.get(2).replace('¶','\n'));
+                }
+                // A passage uses ¶ for paragraph breaks in the one-line lesson format.
+                if (type.equals("READING")) {
+                    fields = List.of(fields.get(0).replace('¶','\n'),fields.get(1).replace('¶','\n'),fields.get(2));
+                }
+                if (extended) {
+                    var extra = f.subList(12, f.size());
+                    require((extra.size()-1)%3 == 0 && extra.stream().noneMatch(String::isBlank),
+                            "Enter a kun reading followed by complete word, reading and meaning groups.");
+                    fields = new ArrayList<>(fields);
+                    fields.addAll(extra);
+                }
+                pairs.add(new Pair(type,section,List.copyOf(fields),question(f.subList(5,extended ? 12 : f.size()))));
             } catch(IllegalArgumentException e) {
                 throw new IllegalArgumentException("Line "+line+" • "+e.getMessage());
             }

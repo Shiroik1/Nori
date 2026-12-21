@@ -29,3 +29,5 @@ CREATE TABLE IF NOT EXISTS daily_study_tasks (
     CHECK((task_type='ASSESSMENT' AND card_id IS NULL) OR (task_type<>'ASSESSMENT' AND card_id IS NOT NULL)),
     CHECK(estimated_minutes > 0)
 );
+
+use nori;

@@ -3,8 +3,16 @@ package com.tofudev.nori.controller.admin;
 import com.tofudev.nori.dao.CurriculumDAO;
 import com.tofudev.nori.dao.CurriculumDAO.*;
 import com.tofudev.nori.service.LessonImport;
+import com.tofudev.nori.service.N5Vocabulary;
+import com.tofudev.nori.service.N5Assessment;
+import com.tofudev.nori.service.N5Grammar;
+import com.tofudev.nori.service.N5Kanji;
+import com.tofudev.nori.service.N5Reading;
+import com.tofudev.nori.service.N5Listening;
 import com.tofudev.nori.util.NavigationUtil;
 import javafx.fxml.FXML;
+import com.tofudev.nori.util.VoicePlayer;
+import javafx.concurrent.Task;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.stage.FileChooser;
@@ -24,12 +32,60 @@ public class CurriculumController {
     @FXML private CheckBox enabled;
     @FXML private Label message,summary;
     @FXML private VBox editor;
-    @FXML private Button publish,save,loadFile,add;
+    @FXML private Button publish,save,loadFile,add,loadBank;
+    private final VoicePlayer speaker = new VoicePlayer();
+    @FXML private TitledPane releasePane;
+    @FXML private Label speakerStatus;
+
+    @FXML private void testSpeaker() {
+        var sample = N5Listening.lesson(19).getLast();
+        speaker.recording(sample.audio(), speakerStatus);
+        if (speakerStatus.getText().isEmpty()) speakerStatus.setText("Listen for “" + sample.japanese() + "”");
+    }
+
+    @FXML private void stopSpeaker() {
+        speaker.stop();
+        speakerStatus.setText("");
+    }
+
+    @FXML private Button checkRelease;
+    @FXML private Label releaseStatus;
+    @FXML private TextArea findings;
     private Slot current;
     private Detail detail;
     private Entry editing;
     private String baseline;
     private boolean loading;
+
+    @FXML private void runReleaseChecks() {
+        checkRelease.setDisable(true);
+        findings.clear();
+        findings.setVisible(false);
+        findings.setManaged(false);
+        releaseStatus.setText("Checking saved courses and local media…");
+        var task = new Task<ReleaseReport>() {
+            @Override protected ReleaseReport call() throws SQLException {
+                return dao.checkRelease();
+            }
+        };
+        task.setOnSucceeded(event -> {
+            var report = task.getValue();
+            boolean issues = !report.problems().isEmpty();
+            String outcome = issues ? report.problems().size() + " issues to review" : "Structural checks passed";
+            String time = java.time.LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss"));
+            releaseStatus.setText(outcome + " at " + time + "\n" + report.summary());
+            findings.setText(String.join("\n", report.problems()));
+            findings.setManaged(issues);
+            findings.setVisible(issues);
+            checkRelease.setDisable(false);
+        });
+        task.setOnFailed(event -> {
+            task.getException().printStackTrace();
+            releaseStatus.setText("Checks incomplete. Verify administrator access, database connection and course resources.");
+            checkRelease.setDisable(false);
+        });
+        Thread.ofPlatform().daemon().name("course-release-check").start(task);
+    }
 
     private boolean bank() {return entries!=null;}
     private interface Action {void run() throws SQLException,IOException;}
@@ -48,6 +104,14 @@ public class CurriculumController {
     private String state() {return (bank()?enabled.isSelected():title.getText())+"\n"+source.getText();}
     boolean canLeave() {return baseline==null || baseline.equals(state()) || confirm("Discard unsaved edits?");}
     @FXML private void initialize() {
+        if (releasePane != null) {
+            releasePane.expandedProperty().addListener((obs, wasOpen, open) -> {
+                if (!open) stopSpeaker();
+            });
+            releasePane.sceneProperty().addListener((obs, previous, next) -> {
+                if (next == null) stopSpeaker();
+            });
+        }
         editor.setDisable(true);
         source.textProperty().addListener((o,a,b)->preview.clear());
         slots.valueProperty().addListener((o,old,next)->{
@@ -78,6 +142,8 @@ public class CurriculumController {
             entries.setValue(null);
             entries.getItems().setAll(data.bank());
             fill(null);
+            loadBank.setDisable(slot.n5Lesson() <= 0);
+            if (slot.n5Lesson() > 0 && data.bank().isEmpty()) loadBank();
         } else {
             versions.setValue(null);
             versions.getItems().setAll(data.revisions());
@@ -90,7 +156,16 @@ public class CurriculumController {
             loadFile.setDisable(locked);
             add.setDisable(locked);
             publish.setDisable(locked || data.latest()==0 || data.valid()<30);
-            if(!locked && data.latest()==0) preview.clear();
+            if(!locked && data.latest()==0) {
+                preview.clear();
+                if(slot.n5Lesson()>0) {
+                    source.setText(N5Vocabulary.draft(slot.n5Lesson()) + N5Grammar.draft(slot.n5Lesson())
+                            + N5Kanji.draft(slot.n5Lesson()) + N5Reading.draft(slot.n5Lesson())
+                            + N5Listening.draft(slot.n5Lesson()));
+                    baseline=state();
+                    message.setText("N5 vocabulary, grammar, kanji, reading and listening loaded. Review and save a draft to keep edits.");
+                }
+            }
             if(locked) {
                 preview.setText(data.outline());
                 message.setText("Existing lesson content is read-only to preserve student progress.");
@@ -120,6 +195,27 @@ public class CurriculumController {
         save.setText(row==null?"Add questions":"Update #"+row.id());
         preview.setText(row==null?"":row.question().preview());
         baseline=state();
+    }
+    @FXML private void loadBank() {
+        run(() -> {
+            if (!canLeave()) return;
+            var saved = new HashSet<String>();
+            for (var entry : detail.bank()) saved.add(entry.question().prompt().strip());
+            var rows = new StringBuilder();
+            for (var q : N5Assessment.lesson(current.n5Lesson())) {
+                if (!saved.contains(q.prompt())) rows.append(q.line()).append('\n');
+            }
+            if (rows.isEmpty()) {
+                message.setText("All bundled questions are already saved, including any disabled ones.");
+                return;
+            }
+            entries.setValue(null);
+            fill(null);
+            source.setText(rows.toString());
+            showPreview();
+            baseline = state();
+            message.setText(message.getText() + " ready for review. Choose Add questions to save them.");
+        });
     }
     @FXML private void edit() {
         if(entries.getValue()!=null && canLeave()) fill(entries.getValue());
@@ -151,7 +247,7 @@ public class CurriculumController {
                     case "KANJI" -> new String[]{"Character","Meanings","On reading"};
                     case "KANA" -> new String[]{"Character","Reading","Example word"};
                     case "READING" -> new String[]{"Passage","Translation","Reading support"};
-                    default -> new String[]{"Audio path","Transcript","Translation"};
+                    default -> new String[]{"Audio path or tts:ja-JP","Transcript","Translation"};
                 };
                 for(int i=0;i<3;i++) labels[i].setText(names[i]);
             });
@@ -168,10 +264,19 @@ public class CurriculumController {
             inputs.add(field);
             grid.addRow(inputs.size(),new Label(name),field);
         }
+        var kun = new TextField();
+        if (!bank()) {
+            var kunLabel = new Label("Kun reading");
+            kun.visibleProperty().bind(type.valueProperty().isEqualTo("KANJI"));
+            kunLabel.visibleProperty().bind(kun.visibleProperty());
+            kunLabel.managedProperty().bind(kun.visibleProperty());
+            kun.managedProperty().bind(kun.visibleProperty());
+            grid.addRow(inputs.size()+1, kunLabel, kun);
+        }
         Label error=new Label();
         error.setWrapText(true);
         error.setMaxWidth(380);
-        grid.add(error,0,inputs.size()+1,2,1);
+        grid.add(error,0,inputs.size()+2,2,1);
         pane.setContent(new ScrollPane(grid));
         pane.setPrefHeight(Math.min(590,source.getScene().getHeight()*0.85));
         pane.lookupButton(ButtonType.OK).addEventFilter(javafx.event.ActionEvent.ACTION,e->{
@@ -179,6 +284,10 @@ public class CurriculumController {
                 var fields=inputs.stream().map(TextField::getText).toList();
                 if(fields.stream().anyMatch(v->v.contains("|"))) throw new IllegalArgumentException("Use text without vertical bars.");
                 String row=(bank()?"":type.getValue()+"|")+String.join("|",fields);
+                if (!bank() && "KANJI".equals(type.getValue()) && !kun.getText().isBlank()) {
+                    if (kun.getText().contains("|")) throw new IllegalArgumentException("Use text without vertical bars.");
+                    row += "|" + kun.getText().strip();
+                }
                 String combined=source.getText().stripTrailing()+"\n"+row;
                 LessonImport.parse(combined.strip(),bank());
                 if(row.stripLeading().startsWith("#")) throw new IllegalArgumentException("A row starting with # is a comment.");

@@ -1,0 +1,284 @@
+# Lesson | Title | Check | Choices | Key | Explanation
+1|初めまして|Where is Mike Miller from?|Canada/Japan/The United States/Brazil|3|Miller says he came from America.
+佐藤：おはようございます。|Sato: Good morning.
+山田：おはようございます。佐藤さん、こちらはマイク・ミラーさんです。|Yamada: Good morning. Ms. Sato, this is Mike Miller.
+ミラー：初めまして。マイク・ミラーです。アメリカから来ました。どうぞよろしく。|Miller: Nice to meet you. I’m Mike Miller. I’m from the US. I look forward to getting to know you.
+佐藤：佐藤けい子です。どうぞよろしく。|Sato: I’m Keiko Sato. Nice to meet you too.
+
+2|これからお世話になります|Which apartment does Santos live in?|407/408/409/410|2|Santos introduces himself as the resident of 408.
+山田一郎：はい。どなたですか。|Ichiro Yamada: Yes? Who is it?
+サントス：408のサントスです。|Santos: It’s Santos from 408.
+サントス：こんにちは。サントスです。これからお世話になります。どうぞよろしくお願いします。|Santos: Hello, I’m Santos. I’m your new neighbor. It’s a pleasure to meet you.
+山田一郎：こちらこそよろしく。|Ichiro: Likewise.
+サントス：あのう、これ、コーヒーです。どうぞ。|Santos: Here’s some coffee for you.
+山田一郎：どうもありがとうございます。|Ichiro: Thank you very much.
+
+3|これをください|How much is the Japanese wine?|1,500 yen/2,000 yen/3,500 yen/2,500 yen|4|The clerk quotes 2,500 yen.
+店員Ａ：いらっしゃいませ。|Clerk A: Welcome.
+マリア：すみません。ワイン売り場はどこですか。|Maria: Excuse me, where is the wine section?
+店員Ａ：地下1階です。|Clerk A: On the first basement level.
+マリア：どうも。|Maria: Thanks.
+マリア：すみません。そのワインを見せてください。|Maria: Excuse me, could I see that wine?
+店員Ｂ：はい、どうぞ。|Clerk B: Of course. Here you are.
+マリア：これはどこのワインですか。|Maria: Where is it from?
+店員Ｂ：日本のです。|Clerk B: Japan.
+マリア：いくらですか。|Maria: How much is it?
+店員Ｂ：2,500円です。|Clerk B: 2,500 yen.
+マリア：じゃ、これをください。|Maria: I’ll take it, please.
+
+4|そちらは何時までですか|Which day is Asuka closed?|Sunday/Monday/Friday/Saturday|1|The employee says Sunday is their day off.
+ミラー：すみません。「あすか」の電話番号は何番ですか。|Miller: Excuse me, what is Asuka’s phone number?
+佐藤：「あすか」ですか。5275の2725です。|Sato: Asuka? It’s 5275-2725.
+ミラー：どうもありがとうございます。|Miller: Thank you very much.
+店の人：はい、「あすか」です。|Employee: Hello, this is Asuka.
+ミラー：すみません。そちらは何時までですか。|Miller: Excuse me, what time do you close?
+店の人：10時までです。|Employee: We’re open until ten.
+ミラー：休みは何曜日ですか。|Miller: Which day are you closed?
+店の人：日曜日です。|Employee: Sunday.
+ミラー：そうですか。どうも。|Miller: I see. Thanks.
+
+5|この電車は甲子園へ行きますか|Which train should Santos take to Koshien?|This train/The next local train/The next express/The last train tonight|2|The passenger tells him to take the next local train.
+サントス：すみません。甲子園までいくらですか。|Santos: Excuse me, how much is it to Koshien?
+女の人：350円です。|Woman: 350 yen.
+サントス：350円ですね。ありがとうございました。|Santos: 350 yen, right? Thank you.
+女の人：どういたしまして。|Woman: You’re welcome.
+サントス：すみません。甲子園は何番線ですか。|Santos: Excuse me, which platform for Koshien?
+駅員：5番線です。|Station attendant: Platform five.
+サントス：どうも。|Santos: Thanks.
+サントス：あのう、この電車は甲子園へ行きますか。|Santos: Does this train go to Koshien?
+男の人：いいえ。次の「普通」ですよ。|Man: No. Take the next local train.
+サントス：そうですか。どうも。|Santos: I see. Thanks.
+
+6|いっしょに行きませんか|Where will they meet at ten?|Osaka Castle/Kyoto Station/Osaka Station/The office|3|Osaka Castle is the destination. They meet at Osaka Station.
+佐藤：ミラーさん。|Sato: Mr. Miller?
+ミラー：何ですか。|Miller: Yes?
+佐藤：あした友達とお花見をします。ミラーさんもいっしょに行きませんか。|Sato: I’m going to see the cherry blossoms with friends tomorrow. Would you like to come?
+ミラー：いいですね。どこへ行きますか。|Miller: Sounds great. Where are you going?
+佐藤：大阪城です。|Sato: Osaka Castle.
+ミラー：何時に行きますか。|Miller: What time?
+佐藤：10時に大阪駅で会いましょう。|Sato: Let’s meet at Osaka Station at ten.
+ミラー：わかりました。|Miller: All right.
+佐藤：じゃ、またあした。|Sato: See you tomorrow.
+
+7|いらっしゃい|Where is the spoon from?|Mexico/Brazil/Spain/Japan|1|It was a souvenir from Mexico.
+山田一郎：はい。|Ichiro Yamada: Yes?
+ジョゼ・サントス：サントスです。|José Santos: It’s Santos.
+山田一郎：いらっしゃい。どうぞお上がりください。|Ichiro: Welcome. Please come in.
+ジョゼ・サントス：失礼します。|José: Thank you for having us.
+山田友子：コーヒーはいかがですか。|Tomoko Yamada: Would you like some coffee?
+マリア・サントス：ありがとうございます。|Maria Santos: Yes, thank you.
+山田友子：どうぞ。|Tomoko: Here you are.
+マリア・サントス：いただきます。このスプーン、すてきですね。|Maria: Thank you. What a lovely spoon!
+山田友子：ええ。会社の人にもらいました。メキシコのお土産です。|Tomoko: Yes. A colleague gave it to me. It’s a souvenir from Mexico.
+
+8|そろそろ失礼します|Why do the guests start saying goodbye?|Their train has arrived/They need to go to work/The coffee has run out/It is already six|4|José notices that it is six and says it is time to leave.
+山田一郎：マリアさん、日本の生活はどうですか。|Ichiro Yamada: Maria, how is life in Japan?
+マリア・サントス：毎日とても楽しいです。|Maria Santos: I’m enjoying every day.
+山田一郎：そうですか。サントスさん、お仕事はどうですか。|Ichiro: Good. Mr. Santos, how is work?
+ジョゼ・サントス：そうですね。忙しいですが、おもしろいです。|José Santos: Well, it’s busy but interesting.
+山田友子：コーヒー、もう一杯いかがですか。|Tomoko Yamada: Would you like another cup of coffee?
+マリア・サントス：いいえ、けっこうです。|Maria: No, thank you.
+ジョゼ・サントス：あ、もう6時ですね。そろそろ失礼します。|José: Oh, it’s already six. We should get going.
+山田一郎：そうですか。|Ichiro: Oh, really?
+マリア・ジョゼ：きょうはどうもありがとうございました。|Maria and José: Thank you for everything today.
+山田友子：いいえ。またいらっしゃってください。|Tomoko: You’re welcome. Please come again.
+
+9|残念ですが|Why does Kimura decline the concert invitation?|She has work/She has plans with a friend/She dislikes classical music/She has no ticket|2|Kimura already has plans with a friend on Friday night.
+木村：はい。|Kimura: Hello?
+ミラー：木村さんですか。ミラーです。|Miller: Is that Ms. Kimura? This is Miller.
+木村：ああ、ミラーさん、こんばんは。お元気ですか。|Kimura: Oh, good evening, Mr. Miller. How are you?
+ミラー：ええ、元気です。あのう、木村さん、クラシックのコンサート、いっしょにいかがですか。|Miller: I’m fine. Would you like to go to a classical concert with me?
+木村：いいですね。いつですか。|Kimura: Sounds lovely. When is it?
+ミラー：来週の金曜日の晩です。|Miller: Next Friday evening.
+木村：金曜日ですか。金曜日の晩はちょっと……。|Kimura: Friday? Friday evening is a bit difficult…
+ミラー：だめですか。|Miller: You can’t make it?
+木村：ええ、残念ですが、友達と約束がありますから、……。|Kimura: Unfortunately, I have plans with a friend.
+ミラー：そうですか。|Miller: I see.
+木村：ええ。また今度お願いします。|Kimura: Maybe another time.
+
+10|ナンプラー、ありますか|Where is the fish sauce in the store?|By the entrance/On the top shelf/In the basement/At the bottom of the Thai food section|4|The clerk directs Miller to the bottom shelf in the Thai section.
+ミラー：すみません。アジアストアはどこですか。|Miller: Excuse me, where is Asia Store?
+女の人：アジアストアですか。あそこに白いビルがありますね。あのビルの中です。|Woman: Asia Store? See the white building over there? It’s inside.
+ミラー：そうですか。どうもすみません。|Miller: I see. Thanks for your help.
+女の人：いいえ。|Woman: You’re welcome.
+ミラー：あのう、ナンプラー、ありますか。|Miller: Do you have Thai fish sauce?
+店員：はい。あちらにタイ料理のコーナーがあります。ナンプラーはいちばん下です。|Clerk: Yes. The Thai food section is over there. The fish sauce is at the bottom.
+ミラー：わかりました。どうも。|Miller: Got it. Thanks.
+
+11|これ、お願いします|How does Wang choose to send the parcel?|By sea/By air/By express courier/By train|1|Wang chooses the cheaper surface mail service.
+管理人：いい天気ですね。お出かけですか。|Caretaker: Nice weather, isn’t it? Going out?
+ワン：ええ、ちょっと郵便局まで。|Wang: Yes, just to the post office.
+管理人：そうですか。行ってらっしゃい。|Caretaker: I see. Take care.
+ワン：行ってきます。|Wang: See you later.
+ワン：これ、オーストラリアまでお願いします。|Wang: I’d like to send this to Australia, please.
+郵便局員：はい。船便ですか、航空便ですか。|Postal clerk: Certainly. By sea or by air?
+ワン：航空便はいくらですか。|Wang: How much is airmail?
+郵便局員：7,600円です。|Clerk: 7,600 yen.
+ワン：船便は？|Wang: And by sea?
+郵便局員：3,450円です。|Clerk: 3,450 yen.
+ワン：どのくらいかかりますか。|Wang: How long will it take?
+郵便局員：航空便で7日、船便で2か月ぐらいです。|Clerk: Seven days by air or about two months by sea.
+ワン：じゃ、船便でお願いします。|Wang: By sea, please.
+
+12|祇園祭はどうでしたか|What does Miller show the caretaker?|Tickets/A map/Photos of the festival/A train schedule|3|He mentions taking lots of photos and shows them.
+ミラー：ただいま。|Miller: I’m home.
+管理人：お帰りなさい。|Caretaker: Welcome back.
+ミラー：これ、京都のお土産です。|Miller: Here’s a souvenir from Kyoto.
+管理人：どうもすみません。祇園祭はどうでしたか。|Caretaker: Thank you. How was the Gion Festival?
+ミラー：おもしろかったです。とてもにぎやかでした。|Miller: It was fun and very lively.
+管理人：祇園祭は京都の祭りでいちばん有名ですからね。|Caretaker: It’s Kyoto’s most famous festival, after all.
+ミラー：そうですか。写真をたくさん撮りました。これです。|Miller: Really? I took lots of pictures. Here they are.
+管理人：わあ、すごい人ですね。|Caretaker: Wow, what a crowd!
+ミラー：ええ。ちょっと疲れました。|Miller: Yes. I’m a little tired.
+
+13|別々にお願いします|How do the diners want to pay?|Together/Separately/With a gift card/In advance|2|Miller asks the server to split the bill.
+山田：もう12時ですよ。昼ごはんを食べに行きませんか。|Yamada: It’s already noon. Shall we go for lunch?
+ミラー：ええ。|Miller: Sure.
+山田：どこへ行きますか。|Yamada: Where shall we go?
+ミラー：そうですね。きょうは日本料理を食べたいですね。|Miller: Well, I’d like Japanese food today.
+山田：じゃ、「つるや」へ行きましょう。|Yamada: Let’s go to Tsuruya.
+店の人：ご注文は？|Server: What would you like?
+ミラー：わたしはてんぷら定食。|Miller: The tempura set for me.
+山田：わたしは牛どん。|Yamada: I’ll have a beef bowl.
+店の人：てんぷら定食と牛どんですね。少々お待ちください。|Server: A tempura set and a beef bowl. Just a moment, please.
+店の人：1,680円でございます。|Server: That’s 1,680 yen.
+ミラー：すみません。別々にお願いします。|Miller: Excuse me, could we pay separately?
+店の人：はい。てんぷら定食は980円、牛どんは700円です。|Server: Certainly. The tempura set is 980 yen and the beef bowl is 700 yen.
+
+14|みどり町までお願いします|Where does Karina ask the driver to stop?|At the station/At the traffic light/Behind a bank/In front of a flower shop|4|Karina asks to stop in front of the flower shop.
+カリナ：みどり町までお願いします。|Karina: Midoricho, please.
+運転手：はい。|Driver: Certainly.
+カリナ：すみません。あの信号を右へ曲がってください。|Karina: Please turn right at that traffic light.
+運転手：右ですね。|Driver: Right?
+カリナ：ええ。|Karina: Yes.
+運転手：まっすぐですか。|Driver: Straight ahead?
+カリナ：ええ、まっすぐ行ってください。|Karina: Yes, please go straight.
+カリナ：あの花屋の前で止めてください。|Karina: Stop in front of that flower shop, please.
+運転手：はい。1,800円です。|Driver: All right. That’s 1,800 yen.
+カリナ：これでお願いします。|Karina: Here you are.
+運転手：3,200円のお釣りです。ありがとうございました。|Driver: Here’s 3,200 yen in change. Thank you.
+
+15|ご家族は？|Where does Miller’s older sister work?|London/New York/Tokyo/Osaka|1|His parents live near New York and his sister works in London.
+木村：いい映画でしたね。|Kimura: That was a good movie.
+ミラー：ええ。わたしは家族を思い出しました。|Miller: Yes. It reminded me of my family.
+木村：そうですか。ミラーさんのご家族は？|Kimura: Really? Who is in your family?
+ミラー：両親と姉が1人います。|Miller: My parents and one older sister.
+木村：どちらにいらっしゃいますか。|Kimura: Where are they?
+ミラー：両親はニューヨークの近くに住んでいます。姉はロンドンで働いています。木村さんのご家族は？|Miller: My parents live near New York. My sister works in London. How about your family?
+木村：3人です。父は銀行員です。母は高校で英語を教えています。|Kimura: There are three of us. My father works at a bank. My mother teaches English at a high school.
+
+16|使い方を教えてください|How much does Maria want to withdraw?|5,000 yen/15,000 yen/50,000 yen/500,000 yen|3|Five units of ten thousand yen make 50,000 yen.
+マリア：すみません。ちょっと使い方を教えてください。|Maria: Excuse me, could you show me how to use this?
+銀行員：お引き出しですか。|Bank employee: Are you making a withdrawal?
+マリア：そうです。|Maria: Yes.
+銀行員：じゃ、まずここを押してください。|Employee: First, press here.
+マリア：はい。|Maria: Okay.
+銀行員：次にキャッシュカードをここに入れて、暗証番号を押してください。|Employee: Next, insert your bank card here and enter your PIN.
+マリア：はい。押しました。|Maria: Okay, I’ve done that.
+銀行員：じゃ、金額を押してください。|Employee: Now enter the amount.
+マリア：5万円ですが、5……。|Maria: I want 50,000 yen, so five…
+銀行員：この「万」「円」を押します。それからこの「確認」ボタンを押してください。|Employee: Press the ten-thousand key, then yen. After that, press confirm.
+マリア：はい。どうもありがとうございました。|Maria: Okay. Thank you very much.
+
+17|どうしましたか|What must Matsumoto avoid tonight?|Taking medicine/Sleeping early/Drinking water/Taking a bath|4|The doctor specifically asks Matsumoto to skip the bath tonight.
+医者：どうしましたか。|Doctor: What seems to be wrong?
+松本：きのうからのどが痛くて、熱も少しあります。|Matsumoto: I’ve had a sore throat since yesterday and a slight fever.
+医者：そうですか。ちょっと口を開けてください。|Doctor: I see. Please open your mouth.
+医者：かぜですね。2、3日ゆっくり休んでください。|Doctor: It’s a cold. Rest for two or three days.
+松本：あのう、あしたから東京へ出張しなければなりません。|Matsumoto: I have to go to Tokyo on business starting tomorrow.
+医者：じゃ、きょうは薬を飲んで、早く寝てください。|Doctor: Then take your medicine and go to bed early today.
+松本：はい。|Matsumoto: Okay.
+医者：それから今晩はおふろに入らないでくださいね。|Doctor: And don’t take a bath tonight.
+松本：はい、わかりました。|Matsumoto: Understood.
+医者：じゃ、お大事に。|Doctor: Take care.
+松本：どうもありがとうございました。|Matsumoto: Thank you very much.
+
+18|趣味は何ですか|What does Santos particularly enjoy photographing?|Buildings/Horses/Flowers/Trains|2|He takes animal photos and especially likes horses.
+山田：サントスさんの趣味は何ですか。|Yamada: What’s your hobby, Mr. Santos?
+サントス：写真です。|Santos: Photography.
+山田：どんな写真を撮りますか。|Yamada: What kind of photos do you take?
+サントス：動物の写真です。特に馬が好きです。|Santos: Animals. I especially like horses.
+山田：へえ、それはおもしろいですね。日本へ来てから、馬の写真を撮りましたか。|Yamada: How interesting! Have you photographed horses since coming to Japan?
+サントス：いいえ。日本ではなかなか馬を見ることができません。|Santos: No. It’s hard to find horses here.
+山田：北海道に馬がたくさんいますよ。|Yamada: There are plenty in Hokkaido.
+サントス：ほんとうですか。じゃ、夏休みにぜひ行きたいです。|Santos: Really? I’d love to go during summer vacation.
+
+19|ダイエットはあしたからします|When does Maria finally decide to restart her diet?|Tomorrow/Next week/After the holidays/This evening|1|When offered ice cream, Maria decides to start again tomorrow.
+皆：乾杯。|Everyone: Cheers!
+松本良子：マリアさん、あまり食べませんね。|Ryoko Matsumoto: Maria, you’re not eating much.
+マリア：ええ。きのうからダイエットをしています。|Maria: Yes. I started a diet yesterday.
+松本良子：そうですか。わたしもダイエットをしたことがあります。|Ryoko: Really? I’ve tried dieting too.
+マリア：どんなダイエットですか。|Maria: What kind of diet?
+松本良子：毎日りんごだけ食べたり、水をたくさん飲んだりしました。でも、無理なダイエットは体によくないですね。|Ryoko: I ate only apples and drank lots of water every day. Extreme diets are bad for you, though.
+マリア：そうですね。|Maria: That’s true.
+松本良子：マリアさん、このアイスクリーム、おいしいですよ。|Ryoko: Maria, this ice cream is delicious.
+マリア：そうですか。……。ダイエットはあしたからします。|Maria: Really? … I’ll start my diet tomorrow.
+
+20|いっしょに行かない？|When does Kobayashi suggest climbing Mount Fuji?|Late July/Mid-August/Early August/Early September|3|He suggests the beginning of August.
+小林：夏休みは国へ帰る？|Kobayashi: Going home for summer vacation?
+タワポン：ううん。帰りたいけど、……。|Thawaphon: No. I’d like to, but…
+小林：そう。タワポン君、富士山に登ったことある？|Kobayashi: I see. Have you ever climbed Mount Fuji?
+タワポン：ううん、ない。|Thawaphon: No, never.
+小林：じゃ、よかったら、いっしょに行かない？|Kobayashi: Want to go together, then?
+タワポン：うん。いつごろ？|Thawaphon: Sure. When?
+小林：8月の初めごろはどう？|Kobayashi: How about early August?
+タワポン：いいよ。|Thawaphon: Sounds good.
+小林：じゃ、いろいろ調べて、また電話するよ。|Kobayashi: I’ll look into it and call you back.
+タワポン：ありがとう。待ってるよ。|Thawaphon: Thanks. I’ll be waiting.
+
+21|わたしもそう思います|Who does Santos expect to win the match?|Japan/Argentina/Germany/Brazil|4|Santos says Brazil will win, although Japan has become stronger.
+松本：あ、サントスさん、久しぶりですね。|Matsumoto: Oh, Mr. Santos! Long time no see.
+サントス：あ、松本さん、お元気ですか。|Santos: Mr. Matsumoto! How are you?
+松本：ええ。ちょっとビールでも飲みませんか。|Matsumoto: Fine. How about a beer?
+サントス：いいですね。|Santos: Sounds good.
+サントス：今晩10時から日本とブラジルのサッカーの試合がありますね。|Santos: Japan and Brazil play soccer tonight at ten, right?
+松本：ああ、そうですね。サントスさんはどっちが勝つと思いますか。|Matsumoto: That’s right. Who do you think will win?
+サントス：もちろんブラジルですよ。|Santos: Brazil, of course.
+松本：そうですね。でも、最近日本も強くなりましたよ。|Matsumoto: Yes, but Japan has gotten stronger lately too.
+サントス：ええ、わたしもそう思いますが、……。あ、もう帰らないと……。|Santos: I think so too, but… Oh, I have to go home.
+松本：ええ、帰りましょう。|Matsumoto: Yes, let’s go.
+
+22|どんな部屋をお探しですか|How much is the rent for the apartment the agent suggests?|80,000 yen/83,000 yen/88,000 yen/100,000 yen|2|Wang wants about 80,000 yen. The agent offers a place for 83,000 yen.
+不動産屋：どんな部屋をお探しですか。|Agent: What kind of apartment are you looking for?
+ワン：そうですね。家賃は8万円ぐらいで、駅から遠くない所がいいです。|Wang: Around 80,000 yen in rent and not far from the station.
+不動産屋：では、こちらはいかがですか。駅から10分で、家賃は83,000円です。|Agent: How about this one? It’s ten minutes from the station and costs 83,000 yen.
+ワン：ダイニングキッチンと和室ですね。すみません。ここは何ですか。|Wang: A kitchen with dining space and a Japanese-style room. What’s this here?
+不動産屋：押し入れです。布団を入れる所ですよ。|Agent: A closet for storing futons.
+ワン：そうですか。この部屋、きょう見ることができますか。|Wang: I see. Can I view the apartment today?
+不動産屋：ええ。今から行きましょうか。|Agent: Yes. Shall we go now?
+ワン：ええ、お願いします。|Wang: Yes, please.
+
+23|どうやって行きますか|Which bus should Karina take from Honda Station?|Number 3/Number 10/Number 12/Number 20|3|Bus 12 stops at the library on its third stop.
+図書館の人：はい、みどり図書館です。|Librarian: Hello, Midori Library.
+カリナ：あのう、そちらまでどうやって行きますか。|Karina: How do I get there?
+図書館の人：本田駅から12番のバスに乗って、図書館前で降りてください。3つ目です。|Librarian: Take bus 12 from Honda Station. Get off at Toshokan-mae, the third stop.
+カリナ：3つ目ですね。|Karina: The third stop, right?
+図書館の人：ええ。降りると、前に公園があります。図書館は公園の中の白い建物です。|Librarian: Yes. When you get off, there’s a park in front of you. The library is the white building in the park.
+カリナ：わかりました。それから本を借りるとき、何か要りますか。|Karina: Got it. Do I need anything to borrow books?
+図書館の人：お名前とご住所がわかる物を持って来てください。|Librarian: Bring something showing your name and address.
+カリナ：はい。どうもありがとうございました。|Karina: Okay. Thank you very much.
+
+24|手伝いに行きましょうか|What does Karina offer to bring for lunch?|Boxed lunches/Sandwiches from a café/Pizza/Noodles|1|Karina offers to bring bento for moving day.
+カリナ：ワンさん、日曜日引っ越しですね。手伝いに行きましょうか。|Karina: Wang, you’re moving on Sunday, right? Shall I come help?
+ワン：ありがとうございます。じゃ、すみませんが、9時ごろお願いします。|Wang: Thank you. Could you come around nine?
+カリナ：ほかにだれが手伝いに行きますか。|Karina: Who else is coming to help?
+ワン：山田さんとミラーさんが来てくれます。|Wang: Yamada and Miller are coming.
+カリナ：車は？|Karina: What about a car?
+ワン：山田さんに貸してもらいます。|Wang: Yamada is lending me one.
+カリナ：昼ごはんはどうしますか。|Karina: What will you do for lunch?
+ワン：えーと……。|Wang: Well…
+カリナ：わたしがお弁当を持って行きましょうか。|Karina: Shall I bring boxed lunches?
+ワン：すみません。お願いします。|Wang: That would be a great help, thanks.
+カリナ：じゃ、日曜日に。|Karina: See you Sunday.
+
+25|いろいろお世話になりました|Where is Miller moving after his transfer?|Osaka/London/Kyoto/Tokyo|4|His friends in Osaka say they will miss him when he goes to Tokyo.
+木村：転勤、おめでとうございます。|Kimura: Congratulations on your transfer.
+ミラー：ありがとうございます。|Miller: Thank you.
+木村：ミラーさんが東京へ行ったら、寂しくなりますね。|Kimura: We’ll miss you when you go to Tokyo.
+佐藤：そうですね。|Sato: We certainly will.
+木村：東京へ行っても、大阪のことを忘れないでくださいね。|Kimura: Don’t forget Osaka when you move to Tokyo.
+ミラー：もちろん。皆さん、暇があったら、ぜひ東京へ遊びに来てください。|Miller: Of course. Everyone, please come visit me in Tokyo when you have time.
+サントス：ミラーさんも大阪へ来たら、電話をください。いっしょに飲みましょう。|Santos: Call us when you come to Osaka too. Let’s go for a drink.
+ミラー：ええ、ぜひ。皆さん、ほんとうにいろいろお世話になりました。|Miller: Absolutely. Thank you all so much for everything.
+佐藤：頑張ってください。お体に気をつけて。|Sato: Good luck. Take care of yourself.
+ミラー：はい。皆さんもどうぞお元気で。|Miller: Thank you. Take care, everyone.

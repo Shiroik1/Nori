@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="900.0" styleClass="onboarding-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tofudev.nori.controller.student.OnboardingController">
+<BorderPane minWidth="0" minHeight="0" prefHeight="650.0" prefWidth="900.0" styleClass="onboarding-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tofudev.nori.controller.student.OnboardingController">
    <top>
       <VBox alignment="CENTER" spacing="16.0" styleClass="onboarding-header" BorderPane.alignment="CENTER">
          <children>

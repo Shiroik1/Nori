@@ -10,7 +10,7 @@ import java.sql.*;
 import java.util.*;
 
 public class CurriculumDAO {
-    public record Slot(long id,String label,String title,boolean published) {
+    public record Slot(long id,String label,String title,boolean published,int n5Lesson) {
         public String toString() {return label+"   ·   "+title+(published?"   ·   Published":"   ·   Draft");}
     }
     public record Revision(long id,String title,String source,String saved) {
@@ -66,12 +66,17 @@ public class CurriculumDAO {
                     SELECT l.id,c.code,l.lesson_number,l.title,l.published FROM lessons l
                     JOIN courses c ON c.id=l.course_id WHERE c.selectable ORDER BY c.code,l.lesson_number
                     """);var rs=ps.executeQuery()) {
-                while(rs.next()) result.add(new Slot(rs.getLong(1),rs.getString(2)+"  "+rs.getInt(3),rs.getString(4),rs.getBoolean(5)));
+                while(rs.next()) result.add(new Slot(rs.getLong(1),rs.getString(2)+"  "+rs.getInt(3),rs.getString(4),rs.getBoolean(5),"N5".equals(rs.getString(2))?rs.getInt(3):0));
             }
             return result;
         });
     }
-    private List<Entry> bank(Connection db,long lesson) throws SQLException {
+    public record ReleaseReport(String summary, List<String> problems) {}
+    public ReleaseReport checkRelease() throws SQLException {
+        return admin(false, (db,actor) -> new CourseReleaseCheck().run(db));
+    }
+
+    static List<Entry> bank(Connection db,long lesson) throws SQLException {
         List<Entry> entries=new ArrayList<>();
         try(var ps=db.prepareStatement("""
                 SELECT id,prompt,option_a,option_b,option_c,option_d,correct_no,COALESCE(explanation,''),
@@ -159,8 +164,15 @@ public class CurriculumDAO {
     }
     private void section(Connection db,long lesson,int order,List<Pair> rows) throws SQLException {
         Pair first=rows.getFirst();
-        long section=insert(db,"INSERT INTO sections(lesson_id,section_type,title,sort_order) VALUES(?,?,?,?)",
-                lesson,first.type(),first.section(),order);
+        String sql="INSERT INTO sections(lesson_id,section_type,title,sort_order) VALUES(?,?,?,?)";
+        long section;
+        try {
+            section=insert(db,sql,lesson,first.type(),first.section(),order);
+        } catch (SQLException e) {
+            // Older MySQL installations only allow GRAMMER in the section type check.
+            if (!first.type().equals("GRAMMAR") || e.getErrorCode()!=3819) throw e;
+            section=insert(db,sql,lesson,"GRAMMER",first.section(),order);
+        }
         String activity="INSERT INTO activities(section_id,activity_type,title,estimated_minutes,sort_order) VALUES(?,?,?,?,?)";
         long study=insert(db,activity,section,"STUDY","Study",rows.size(),1);
         long practice=insert(db,activity,section,"PRACTICE","Practice",rows.size(),2);
@@ -179,8 +191,24 @@ public class CurriculumDAO {
             var f=pair.fields();
             var q=pair.practice();
             String title=f.getFirst().codePointCount(0,f.getFirst().length())>150 ? pair.section():f.getFirst();
+            if (pair.type().equals("READING") && f.getFirst().contains("\n")) {
+                String heading = f.getFirst().lines().findFirst().orElse("");
+                if (!heading.isBlank() && heading.length() <= 150) title = heading;
+            }
+            if (pair.type().equals("LISTENING")) {
+                title = f.getFirst().startsWith("/audio/n5/Kaiwa/") ? "Kaiwa · Conversation" : "Listening " + position;
+            }
             long target=insert(db,card,study,title,++position);
-            execute(db,"INSERT INTO "+content+" VALUES(?,?,?,?)",target,f.get(0),f.get(1),f.get(2));
+            if (pair.type().equals("KANJI") && f.size() > 3) {
+                execute(db,"INSERT INTO kanji_content(card_id,character_text,meanings,onyomi,kunyomi) VALUES(?,?,?,?,?)",
+                        target,f.get(0),f.get(1),f.get(2),f.get(3));
+                for (int i=4, orderNo=1; i<f.size(); i+=3) {
+                    execute(db,"INSERT INTO card_examples(card_id,japanese_text,reading,english_text,sort_order) VALUES(?,?,?,?,?)",
+                            target,f.get(i),f.get(i+1),f.get(i+2),orderNo++);
+                }
+            } else {
+                execute(db,"INSERT INTO "+content+" VALUES(?,?,?,?)",target,f.get(0),f.get(1),f.get(2));
+            }
             long id=insert(db,card,practice,"Practice "+position,position);
             execute(db,"INSERT INTO practice_questions(card_id,target_learning_card_id,question_text,explanation) VALUES(?,?,?,?)",
                     id,target,q.prompt(),q.explanation());

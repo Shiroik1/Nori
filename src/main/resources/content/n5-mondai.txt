@@ -1,0 +1,135 @@
+# Lesson | exercise | item | answer (picture number, T/F or number choice) | feedback | optional choices
+1|2|1|1|Schmidt is introduced as a colleague from Power Electric.
+1|2|2|3|Wan says he is 29 years old.
+1|3|1|T|Miller is American.
+1|3|2|F|Karina is a student at Fuji University, not a teacher.
+1|3|3|T|Wan is a doctor, so the statement that he is not a researcher fits.
+2|2|1|2|Miller introduces himself to Tanaka as the neighbor from apartment 505.
+2|2|2|1|The gift is chocolate.
+2|3|1|F|The item is a dictionary, not a pocket notebook.
+2|3|2|T|Kimura confirms that the car belongs to her.
+2|3|3|T|The magazine is about cameras, so it isn’t a computer magazine.
+3|2|1|F|The cafeteria is そこ. The office is あそこ.
+3|2|2|T|Miller is in the meeting room with Sato.
+3|2|3|T|Power Electric makes computers.
+3|2|4|F|The watch counter is on the eighth floor.
+3|2|5|F|The watch costs 23,600 yen.
+4|2|1|1|The clocks show 4:30 in Tokyo and 7:30 in the morning in London.
+4|2|2|3|The speaker goes to bed at midnight and gets up at six.
+4|3|1|F|Miller works until five today. Ten was yesterday’s finishing time.
+4|3|2|T|The library closes on Mondays.
+4|3|3|F|Karina studies from nine until four.
+# Numbers follow the two printed alternatives in exercise 4
+4|4|1|2|The speaker gets up at half past seven.|8:30|7:30
+4|4|2|1|Work starts at twenty past eight.|8:20 a.m.|8:20 p.m.
+4|4|3|2|Work runs from nine to six.|9:30–6:30|9:00–6:00
+4|4|4|1|Lunch starts at a quarter past twelve and lasts an hour.|12:15–1:15|12:50–1:50
+4|4|5|2|Tanaka’s home number ends in 7865.|349-7895|349-7865
+4|4|6|2|The museum’s number ends in 6697.|075-831-6697|075-138-6697
+4|4|7|2|The book costs three thousand six hundred and fifty yen.|3,850円|3,650円
+4|4|8|1|二十万 is 200,000. Add 八千 for a total of 208,000 yen.|208,000円|128,000円
+5|2|1|2|Miller went to Nara on Sunday. Sato stayed home.
+5|2|2|1|The date is Tuesday, April 8.
+5|3|1|T|Miller is going to Nagoya with Yamada the day after tomorrow.
+5|3|2|F|Lee arrived from Korea in June last year.
+5|3|3|T|The next train goes to Kyoto.
+6|2|1|F|Yamada drinks alcohol at home.
+6|2|2|T|Miller had bread and an egg for breakfast.
+6|2|3|T|Miller visited the library in the morning and saw a movie in Kobe on Saturday afternoon.
+6|2|4|T|Lee went cherry blossom viewing in Kyoto yesterday.
+6|2|5|T|Miller is going to Fuji University on Sunday to play tennis.
+7|2|1|2|The host offers coffee.
+7|2|2|1|The tie was a birthday present from his mother.
+7|3|1|F|Karina accepts the lunch invitation, so she won’t eat alone.
+7|3|2|T|Miller sent the report to Tokyo by email.
+7|3|3|F|Miller plans to read the library book tonight.
+8|2|1|1|The white shirt costs 3,500 yen.
+8|2|2|3|The host is seeing the visitor off at the door.
+8|3|1|T|The offer of cold tea is accepted.
+8|3|2|F|Osaka Castle is beautiful and quiet.
+8|3|3|F|The food is delicious but expensive.
+9|2|1|F|Maria’s husband likes soccer.
+9|2|2|F|Santos understands some kanji. 全然 would mean none at all.
+9|2|3|T|Miller learned to cook from his mother.
+9|2|4|F|Kimura already has plans with a friend tomorrow.
+9|2|5|T|Miller came by car, so he declines the beer.
+10|2|1|1|The restroom is behind the stairs.
+10|2|2|3|The dictionary is on top of the shelf.
+10|2|3|1|Miller is in front of the station.
+10|3|1|T|Teresa went to the park.
+10|3|2|F|Gupta came to Japan alone.
+11|2|1|2|The speaker has one younger sister who is a student.
+11|2|2|3|The order is two coffees and one ice cream.
+11|3|1|T|Ten stamps of each kind make twenty altogether.
+11|3|2|F|Airmail to India takes eight days.
+11|3|3|F|The speaker studied Japanese twice a week, on Wednesdays and Saturdays.
+12|2|1|T|The man’s car is a little bigger than Yamada’s.
+12|2|2|F|Karina likes both the mountains and the sea equally.
+12|2|3|F|January is the coldest month.
+12|2|4|T|The Gion Festival was lively and crowded.
+12|2|5|T|Of the Japanese dishes, the speaker liked tempura best.
+13|2|1|T|The man is busy and wants more time.
+13|2|2|T|They decide to eat at the restaurant near the station.
+13|2|3|T|The man plans to stay home and rest during summer vacation.
+13|2|4|T|The man is going to the station to meet his child.
+13|2|5|F|Karina came to study art.
+14|2|1|2|Sato is drinking coffee on the first floor and is asked to come upstairs.
+14|2|2|2|Turn right at the traffic light and stop in front of the white building.
+14|3|1|T|They will go home together by car.
+14|3|2|F|The party is at Yamada’s house.
+14|3|3|T|The dictionary is in use, so the man will borrow it later.
+15|2|1|T|The speaker directs the smoker to the lobby.
+15|2|2|T|The driver must park somewhere else.
+15|2|3|F|Lee’s parents live in Korea.
+15|2|4|T|The man’s wife teaches German.
+15|2|5|F|The woman knows both the telephone number and the address.
+16|2|1|1|Take JR to Osaka, change to the subway for Nihonbashi, then walk to work.
+16|2|2|3|Karina is tall and has short hair.
+16|3|1|T|The woman will study until three and then play tennis.
+16|3|2|F|The dorm is a twenty-minute bus ride from the station.
+16|3|3|T|The man slept on Sunday after his trip.
+17|2|1|F|The rule is to stay out of the flower bed. Taking pictures is allowed.
+17|2|2|T|He must go home early, so they won’t eat together tonight.
+17|2|3|T|He needs to rest for two or three days and avoid sports today.
+17|2|4|T|He takes the medicine twice a day, morning and evening.
+17|2|5|F|Even water is forbidden tomorrow morning.
+18|2|1|F|His hobby is cooking dishes from different countries.
+18|2|2|T|Buy a meal ticket before eating.
+18|2|3|F|The store accepts cards too.
+18|2|4|F|She needs to arrive half an hour before the party starts.
+18|2|5|F|She will take bus number 50 to the library.
+19|2|1|T|Her parents are well and enjoy traveling and gardening.
+19|2|2|F|He went to the pharmacy for his cold.
+19|2|3|T|They have met before on a plane.
+19|2|4|T|Two apples cost 300 yen, so four cost 600 yen.
+19|2|5|T|He has seen snow on Mount Fuji in summer.
+20|2|1|T|Neither speaker has an umbrella.
+20|2|2|F|They plan to visit Kinkaku-ji together next month.
+20|2|3|T|They agree to meet in Umeda at six tomorrow.
+20|2|4|T|She is busy and won’t visit his home tomorrow.
+20|2|5|F|He watches sports every day.
+21|2|1|F|She will come back later instead of going to the meeting room now.
+21|2|2|F|He says both teams are strong and makes no prediction.
+21|2|3|T|They agree to rest at a café.
+21|2|4|T|She accepts the invitation to the Gion Festival.
+21|2|5|F|She declines his offer to carry the bag.
+22|2|1|T|The woman made the chocolate cake herself.
+22|2|2|T|Umbrellas must be left behind the stairs.
+22|2|3|F|Yamada has the newspaper now.
+22|2|4|T|He plans to play with his child tomorrow, so he will skip tennis.
+22|2|5|T|Karina is the person with short hair behind Sato.
+23|2|1|2|Dial 001, then the US country code 1, then the friend’s number.
+23|2|2|1|Go straight from the station and cross the bridge. The library is on the left after 100 meters.
+23|3|1|F|Insert the money before pressing the button.
+23|3|2|T|He takes both documents and a computer on business trips.
+23|3|3|F|He takes medicine after drinking alcohol.
+24|2|1|F|His older brother gave him the watch.
+24|2|2|T|Her sister is picking her up by car.
+24|2|3|F|The man asks the woman to take the photo.
+24|2|4|T|The woman offers to walk with him to the area near the post office.
+24|2|5|T|Her friend took her to Kobe for her birthday yesterday.
+25|2|1|F|Karina wants to go see paintings.
+25|2|2|T|The festival will be canceled if it rains tomorrow.
+25|2|3|T|He spent all his money on the trip.
+25|2|4|F|He doesn’t own a car.
+25|2|5|T|He pressed the button but received no change.

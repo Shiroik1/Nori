@@ -2,6 +2,8 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.layout.BorderPane?>
@@ -11,9 +13,10 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tofudev.nori.controller.student.StudentShellController">
+<BorderPane minWidth="0" minHeight="0" styleClass="workspace" prefHeight="700.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tofudev.nori.controller.student.StudentShellController">
    <left>
-      <VBox prefWidth="210.0" spacing="8.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+      <ScrollPane fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER" styleClass="navigation-rail">
+        <VBox spacing="8.0" styleClass="sidebar" BorderPane.alignment="CENTER">
          <padding>
             <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
          </padding>
@@ -24,30 +27,49 @@
                </font>
             </Label>
             <Separator prefWidth="200.0" />
-            <Button fx:id="studyboardButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleStudyboard" styleClass="nav-button" text="Studyboard" />
-            <Button fx:id="roadmapButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleRoadmap" styleClass="nav-button" text="Roadmap" />
-            <Button fx:id="libraryButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLibrary" styleClass="nav-button" text="Library" />
-            <Button fx:id="flashcardsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleFlashcards" styleClass="nav-button" text="Flashcards" />
-            <Button fx:id="practiceButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handlePractice" styleClass="nav-button" text="Practice" />
-            <Button fx:id="progressButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleProgress" styleClass="nav-button" text="My Progress" />
-            <Button fx:id="settingsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleSettings" styleClass="nav-button" text="Settings" />
-            <Region VBox.vgrow="ALWAYS" />
-            <Button fx:id="logoutButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogout" styleClass="logout-button" text="Log out" />
+            <Button fx:id="studyboardButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleStudyboard" styleClass="nav-button" text="Studyboard">
+                    <graphic><SVGPath styleClass="rail-icon" content="M2 9L10 2 18 9V18H12V12H8V18H2Z"/></graphic>
+                </Button>
+            <Button fx:id="roadmapButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleRoadmap" styleClass="nav-button" text="Roadmap">
+                    <graphic><SVGPath styleClass="rail-icon" content="M2 4L7 2 13 5 18 3V16L13 18 7 15 2 17Z M7 2V15 M13 5V18"/></graphic>
+                </Button>
+            <Button fx:id="libraryButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLibrary" styleClass="nav-button" text="Library">
+                    <graphic><SVGPath styleClass="rail-icon" content="M2 3H5V17H2Z M8 3V17 M11 4L14 3 18 16 15 17Z"/></graphic>
+                </Button>
+            <Button fx:id="flashcardsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleFlashcards" styleClass="nav-button" text="Flashcards">
+                    <graphic><SVGPath styleClass="rail-icon" content="M2 6H15V17H2Z M5 3H18V14 M6 10H11 M6 13H9"/></graphic>
+                </Button>
+            <Separator/>
+            <Button fx:id="practiceButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handlePractice" styleClass="nav-button" text="Practice">
+                    <graphic><SVGPath styleClass="rail-icon" content="M3 3H12 M3 3V17H17V10 M7 9L10 12 18 3"/></graphic>
+                </Button>
+            <Button fx:id="progressButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleProgress" styleClass="nav-button" text="My Progress">
+                    <graphic><SVGPath styleClass="rail-icon" content="M2 17V3 M2 17H18 M5 12L9 8 12 10 18 4 M13 4H18V9"/></graphic>
+                </Button>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button fx:id="settingsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleSettings" styleClass="nav-button" text="Settings">
+                    <graphic><SVGPath styleClass="rail-icon" content="M2 5H6 M10 5H18 M2 15H11 M15 15H18 M10 5A2 2 0 1 1 6 5A2 2 0 1 1 10 5 M15 15A2 2 0 1 1 11 15A2 2 0 1 1 15 15"/></graphic>
+                </Button>
+
+            <Button fx:id="logoutButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogout" styleClass="logout-button" text="Log out">
+                    <graphic><SVGPath styleClass="rail-icon" content="M9 2H2V18H9 M7 10H18 M14 6L18 10 14 14"/></graphic>
+                </Button>
          </children>
       </VBox>
+    </ScrollPane>
    </left>
    <center>
-      <BorderPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <BorderPane minWidth="0" minHeight="0" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <top>
             <HBox alignment="CENTER_LEFT" styleClass="app-header" prefHeight="70.0" BorderPane.alignment="CENTER">
                <children>
-                  <Label fx:id="pageTitleLabel" styleClass="page-title" text="Page Title">
+                  <Label fx:id="pageTitleLabel" minWidth="0" styleClass="page-title" text="Page Title">
                      <font>
                         <Font name="System Bold" size="18.0" />
                      </font>
                   </Label>
                   <Region minWidth="0" prefWidth="10" HBox.hgrow="ALWAYS" />
-                  <Label fx:id="usernameLabel" styleClass="user-chip" text="User's Displayname" />
+                  <Label fx:id="usernameLabel" minWidth="0" maxWidth="230" styleClass="user-chip" text="User's Displayname" />
                </children>
                <padding>
                   <Insets bottom="14" left="26" right="26" top="14" />
@@ -55,7 +77,7 @@
             </HBox>
          </top>
          <center>
-            <StackPane fx:id="contentArea" prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+            <StackPane fx:id="contentArea" minWidth="0" minHeight="0" prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
          </center>
       </BorderPane>
    </center>

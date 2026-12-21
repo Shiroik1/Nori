@@ -12,11 +12,13 @@ public class KanjiContentDAO {
             stmt.setLong(1, cardId);
             try (var rs = stmt.executeQuery()) {
                 if (!rs.next()) return null;
+                int strokes = rs.getInt("stroke_count");
+                Integer strokeCount = rs.wasNull() ? null : strokes;
                 return new KanjiContent(cardId, rs.getString("character_text"),
                         rs.getString("meanings"),
                         rs.getString("onyomi"),
                         rs.getString("kunyomi"),
-                        rs.getObject("stroke_count", Integer.class));
+                        strokeCount);
             }
         }
     }

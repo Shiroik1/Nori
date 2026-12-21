@@ -44,3 +44,5 @@ CREATE TABLE IF NOT EXISTS fundamentals_answers (
  PRIMARY KEY(attempt_id,position_no), FOREIGN KEY(attempt_id) REFERENCES fundamentals_attempts(id),
  CHECK(position_no BETWEEN 1 AND 15), CHECK(correct_no BETWEEN 1 AND 4), CHECK(selected_no BETWEEN 1 AND 4)
 );
+
+use nori;

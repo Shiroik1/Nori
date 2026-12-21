@@ -1,0 +1,141 @@
+lesson	character	meaning	kunyomi	onyomi	base
+1	人	person	ひと	ジン・ニン	人
+1	名	name	な	メイ・ミョウ	名
+1	国	country	くに	コク	国
+1	学	study, learning	まな.ぶ	ガク	学ぶ
+1	生	life, birth, raw	い.きる・う.まれる・なま	セイ・ショウ	生
+1	先	ahead, previous	さき	セン	先
+2	本	book, origin	もと	ホン	本
+2	何	what	なに・なん	カ	何
+2	語	language, word	かた.る	ゴ	語る
+2	字	written character	—	ジ	字
+2	一	one	ひと・ひと.つ	イチ・イツ	一
+2	二	two	ふた・ふた.つ	ニ	二
+2	三	three	み・みっ.つ	サン	三
+3	店	shop	みせ	テン	店
+3	円	yen, circle	まる.い	エン	円
+3	百	hundred	—	ヒャク	百
+3	千	thousand	ち	セン	千
+3	万	ten thousand	よろず	マン・バン	万
+3	金	gold, money	かね・かな	キン・コン	金
+4	今	now	いま	コン・キン	今
+4	時	time, hour	とき	ジ	時
+4	分	minute, part, divide	わ.かる・わ.ける	フン・ブン・ブ	分ける
+4	半	half	なか.ば	ハン	半
+4	午	noon	—	ゴ	午前
+4	前	front, before	まえ	ゼン	前
+4	後	after, behind	あと・うし.ろ・のち	ゴ・コウ	後
+4	毎	every	ごと	マイ	毎日
+5	行	go, carry out	い.く・ゆ.く・おこな.う	コウ・ギョウ	行く
+5	来	come, next	く.る・きた.る	ライ	来る
+5	帰	return home	かえ.る・かえ.す	キ	帰る
+5	車	car, vehicle	くるま	シャ	車
+5	電	electricity	—	デン	電車
+5	駅	station	—	エキ	駅
+5	年	year	とし	ネン	年
+6	食	eat, food	た.べる・く.う	ショク・ジキ	食べる
+6	飲	drink	の.む	イン	飲む
+6	水	water	みず	スイ	水
+6	米	rice	こめ	ベイ・マイ	米
+6	肉	meat	—	ニク	肉
+6	魚	fish	さかな・うお	ギョ	魚
+6	茶	tea	—	チャ・サ	お茶
+7	手	hand	て・た	シュ	手
+7	父	father	ちち	フ	父
+7	母	mother	はは	ボ	母
+7	友	friend	とも	ユウ	友
+7	書	write	か.く	ショ	書く
+7	花	flower	はな	カ	花
+8	大	big	おお・おお.きい	ダイ・タイ	大きい
+8	小	small	ちい.さい・こ・お	ショウ	小さい
+8	高	high, expensive	たか.い	コウ	高い
+8	安	inexpensive, safe	やす.い	アン	安い
+8	新	new	あたら.しい・あら.た	シン	新しい
+8	古	old	ふる.い	コ	古い
+8	白	white	しろ・しろ.い	ハク・ビャク	白い
+9	好	like, fond of	す.き・この.む	コウ	好き
+9	聞	hear, listen, ask	き.く・き.こえる	ブン・モン	聞く
+9	読	read	よ.む	ドク・トク・トウ	読む
+9	音	sound	おと・ね	オン・イン	音
+9	力	power, strength	ちから	リョク・リキ	力
+10	上	above, go up	うえ・うわ・あ.がる・あ.げる	ジョウ	上
+10	下	below, go down	した・しも・さ.がる・さ.げる・くだ.る・お.りる	カ・ゲ	下
+10	中	inside, middle	なか	チュウ・ジュウ	中
+10	外	outside	そと・ほか・はず.す	ガイ・ゲ	外
+10	内	inside, within	うち	ナイ	内
+10	左	left	ひだり	サ	左
+10	右	right	みぎ	ウ・ユウ	右
+11	四	four	よ・よん・よっ.つ	シ	四
+11	五	five	いつ・いつ.つ	ゴ	五
+11	六	six	む・むっ.つ	ロク	六
+11	七	seven	なな・なな.つ・なの	シチ	七
+11	八	eight	や・やっ.つ・よう	ハチ	八
+11	九	nine	ここの・ここの.つ	キュウ・ク	九
+11	十	ten	とお・と	ジュウ・ジッ・ジュッ	十
+12	天	heaven, sky	あめ・あま	テン	天
+12	気	spirit, mood, air	—	キ・ケ	元気
+12	雨	rain	あめ・あま	ウ	雨
+12	空	sky, empty	そら・から・あ.く・あ.ける	クウ	空
+12	多	many	おお.い	タ	多い
+12	少	few, little	すく.ない・すこ.し	ショウ	少ない
+13	買	buy	か.う	バイ	買う
+13	物	thing	もの	ブツ・モツ	物
+13	見	see, show	み.る・み.える・み.せる	ケン	見る
+13	山	mountain	やま	サン	山
+13	川	river	かわ	セン	川
+14	入	enter, put in	はい.る・い.れる・い.る	ニュウ	入る
+14	出	exit, take out	で.る・だ.す	シュツ・スイ	出る
+14	立	stand	た.つ・た.てる	リツ・リュウ	立つ
+14	休	rest	やす.む・やす.める	キュウ	休む
+14	門	gate	かど	モン	門
+15	会	meet, gathering	あ.う	カイ・エ	会う
+15	社	company, shrine	やしろ	シャ	社
+15	校	school	—	コウ	学校
+15	長	long, chief	なが.い	チョウ	長い
+16	目	eye	め・ま	モク	目
+16	口	mouth, opening	くち	コウ・ク	口
+16	耳	ear	みみ	ジ	耳
+16	足	foot, leg, suffice	あし・た.りる・た.す	ソク	足
+16	体	body	からだ	タイ・テイ	体
+16	明	bright, clear	あか.るい・あ.ける・あき.らか	メイ・ミョウ	明るい
+17	日	day, sun	ひ・か	ニチ・ジツ	日
+17	月	month, moon	つき	ゲツ・ガツ	月
+17	火	fire	ひ・ほ	カ	火
+17	木	tree, wood	き・こ	モク・ボク	木
+17	土	soil, ground	つち	ド・ト	土
+17	曜	day of the week	—	ヨウ	曜日
+18	馬	horse	うま・ま	バ	馬
+18	犬	dog	いぬ	ケン	犬
+18	牛	cow, cattle	うし	ギュウ	牛
+18	貝	shellfish, shell	かい	—	貝
+19	週	week	—	シュウ	週
+19	早	early	はや.い・はや.まる	ソウ	早い
+19	暗	dark	くら.い	アン	暗い
+19	元	origin, former	もと	ゲン・ガン	元
+20	男	man, male	おとこ	ダン・ナン	男
+20	女	woman, female	おんな・め	ジョ・ニョ・ニョウ	女
+20	子	child	こ	シ・ス	子
+20	王	king	—	オウ	王
+21	言	say, word	い.う・こと	ゲン・ゴン	言う
+21	話	speak, story	はな.す・はなし	ワ	話す
+21	思	think	おも.う	シ	思う
+21	知	know	し.る	チ	知る
+22	町	town	まち	チョウ	町
+22	田	rice field	た	デン	田
+22	林	grove	はやし	リン	林
+22	森	forest	もり	シン	森
+22	畑	field for crops	はたけ・はた	—	畑
+22	竹	bamboo	たけ	チク	竹
+23	東	east	ひがし	トウ	東
+23	西	west	にし	セイ・サイ	西
+23	南	south	みなみ	ナン・ナ	南
+23	北	north	きた	ホク	北
+23	道	road, way	みち	ドウ・トウ	道
+24	間	interval, space	あいだ・ま	カン・ケン	間
+24	方	direction, person, method	かた	ホウ	方
+24	夕	evening	ゆう	セキ	夕
+24	家	home, family	いえ・や	カ・ケ	家
+25	寺	Buddhist temple	てら	ジ	寺
+25	石	stone	いし	セキ・シャク・コク	石
+25	岩	rock	いわ	ガン	岩
+25	虫	insect	むし	チュウ	虫

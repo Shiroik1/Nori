@@ -75,6 +75,12 @@ public class MonitoringController {
         rows.getChildren().clear();sections.getChildren().clear();notes.getChildren().clear();tasks.getChildren().clear();
         roster=List.of();filtered=List.of();selected=null;
     }
+    @FXML private void resetFilters() {
+        search.clear();
+        attention.setSelected(false);
+        groups.getSelectionModel().selectFirst();
+    }
+
     @FXML private void refresh() {
         run(()->{
             Choice previous=groups.getValue();
@@ -154,7 +160,7 @@ public class MonitoringController {
                 breakdown.getChildren().add(label(entry.getKey()+"  ·  "+count+" / "+data.size()+" need attention","learning-heading"));
             }
         }
-        heading.setText(mode.equals("Reports")?"CSV report preview":"Student activity");
+        heading.setText((mode.equals("Reports")?"CSV report preview":"Student activity")+"  ·  "+filtered.size()+" of "+roster.size());
         exportButton.setDisable(filtered.isEmpty());
         if(filtered.isEmpty()) rows.getChildren().add(label(roster.isEmpty()?"No students in your scope. Check class assignments.":"No students match these filters.","muted-text"));
         for(Student s:filtered) {
@@ -172,6 +178,7 @@ public class MonitoringController {
             button.setOnAction(e->open(s));
             HBox row=new HBox(12,info,button);
             row.getStyleClass().add("section-row");row.setAlignment(Pos.CENTER_LEFT);
+            if (!s.flags(today).isEmpty()) row.getStyleClass().add("attention-row");
             rows.getChildren().add(row);
         }
     }

@@ -11,6 +11,19 @@
                 <ComboBox fx:id="slots" promptText="Select a lesson" maxWidth="Infinity"/>
                 <Label fx:id="summary" wrapText="true"/>
             </VBox>
+            <TitledPane fx:id="releasePane" text="Release checks · Fundamentals and N5" expanded="false" animated="false">
+                <VBox spacing="10" styleClass="studyboard-card, lavender-panel">
+                    <Label text="Check published lessons, study and practice links, enabled assessment questions and media on this computer. Unsaved edits are excluded." wrapText="true" styleClass="muted-text"/>
+                    <FlowPane hgap="8" vgap="8">
+                        <Button fx:id="checkRelease" text="Run release checks" onAction="#runReleaseChecks" styleClass="primary-button"/>
+                        <Button text="Test speaker" onAction="#testSpeaker" styleClass="secondary-button"/>
+                        <Button text="Stop" onAction="#stopSpeaker" styleClass="secondary-button"/>
+                    </FlowPane>
+                    <Label fx:id="speakerStatus" wrapText="true" styleClass="muted-text"/>
+                    <Label fx:id="releaseStatus" wrapText="true" text="No checks run in this session."/>
+                    <TextArea fx:id="findings" editable="false" wrapText="true" prefRowCount="6" visible="false" managed="false"/>
+                </VBox>
+            </TitledPane>
             <VBox fx:id="editor" spacing="12">
                 <VBox styleClass="studyboard-card" spacing="10">
                     <HBox spacing="8">
@@ -20,7 +33,7 @@
                     <TextField fx:id="title" promptText="Lesson title"/>
                     <Label wrapText="true" text="Type | Section | Three study fields | Prompt | A | B | C | D | Correct number (1–4) | Optional explanation"/>
                     <TitledPane text="Study fields by type" expanded="false">
-                        <Label wrapText="true" text="VOCABULARY   word | reading | meaning&#10;GRAMMAR   pattern | meaning | formation&#10;KANJI   character | meanings | on reading&#10;KANA   character | reading | example word&#10;READING   passage | translation | reading support&#10;LISTENING   audio path | transcript | translation"/>
+                        <Label wrapText="true" text="VOCABULARY   word | reading | meaning&#10;GRAMMAR   pattern | meaning | formation&#10;KANJI   character | meanings | on reading&#10;KANA   character | reading | example word&#10;READING   passage | translation | reading support&#10;LISTENING   audio path or tts:ja-JP | transcript | translation"/>
                     </TitledPane>
                     <TextArea fx:id="source" prefRowCount="5" wrapText="true" promptText="VOCABULARY|People|学生|がくせい|student|How do you read 学生?|がくせい|せんせい|ひと|ともだち|1"/>
                     <FlowPane hgap="8" vgap="8">

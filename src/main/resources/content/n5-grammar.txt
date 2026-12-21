@@ -1,0 +1,411 @@
+#1 Introductions and identity
+N は N です|Identify someone or something|A noun names a person, thing or idea. Put the topic first and read は as wa. End with what the topic is and polite です. Leave out an obvious topic when replying.|わたしは学生です。|I’m a student.
+N じゃありません|Deny an identity|Replace です with じゃありません. The fuller ではありません is more formal. The は in では also sounds like wa.|学生ではありません。|I’m not a student.
+～ですか・だれ・どなた|Ask about identity|Add か to a polite statement. Use はい or いいえ for yes or no. For “who”, put だれ where the answer goes. どなた is more polite. Add さん to someone else’s name, not your own.|あの方はどなたですか。|Who is that person?
+N の N|Show affiliation|Put the organization before の and the role after it. The last noun tells you what kind of person you mean.|大学の先生です。|She’s a university teacher.
+N も|Add another person or thing|When the same description fits a second topic, replace は with も, meaning “also”.|わたしも会社員です。|I’m a company employee too.
+～歳・何歳・おいくつ|Talk about age|Put 歳 (さい) after the number. Ask with 何歳 (なんさい) or polite おいくつ. Listen for special forms like いっさい, はっさい and はたち (20).|何歳ですか。|How old are you?
+=I’m Mike Miller.
+=Mr. Santos isn’t a student.
+=Is Mr. Miller a company employee?
+=Mr. Santos is a company employee too.
+-Are you Mike Miller? — Yes, I’m Mike Miller.
+-Are you a student, Mr. Miller? — No, I’m not a student.
+-Is Ms. Wang a bank employee? — No, she isn’t. She’s a doctor.
+-Who is that person? — That’s Mr. Watt. He teaches at Sakura University.
+-Is Mr. Gupta a company employee? — Yes, he is. Is Karina also a company employee? — No, she’s a student.
+-How old is Teresa? — She’s nine.
+#2 Pointing and ownership
+これ・それ・あれ・何|Point to an object|Use これ near you, それ near the listener and あれ away from both. Each stands alone like a noun. Ask what something is with 何 (なん).|これは何ですか。|What’s this?
+そうです・違います|Confirm or correct|そう refers back to what someone said. Agree with はい、そうです. To correct a guess use いいえ、違います (ちがいます), then give the answer.|はい、そうです。|Yes, that’s right.
+A ですか、B ですか|Offer two choices|Repeat ですか after each option. Reply with the chosen item instead of a yes or no.|１ですか、７ですか。|Is it one or seven?
+何の N・だれの N|Describe content or ownership|Before の, 何 (なん) asks for a subject or type and だれ asks for the owner. Keep the item after の.|だれのかばんですか。|Whose bag is it?
+N のです|Leave out a repeated item|When the item is clear, end the owner phrase with の. わたしの means “mine”. Keep the role noun when identifying a person.|これはわたしのです。|This is mine.
+この・その・あの ＋ N|Point to a named thing|Use the same three distances as これ, それ and あれ. Always put a noun directly after この, その or あの.|この本はわたしのです。|This book is mine.
+=This is a dictionary.
+=That’s my umbrella.
+=This book is mine.
+-Is this a ballpoint pen? — Yes, that’s right.
+-Is that a notebook? — No, this is a planner.
+-What’s that? — A business card.
+-Is this a nine or a seven? — A nine.
+-What kind of magazine is that? — A computer magazine.
+-Whose bag is that over there? — Ms. Sato’s.
+-Is this yours, Mr. Miller? — No, it isn’t mine.
+-Whose key is this? — Mine.
+#3 Places, origins and prices
+ここ・そこ・あそこ|Identify a place|Use ここ for here, そこ for there near you and あそこ for over there. Start with the place to say what it is.|ここは教室です。|This is the classroom.
+N は どこですか|Locate someone or something|Name the person or thing first. Replace どこ with the location when answering. A short place plus です works too.|受付はどこですか。|Where is reception?
+こちら・そちら・あちら・どちら|Ask politely for directions|These point to directions or politely indicate places. どちら can ask which way, where, or which organization or country someone belongs to.|お国はどちらですか。|Where are you from?
+どこの N|Ask where something comes from|Use どこ before の for a product’s country or company. Replace it with the answer, keeping の.|日本の車です。|It’s a Japanese car.
+～円・いくら|Ask the price|Mark the item with は and ask いくらですか. Give the number followed by 円 (えん) for yen. 万 (まん) means ten thousand.|この本はいくらですか。|How much is this book?
+N は ここ／そこ／あそこ です|Point out a location|Start with the thing someone is looking for and put the place word after は. Swap the order to identify the place itself. ここは受付です means “This is reception”.|受付はここです。|Reception is here.
+=This is the cafeteria.
+=The elevator is over there.
+-Is this Shin-Osaka? — Yes, it is.
+-Where’s the restroom? — Over there.
+-Where’s Mr. Yamada? — In the meeting room.
+-Where is the office? — That way.
+-What country are you from? — The US.
+-Where are those shoes from? — Italy.
+-How much is this watch? — 18,600 yen.
+#4 Time and polite verbs
+～時～分・午前・午後|Tell the time|Put 時 (じ) after the hour and 分 (ふん or ぷん) after minutes. 半 means half past. Put 午前 or 午後 before the time for a.m. or p.m.|今何時ですか。|What time is it now?
+何曜日・N と N|Name days and join nouns|Ask the weekday with 何曜日 (なんようび). Put と between nouns to list them together. Here it means “and”.|土曜日と日曜日です。|Saturday and Sunday.
+～から～まで|Set start and end points|Put から after the start and まで after the end. Either can stand alone. Finish a schedule with です or an action verb.|９時から５時まで働きます。|I work from nine to five.
+Vます・Vません|Describe routines and plans|A verb expresses an action or state. Put it at the end. ます is polite and covers habits and future events. Replace ます with ません to say you don’t or won’t do it.|毎朝勉強します。|I study every morning.
+time に V|Give an exact time|Put に after a clock time or date. Usually skip it after relative times such as きのう (yesterday), あした (tomorrow) and 毎日 (every day). It’s optional with weekdays.|６時に起きます。|I get up at six.
+Vました・Vませんでした|Talk about the past|Replace ます with ました for a completed action or ませんでした for one that didn’t happen. Add か to ask a question.|きのう働きませんでした。|I didn’t work yesterday.
+N は ～曜日です|Give a regular day|For a repeated schedule, make the event your topic and end with the weekday and です. The days run 月, 火, 水, 木, 金, 土, 日 from Monday to Sunday.|休みは日曜日です。|My day off is Sunday.
+=It’s five past four now.
+=I get up at six every morning.
+=I studied yesterday.
+-What time is it? — 2:10. What time is it in New York? — 12:10 a.m.
+-What days are you off? — Saturday and Sunday.
+-What hours is Apple Bank open? — From nine to three.
+-What time do you go to bed every night? — At eleven.
+-When do you study each day? — From nine in the morning until three in the afternoon.
+-Do you work on Saturdays? — No, I don’t.
+-Did you study yesterday? — No, I didn’t.
+#5 Travel and dates
+place へ 行きます・来ます・帰ります|Give a destination|Read the particle へ as e. Put it after the destination. 行きます goes away, 来ます comes toward the speaker or reference point and 帰ります returns home or to a base.|京都へ行きます。|I’m going to Kyoto.
+どこ［へ］も ＋ negative|Say nowhere|Combine the question word どこ with も and a negative verb. You can keep へ before も. The negative ending is essential.|どこへも行きません。|I won’t go anywhere.
+vehicle で V|Describe transport|Put で after the vehicle to say how you travel. For walking, use 歩いて (あるいて) without で.|バスで来ました。|I came by bus.
+person と V・一人で|Name a companion|と follows the person who joins you. Ask with だれと. Use 一人で (ひとりで) for doing something alone.|友達と行きます。|I’ll go with a friend.
+いつ・～月～日 に|Give dates and birthdays|Ask “when” with いつ without に. Give month then day. Learn special day readings such as ついたち (1st), ふつか (2nd) and はつか (20th). Add に before an action.|３月に来ました。|I came in March.
+～よ・～ね|Share or confirm information|Add よ at the very end to tell someone something they may not know. Use ね when you expect agreement or want confirmation.|この電車ですよ。|It’s this train.
+=I’m going to Kyoto.
+=I’ll go home by taxi.
+=I came to Japan with my family.
+-Where are you going tomorrow? — To Nara.
+-Where did you go on Sunday? — I didn’t go anywhere.
+-How will you get to Tokyo? — By bullet train.
+-Who will you go to Tokyo with? — Mr. Yamada.
+-When did you come to Japan? — On March 25.
+-When’s your birthday? — June 13.
+#6 Everyday actions and invitations
+N を V|Mark the object|The object is what you act on. Put を (pronounced o) after it, then the action. Use 何を (なにを) to ask what and 何も with a negative to say nothing.|本を読みます。|I read a book.
+N を します|Name an activity|します means “do”. Pair it with a sport or activity. Ask 何をしますか for plans. Use それから to introduce what happens next.|テニスをします。|I play tennis.
+place で V|Set the scene of an action|Put で after the place where an action happens. Use へ for the destination when going there.|駅で新聞を買います。|I buy a newspaper at the station.
+Vませんか|Invite someone|Turn the negative polite ending into a question to gently invite someone. Add いっしょに for “together”.|いっしょに食べませんか。|Would you like to eat together?
+Vましょう|Suggest a shared action|Replace ます with ましょう to say “let’s” or to accept an invitation. Add a time or place before the verb to settle details.|ちょっと休みましょう。|Let’s take a short break.
+=I read books.
+=I buy a newspaper at the station.
+=Would you like to go to Kobe together?
+=Let’s take a short break.
+-Do you drink alcohol? — No, I don’t.
+-What do you eat every morning? — Bread and eggs.
+-What did you eat this morning? — I didn’t eat anything.
+-What did you do on Saturday? — I studied Japanese. Then I watched a movie with a friend.
+-Where did you buy that bag? — In Mexico.
+-Would you like to play tennis tomorrow? — Yes, that sounds good.
+-Let’s meet at the station at ten tomorrow. — OK.
+#7 Tools, giving and receiving
+tool で V|Name a tool or medium|Use で after what you use to perform an action. It can be a physical tool, a device or a means of communication.|はしで食べます。|I eat with chopsticks.
+language で・～は…で何ですか|Specify a language|Put で after the language. Quote the word you want to translate before は and ask 何 (なん) ですか.|「水」は英語で何ですか。|What is “mizu” in English?
+person に N を あげます|Give something to someone|Start from the giver’s viewpoint. Mark the recipient with に and the gift with を. The same direction works for 貸します (lend), 教えます (teach) and 送ります (send).|友達に花をあげます。|I give flowers to a friend.
+person に／から N を もらいます|Receive something|Start from the receiver’s viewpoint. に or から marks the source. Use から for an organization. 借ります (borrow) and 習います (learn) follow this direction too.|先生に本をもらいました。|I received a book from my teacher.
+もう Vましたか|Check completion|Place もう before a past question to ask if something has happened yet. If you are just about to start, say これから and use a nonpast verb.|もう食べましたか。|Have you eaten yet?
+もう Vました・まだです|Report what you have finished|In a statement, もう before a past verb emphasizes completion. Give a short negative reply with いいえ、まだです when something is still pending.|もう送りました。|I’ve already sent it.
+=I watch movies on my computer.
+=I’ll give Ms. Kimura flowers.
+=I received chocolate from Karina.
+=I’ve already sent the email.
+-Did you study Japanese on TV? — No, I studied on the radio.
+-Will you write the report in Japanese? — No, I’ll write it in English.
+-How do you say “Goodbye” in Japanese? — Sayōnara.
+-Who will you write New Year’s cards to? — My teacher and my friends.
+-What’s that? — A planner. I got it from Mr. Yamada.
+-Have you bought the bullet train ticket yet? — Yes, I have.
+-Have you eaten lunch yet? — No, not yet. I’m about to eat.
+#8 Describing things
+な-adjective ＋ です／じゃありません|Describe with a な-adjective|An adjective describes a quality. A な-adjective drops な before です. For the negative use じゃありません. きれい and 有名 belong here even though their readings end in an i sound.|静かです。|It’s quiet.
+い-adjective ＋ です／～くないです|Describe with an い-adjective|Keep the final い before です. For the negative replace that い with くない. いい (good) becomes よくないです.|寒くないです。|It isn’t cold.
+～な N・～い N|Describe a noun directly|Put the description first. A な-adjective needs な as a bridge to the noun. An い-adjective keeps its own ending, as in 高い山.|きれいな花です。|It’s a beautiful flower.
+どう・どんな N|Ask for a description|Use どうですか to ask how something is. Use どんな before a noun to ask what kind. Answer with a quality or a more specific type.|どんな町ですか。|What kind of town is it?
+とても・あまり～ない|Adjust intensity|Put とても before a quality for “very”. Use あまり with a negative ending to soften it to “not very”.|あまり高くないです。|It isn’t very expensive.
+～が、…・そして|Connect descriptions|Add が after the first polite statement to introduce a contrast. Start another sentence with そして to add a related point.|古いですが、便利です。|It’s old but convenient.
+=Cherry blossoms are beautiful.
+=Mount Fuji is high.
+=Cherry blossoms are beautiful flowers.
+=Mount Fuji is a high mountain.
+-Is Osaka lively? — Yes, it is.
+-Is Sakura University famous? — No, it isn’t.
+-Is it cold in Beijing now? — Yes, very cold. Is Shanghai cold too? — No, it isn’t very cold.
+-How’s your university dorm? — It’s old but convenient.
+-I went to Mr. Matsumoto’s house yesterday. — What’s it like? — It’s beautiful. It’s big too.
+-I saw an interesting movie yesterday. — What did you see? — Seven Samurai.
+#9 Preferences, abilities and reasons
+N が 好き／嫌いです|Express likes and dislikes|Use は for the person and が for the thing liked or disliked. 好き (すき) and 嫌い (きらい) describe feelings like な-adjectives. 好きじゃありません is a softer negative.|音楽が好きです。|I like music.
+N が 上手／下手です|Describe skill|Use が after the skill. 上手 (じょうず) means skillful and 下手 (へた) means poor at it. 上手 is often used to praise someone else.|絵が上手です。|She’s good at drawing.
+N が わかります／あります|Express understanding or possession|Mark what you understand with が. With あります the same pattern says what you have available, including time or money.|時間があります。|I have time.
+よく・少し・全然～ません|Say how much|Use よく for understanding well and 少し for a little. だいたい means roughly or mostly and たくさん means a lot. Pair あまり or 全然 with a negative for little or none.|全然わかりません。|I don’t understand at all.
+reason から、result・どうして|Give a reason|Place から after the complete reason, then state the result. どうして asks why. In a reply you can stop after から because the result is understood.|忙しいですから、行きません。|I’m busy, so I won’t go.
+=I like Italian food.
+=I understand a little Japanese.
+=Today is my child’s birthday, so I’ll go home early.
+-Do you like alcohol? — No, I don’t.
+-What sports do you like? — Soccer.
+-Is Karina good at drawing? — Yes, she’s very good.
+-Does Mr. Tanaka understand Indonesian? — No, not at all.
+-Do you have small change? — No, I don’t.
+-Do you read the paper every morning? — No, I don’t have time, so I don’t.
+-Why did you go home early yesterday? — Because I had something to take care of.
+#10 What’s where
+place に N が あります|Introduce a thing in a place|Start with the location plus に, then the new item plus が. Use あります for objects, plants and buildings. Ask 何がありますか to find out what is there.|庭に木があります。|There’s a tree in the garden.
+place に N が います|Introduce a person or animal|Use います for people and animals. Ask だれがいますか about people. Pair だれも with いません for nobody and 何も with ありません for nothing.|庭に猫がいます。|There’s a cat in the garden.
+N は place に あります／います|Locate a known subject|When the item or person is already known, put it first with は. Mark its location with に. To ask where, replace the location with どこ.|鍵は机の上にあります。|The key is on the desk.
+N の position・A と B の 間|Give a relative position|Name the landmark, add の, then a position like 上 above, 下 below, 中 inside, 前 in front, 後ろ behind, 隣 next door or 近く nearby. Use 間 (あいだ) for between.|銀行と駅の間です。|It’s between the bank and station.
+N や N［など］|Give a partial list|や gives examples and leaves the list open. Add など for “and so on”. Use と when naming the full set.|本や雑誌などがあります。|There are books, magazines and so on.
+=There’s a convenience store over there.
+=Ms. Sato is in the lobby.
+=Tokyo Disneyland is in Chiba Prefecture.
+=My family is in New York.
+-Is there an ATM in this building? — Yes, on the second floor.
+-There’s a man over there. Who is he? — Mr. Matsumoto from IMC.
+-Who’s in the garden? — Nobody. There’s a cat.
+-What’s in the box? — Old letters, photos and things like that.
+-Where’s the post office? — Near the station, in front of the bank.
+-Where is Mr. Miller? — In the meeting room.
+#11 Counting and measuring time
+N が／を amount V|Count general objects|A counter tells what kind of unit you’re counting. Put the amount after the noun and particle. For general items use ひとつ, ふたつ, みっつ, よっつ, いつつ, むっつ, ななつ, やっつ, ここのつ, とお. Ask いくつ.|りんごを４つ買いました。|I bought four apples.
+～枚・～台・～冊・～円の N|Choose a counter|Use 枚 (まい) for flat items, 台 (だい) for machines and vehicles and 冊 (さつ) for bound books. Ask 何枚, 何台 or 何冊. A price before の describes the unit price.|80円の切手を２枚ください。|Two 80-yen stamps, please.
+～人・何人|Count people|One person is 一人 (ひとり), two is 二人 (ふたり). From three use にん, with 四人 read よにん. Ask 何人 (なんにん).|学生が３人います。|There are three students.
+duration に ～回|Give frequency|Put に after the period, then a number and 回 (かい) for times. Use 何回 to ask how often. Add ぐらい after an amount for “about”.|週に２回泳ぎます。|I swim twice a week.
+duration V・どのくらい・だけ|Measure duration|Put a duration directly before the verb. ３時 is three o’clock, ３時間 is three hours. Use 日, 週間, か月 and 年 for days, weeks, months and years. だけ limits an amount to “only”.|３か月だけ勉強しました。|I studied for only three months.
+A から B まで ～かかります|Estimate travel time|Give the route, transport with で, then the time it takes. Replace the duration with どのくらい to ask how long.|駅まで10分かかります。|It takes ten minutes to the station.
+=There are seven tables in the meeting room.
+=I’ll be in Japan for a year.
+-How many apples did you buy? — Four.
+-Five 80-yen stamps and two postcards, please. — Certainly. That’s 500 yen altogether.
+-Are there foreign teachers at Fuji University? — Yes, three. They’re all American.
+-How many siblings are there including you? — Four of us. I have two older sisters and one older brother.
+-How often do you play tennis a week? — About twice.
+-How long did you study Spanish, Mr. Tanaka? — Three months. — Just three months? You’re good!
+-How long does the bullet train take from Osaka to Tokyo? — Two and a half hours.
+#12 Past descriptions and comparisons
+N／な-adjective ＋ でした|Put a noun or な-adjective in the past|Replace です with でした for “was”. For “wasn’t”, use じゃありませんでした. No な goes before either ending.|きのうは雨でした。|It was rainy yesterday.
+～かったです・～くなかったです|Put an い-adjective in the past|Remove the final い. Add かったです for past or くなかったです for past negative. いい changes to よかった or よくなかった.|寒かったです。|It was cold.
+A は B より ～です|Compare two things|Put the reference point before より (than). Describe A with an ordinary adjective. Add ずっと to say “much more”.|北海道は九州より大きいです。|Hokkaido is bigger than Kyushu.
+A と B と どちらが・～のほうが|Choose between two|List both options with と. Ask which with どちらが. Mark the preferred option with のほうが or say どちらも for both.|電車のほうが速いです。|The train is faster.
+set で ～が いちばん|Pick the most or best|Mark the set with で or の中で. Ask with 何, だれ, どこ or いつ plus が. Put いちばん before the quality to mean most.|１年で夏がいちばん好きです。|Of all the seasons, I like summer best.
+=It rained yesterday.
+=It was cold yesterday.
+=Hokkaido is larger than Kyushu.
+=My favorite time of year is summer.
+-Was Kyoto quiet? — No, it wasn’t.
+-Was the trip fun? — Yes, it was. Was the weather good? — No, it wasn’t very good.
+-How was yesterday’s party? — Very lively. I met all kinds of people.
+-Is New York colder than Osaka? — Yes, much colder.
+-Which is faster to the airport, the bus or the train? — The train.
+-Which do you like better, the sea or the mountains? — I like both.
+-What’s your favorite Japanese dish? — Tempura.
+#13 Wants and purpose
+N が 欲しいです|Want a thing|Use が after the item you want. 欲しい (ほしい) behaves like an い-adjective, so “don’t want” is 欲しくないです. Use this for your own wishes or ask someone about theirs.|車が欲しいです。|I want a car.
+V stem ＋ たいです|Want to do something|The stem here is what remains when you remove ます. Add たい. The object may take を or が. Keep other particles. For a negative use たくないです.|すしを食べたいです。|I want to eat sushi.
+place へ V stem／N に 行きます|Explain the purpose of going|Give the destination with へ. Put the verb stem or an activity noun before に. End with 行きます, 来ます or 帰ります. Keep the object of the activity before its stem.|神戸へ船を見に行きます。|I’m going to Kobe to see ships.
+どこか・何か・何も～ない|Leave a choice open|Add か to a question word for an unspecified place or thing. With a negative, 何も means nothing and どこへも means nowhere.|何か食べたいです。|I want to eat something.
+=I want a car.
+=I want to eat sushi.
+=I’m going to France to learn cooking.
+-What do you want most right now? — A new cell phone.
+-Where do you want to go over summer vacation? — Okinawa.
+-I’m tired today, so I don’t want to do anything. — I know. Yesterday’s meeting was tough.
+-What will you do this weekend? — Go to Kobe with my child to see ships.
+-What did you come to Japan to study? — Art.
+-Did you go anywhere over winter vacation? — Yes, I went skiing in Hokkaido.
+#14 Verb groups, requests and actions now
+Groups I, II, III → て-form|Build the connecting form|The て-form connects a verb to what follows. Group I changes sounds according to the dictionary ending. Group II drops る and adds て. Group III uses して and 来て (きて). Open the verb guide for all sound changes.|書く → 書いて、読む → 読んで|write → て-form, read → て-form
+Vて ください|Make a polite request|Put ください after the て-form. Keep で if the form ends in で. Soften a request with すみませんが. The stem plus 方 (かた) means how to do something.|読み方を教えてください。|Please tell me how to read it.
+Vましょうか|Offer help|Replace ます with ましょうか when offering to do something for someone. Accept with お願いします or decline politely with けっこうです.|窓を開けましょうか。|Shall I open the window?
+Vて います|Describe an action in progress|Use the て-form plus います when an action is happening now. Change います to いません for the negative. With weather, が marks what is falling.|雨が降っています。|It’s raining.
+=Please wait a moment.
+=Shall I carry your luggage?
+=Mr. Miller is making a phone call now.
+-Please write your name with a ballpoint pen. — OK, I understand.
+-Excuse me, could you tell me how to read this kanji? — It’s “jūsho”.
+-It’s hot, isn’t it? Shall I open the window? — Thanks, please do.
+-Shall I go to the station to meet you? — No thanks, I’ll take a taxi.
+-Where’s Ms. Sato? — She’s talking to Mr. Matsumoto in the meeting room now. — Then I’ll come back later.
+-Is it raining? — No, it isn’t.
+#15 Permission, rules and continuing states
+Vて もいいですか|Ask permission|Put もいいですか after the て-form to ask if an action is OK. Give permission with いいですよ or どうぞ. A hesitant ちょっと… can signal a polite refusal.|写真を撮ってもいいですか。|May I take a photo?
+Vて はいけません|State a prohibition|Put はいけません after the て-form to explain a rule. Read は as wa. This is strong, so use a gentler request when appropriate.|ここで遊んではいけません。|You mustn’t play here.
+Vて います・知りません|Describe a resulting state|Some actions leave a lasting result. 持っています means you have something, 結婚しています means you’re married and 知っています means you know. Reply 知りません when you don’t know.|大阪に住んでいます。|I live in Osaka.
+place で Vて います|Describe regular work|Use て います for an occupation or repeated work that continues over time. Put で after the workplace. Ask お仕事は何ですか to learn someone’s job.|高校で教えています。|I teach at a high school.
+=May I take photographs?
+=Mr. Santos has an electronic dictionary.
+-May I have this catalog? — Yes, of course. Go ahead.
+-May I borrow this dictionary? — Sorry, that’s a bit difficult. I’m using it now.
+-You mustn’t play here. — OK.
+-Do you know the city hall phone number? — No, I don’t.
+-Where does Maria live? — In Osaka.
+-Is Ms. Wang married? — No, she’s single.
+-What do you do for work? — I’m a teacher. I teach at a high school.
+#16 Linking actions and descriptions
+Vて、Vて、Vます|Tell events in order|Use て or で for each action except the last. The last verb carries tense and politeness for the sequence. Ask どうやって for the method or route.|駅へ行って、電車に乗りました。|I went to the station and boarded a train.
+Vてから、V|Emphasize what happens first|Put から after the first verb’s て-form. This makes completing the first action a clear starting point for the next one. Use が for a different subject in the first part.|食べてから、出かけます。|I’ll go out after eating.
+N は feature が adjective|Describe a feature|Make the whole person or place the topic with は. Use が for the particular feature you describe, like hair, food or height.|マリアさんは髪が長いです。|Maria has long hair.
+～くて・～で|Link qualities and identities|Change final い to くて, with いい becoming よくて. After a noun or な-adjective use で. Put です only at the end. Use が for a contrast.|静かで、きれいな町です。|It’s a quiet, beautiful town.
+どれ・どの N|Identify one of several|Use どれ on its own or どの directly before a noun. Answer by pointing with あれ or describing a feature before the noun.|どの人ですか。|Which person is it?
+=In the morning I jog, shower and go to work.
+=After the concert ended, we ate at a restaurant.
+=Osaka has delicious food.
+=This room is spacious and bright.
+-What did you do yesterday? — I went to the library, borrowed a book and then met a friend.
+-How do I get to the university? — Take bus 16 from Kyoto Station and get off at Daigakumae.
+-Are you going to tour Osaka Castle now? — No, I’ll visit after lunch.
+-Which one is Maria? — That person with long hair.
+-Which bicycle is Taro’s? — That new blue one.
+-What kind of town is Nara? — Quiet and beautiful.
+-Who’s that? — Karina. She’s Indonesian and an international student at Fuji University.
+#17 Negative requests and obligations
+Vない|Build the plain negative|For Group I move the last u sound to the a row and add ない. Final う becomes わない. Group II drops る before ない. する becomes しない, 来る becomes こない and ある becomes ない.|書く → 書かない|write → don’t write
+Vないで ください|Ask someone to refrain|Keep the whole negative form, then add でください to politely ask someone to avoid the action.|写真を撮らないでください。|Please don’t take photos.
+Vなければなりません・Vないといけません|Say what is required|Replace ない with なければなりません or keep ない and add といけません. Both express that leaving the action undone is unacceptable, so you must do it.|行かなければなりません。|I have to go.
+Vなくてもいいです|Remove an obligation|Replace ない with なくてもいいです. It’s OK to skip the action, but you may still do it if you want.|払わなくてもいいです。|You don’t have to pay.
+object は V|Make an object the topic|Move the object to the front and replace を with は to highlight or contrast it. The person doing the action can stay unstated.|レポートはあした書きます。|As for the report, I’ll write it tomorrow.
+time までに V|Set a deadline|までに marks the latest point for finishing one action. まで alone marks how long an activity continues. Ask いつまでに for a deadline.|金曜日までに出してください。|Please submit it by Friday.
+=Please don’t take photos.
+=You must show your passport.
+=You don’t need to get up early on Sundays.
+-Please don’t park there. — Sorry.
+-It’s already midnight. Will you be OK alone? — Yes, don’t worry. I’ll take a taxi home.
+-Want to go for a drink tonight? — Sorry, I have to leave for a business trip to Hong Kong tomorrow, so I’m going home early.
+-Do children have to pay too? — No, they don’t.
+-When do I have to submit the report? — Please submit it by Friday.
+#18 Dictionary form, ability and hobbies
+dictionary form・V (dictionary) ＋ こと|Turn an action into a noun phrase|The dictionary form is the plain nonpast form you look up. It can end in any u sound. Add こと to treat the whole activity as a thing. Keep objects and particles inside the phrase.|本を読むこと|reading books
+N が できます・V (dictionary) ＋ ことができます|Describe someone’s ability|Use an activity noun or dictionary verb plus こと before ができます. This tells someone what you know how to do. Change to できません for cannot.|漢字を読むことができます。|I can read kanji.
+趣味 は N／V (dictionary) ＋ こと です|Talk about hobbies|Name the hobby with a noun, or use the dictionary form and こと to describe what you actually do. Finish with です.|趣味は映画を見ることです。|My hobby is watching movies.
+V (dictionary)／N の／duration ＋ 前に|Place events before others|Use a dictionary verb before 前に (まえに), even in a past story. Use の after an event noun. Put a duration directly before 前に to mean that much time ago.|寝る前に日記を書きます。|I write in my diary before bed.
+place で V (dictionary) ＋ ことができます|Explain what a place allows|With the place marked by で, できます can describe a service or an opportunity. Add a time with まで to explain how late the service is available.|ここで切符を買うことができます。|You can buy tickets here.
+=Mr. Miller can read kanji.
+=My hobby is watching movies.
+=I write in my diary before going to bed.
+-Can you drive a car? — Yes, I can.
+-Can Maria ride a bicycle? — No, she can’t.
+-Until what time can we tour Osaka Castle? — Until five.
+-Can I pay by card? — Sorry, cash please.
+-What’s your hobby? — Collecting old timepieces.
+-Do children in Japan have to learn hiragana before starting school? — No, they don’t.
+-Please take this medicine before meals. — OK, I understand.
+-When did you get married? — Three years ago.
+#19 Experiences and changes
+Vた|Build the plain past|Start with the て-form. Change final て to た or で to だ. This works for all three groups, including 行って → 行った, して → した and 来て → 来た (きた).|読む → 読んで → 読んだ|read → connecting form → past
+Vたことがあります|Talk about experience|Use the past form plus ことがあります for something you’ve done at least once. For a particular event at a known time, use the ordinary past. 一度も with ありません means never.|馬に乗ったことがあります。|I’ve ridden a horse before.
+Vたり、Vたりします|List examples of activities|Add り to each plain past form. Finish with します, しました or したいです to give the list its tense or meaning. These activities are examples and need no fixed order.|本を読んだり、散歩したりします。|I do things like reading and taking walks.
+～く／～に なります|Describe a change|Change final い to く, including いい → よく. Add に after a noun or な-adjective. Finish with なります for become, なりました for became or なりたいです for want to become.|医者になりたいです。|I want to become a doctor.
+=I’ve seen sumo before.
+=On days off I do things like playing tennis and going for walks.
+=It’ll gradually get hotter from now on.
+-Have you ever been to Hokkaido? — Yes, once. I went with a friend two years ago.
+-Have you ever ridden a horse? — No, never. I’d really like to.
+-What did you do over winter vacation? — I visited temples and shrines in Kyoto and had a party with friends, among other things.
+-What do you want to do in Japan? — Things like traveling and learning the tea ceremony.
+-How are you feeling? — Better, thanks.
+-Your Japanese has improved! — Thank you, but I still have a long way to go.
+-What do you want to be, Teresa? — A doctor.
+#20 Plain forms and casual speech
+V (dictionary)・Vない・Vた・Vなかった|Switch verbs to plain style|Use plain endings with close friends and inside longer sentences. Match ます to dictionary form, ません to ない, ました to た and ませんでした to なかった. Replace the last い of ない with かった.|来ませんでした → 来なかった|didn’t come
+い・くない・かった・くなかった|Use plain い-adjectives|Remove polite です. The adjective itself carries tense and negation. Never add だ after its final い. Use けど to connect contrasting ideas casually.|辛いけど、おいしい。|It’s spicy but good.
+N／な-adjective ＋ だ|Use plain nouns and な-adjectives|Use だ, じゃない, だった or じゃなかった. Keep な for modifying a noun. In a casual question usually leave out だ and raise your voice.|きのうは休みだった。|Yesterday was a day off.
+～？・うん・ううん|Ask casual questions|Drop か and raise your pitch. うん means yes and ううん means no. Clear particles like を, が, は or へ may disappear in speech. Keep them while learning. Use polite speech with strangers.|あした行かない？|Want to go tomorrow?
+～てる・～て・～なければならない|Shorten longer expressions|Change only the last polite part, as in ています → ている and なければなりません → なければならない. Friends often drop い in ている or ていない. A bare て-form can request help.|ちょっと手伝って。|Give me a hand for a moment.
+=Mr. Santos didn’t come to the party.
+=There are lots of people in Tokyo.
+=The sea in Okinawa was beautiful.
+=Today’s my birthday.
+-Want some ice cream? — Yeah, I do.
+-Are there scissors there? — No, there aren’t.
+-Did you see Ms. Kimura yesterday? — No, I didn’t.
+-Is that curry good? — Yeah, spicy but good.
+-Want to go to Kyoto together with everyone tomorrow? — Yeah, sounds good.
+-What do you want to eat? — I’m full now, so I don’t want anything.
+-Free now? — Yeah. What’s up? — Give me a hand for a second.
+-Do you have a dictionary? — No, I don’t.
+#21 Opinions and reported speech
+plain form と思います|Make a prediction|Build the thought as a plain sentence. Put と at its boundary and add 思います (おもいます). To predict something won’t happen, make the thought negative before と.|雨が降らないと思います。|I think it won’t rain.
+～について どう思いますか|Ask for an opinion|Name the subject with について (about). Answer with a plain statement plus と思います. Keep だ after a nonpast affirmative noun or な-adjective. そう思います means “I think so”.|便利だと思います。|I think it’s convenient.
+「～」と 言います・plain form と 言いました|Report someone’s words|Use と after exact words in brackets or after a plain paraphrase. Mark the listener with に. Put the reporting verb in the past for “said”.|父に留学したいと言いました。|I told my father I wanted to study abroad.
+～でしょう？|Check a shared expectation|Use a plain form, dropping final だ after nouns and な-adjectives. Add でしょう with a rising tone when you expect agreement. Past forms keep their past endings.|疲れたでしょう？|You’re tired, aren’t you?
+place で event が あります|Say where an event takes place|Use で for the site of an event and が for the event. Compare 公園に木があります for a tree that simply exists in the park.|京都でお祭りがあります。|There’s a festival in Kyoto.
+N でも Vませんか|Suggest one possibility|In an invitation, でも after a noun gives an example and leaves other options open. It sounds like “or something”.|お茶でも飲みませんか。|Would you like some tea or something?
+Vないと…|Hint at an obligation|In conversation, speakers may stop after ないと when the ending いけません is obvious. The short phrase means you have to do something.|もう帰らないと。|I have to head home now.
+=I think it’ll rain tomorrow.
+=I told my father I wanted to study abroad.
+=You’re tired, aren’t you?
+-Where’s Mr. Miller? — I think he’s probably already gone home.
+-Does Mr. Miller know this news? — No, I don’t think he does.
+-Which matters more, work or family? — I think both are important.
+-What do you think of Japan? — I think prices are high.
+-Do you pray before meals? — No, but I say “itadakimasu” to express gratitude for the food.
+-Princess Kaguya said, “I must return to the moon.” Then she went back to the moon. The end. — The end? Mom, I want to go to the moon too.
+-Did you give an opinion at the meeting? — Yes, I said we make too many unnecessary copies.
+-There’s a festival in Kyoto in July, right? — Yes, there is.
+#22 Describing nouns with clauses
+これは(person が Vた)N です|Identify a thing by an action|A clause is a short sentence inside a longer one. Put a plain verb directly before the noun it describes. Use が for the person doing the action inside. Japanese needs no word for “which” here.|これは母が作ったケーキです。|This is the cake my mother made.
+(Vている) 人 は ～です|Identify a person by what they do|Put the description before 人 (ひと). Use ている for what someone is doing or wearing. For clothing use 着る on the upper body, はく for trousers or shoes, かぶる for hats and かける for glasses.|眼鏡をかけている人は先生です。|The person wearing glasses is my teacher.
+(plain form)N は ～です|Make the described noun the topic|First find the noun just before は. Read the clause before it as its description. A dictionary form can describe habits and a past form can identify a specific event.|母がよく作る料理はカレーです。|A dish my mother often makes is curry.
+(plain form)N を／が ～|Use a described noun as object or focus|Treat the entire description and noun as one unit. Choose を for an action on it or が with 好き and 欲しい. Keep particles inside the description separate.|きのう買った傘をなくしました。|I lost the umbrella I bought yesterday.
+V (dictionary) 時間・約束・用事|Name time, plans or errands|Place a dictionary verb and its details before 時間 (time), 約束 (arrangement) or 用事 (business). Add があります or がありません to say whether you have it.|買い物に行く時間がありません。|I have no time to go shopping.
+=This is the cake Mr. Miller made.
+=The person over there is Mr. Miller.
+=I forgot the word I learned yesterday.
+=I don’t have time to go shopping.
+-This is a photo taken at the Great Wall of China. — Really? Amazing!
+-Which picture did Karina paint? — That one over there, the picture of the sea.
+-Who’s that person wearing a kimono? — Ms. Kimura.
+-Mr. Yamada, where did you first meet your wife? — Osaka Castle.
+-How was the concert you went to with Ms. Kimura? — Very good.
+-What happened? — I lost the umbrella I bought yesterday.
+-What kind of house do you want? — One with a large garden.
+-Would you like to go watch soccer on Sunday? — Sorry, Sunday is a little difficult. I’ve arranged to meet a friend.
+#23 When and predictable results
+V (dictionary)／Vない とき|Describe a situation|Put a plain nonpast verb or its negative before とき (when). The situation sets the scene for the main action. The final verb tells when the whole sentence takes place.|何もないとき、外で食べます。|When there’s nothing at home, I eat out.
+V (dictionary) とき・Vた とき|Distinguish before from after|Dictionary form views the action as still ahead or in progress. The た-form views it as complete. 家へ帰るとき can mean on the way home. 家へ帰ったとき puts you back home.|家へ帰ったとき、「ただいま」と言います。|When I get home, I say “I’m home”.
+～い／～な／N の とき|Say when a condition holds|Treat とき like a noun. Keep an い-adjective intact, link a な-adjective with な and link a noun with の. The main sentence can still be past.|学生のとき、働きました。|I worked when I was a student.
+V (dictionary) と、result|Describe an automatic result|Put the dictionary form and と before what predictably happens. This works for machines and directions. For a request, invitation or intention as the result, use たら in Lesson 25.|押すと、水が出ます。|When you press it, water comes out.
+place を movement verb|Describe a route|With movement verbs, を can mark the path you travel along, across or out of. Use まっすぐ for straight ahead. Use に after a direction with 曲がります (turn).|この道をまっすぐ行きます。|Go straight along this road.
+=When you borrow books from the library, you need a card.
+=When you press this button, your change comes out.
+-Do you often watch TV? — Let me see. I watch when there’s a baseball game.
+-What do you do when the fridge is empty? — I go to a nearby restaurant to eat.
+-Did you turn off the air conditioner when you left the meeting room? — Yes, I did.
+-Where do you buy clothes and shoes, Mr. Santos? — When I go back to my country. Japanese ones are small.
+-What’s that? — It’s “Genki Tea”. I drink it when I feel unwell.
+-Why don’t you come visit us when you’re free? — Yes, thank you.
+-Did you work part-time when you were a student? — Yes, sometimes.
+-There’s no hot water. — Press there and it’ll come out.
+-Excuse me, where’s city hall? — Go straight down this street and it’s on the left. It’s an old building.
+#24 Gifts and favors
+person が わたしに N を くれます|Receive a gift from the giver’s viewpoint|Use くれます when someone gives something to you or someone close to you. The giver does the action. The words わたしに are often understood and left out.|姉が本をくれました。|My older sister gave me a book.
+person が くれました|Identify the giver|When the gift is already clear, leave it out. Use が to highlight who gave it. To ask who, put だれ before が.|佐藤さんがくれました。|Ms. Sato gave it to me.
+person に Vて もらいます|Describe help you received|Start with the person who benefits as the topic. Mark the helper with に and put the helpful action in the て-form. This often implies the receiver arranged the help.|友達に手伝ってもらいました。|I got a friend to help me.
+person が Vて くれます|Appreciate what someone did for you|Make the helper the subject with が. Add くれます to their て-form to show that you or your group benefited. The helper may have volunteered.|母が送ってくれました。|My mother gave me a ride.
+Vて あげます|Describe a favor you do|Start from the helper’s viewpoint. Keep the particles of the action, such as に for the borrower with 貸す. When offering help directly, ましょうか can sound more considerate.|妹に本を貸してあげました。|I lent my younger sister a book to help her.
+=Ms. Sato gave me chocolate.
+=I had Mr. Yamada correct my report.
+=My mother sent me a sweater.
+=I lent Ms. Kimura a book as a favor.
+-Taro, do you like your grandmother? — Yes, I do. She always gives me sweets.
+-This wine is delicious. — Yes, Ms. Sato gave it to me. It’s French wine.
+-Mr. Miller, did you make all the food for yesterday’s party yourself? — No, I got Ms. Wang to help me.
+-Did you go by train? — No, Mr. Yamada drove me.
+-Taro, what will you do for your mother on Mother’s Day? — I’ll play the piano for her.
+#25 Conditions and exceptions
+plain past ＋ ら|Imagine a condition|Add ら to a plain past form. Use 行ったら, 安かったら, 静かだったら or 雨だったら. A negative becomes ～なかったら. The form looks past but can describe a future possibility.|雨が降ったら、出かけません。|If it rains, I won’t go out.
+もし ～たら|Explore a hypothetical situation|Put もし at the start to signal “suppose”. Keep たら at the end of the condition. The result can be a wish, plan, suggestion or request.|もしお金があったら、旅行したいです。|If I had money, I’d like to travel.
+Vたら、～|Act once something happens|For an expected event, たら can mean “once” or “when”. Finish the first action before the next one. Use が for a new subject inside the condition.|ミラーさんが来たら、出かけましょう。|Let’s leave once Mr. Miller arrives.
+Vても・～なくても|Give an unexpected result|Add も to the て-form, including voiced でも. For negatives replace ない with なくても. The result stays true even under that condition.|雨が降っても、出かけます。|Even if it rains, I’ll go out.
+～くても・N／な-adjective ＋ でも|Say even if with a quality or noun|Replace final い with くても, using よくても for いい. Use でも directly after nouns or な-adjectives. Compare 暑かったら (if hot) with 暑くても (even if hot).|日曜日でも、働きます。|I work even on Sundays.
+=If it rains, I won’t go out.
+=Even if it rains, I’ll go out.
+-If you had 100 million yen, what would you like to do? — I’d like to build a school.
+-What will you do if the trains and buses aren’t running? — I’ll walk home.
+-That new shoe store has lots of good shoes. — Really? If they’re inexpensive, I’d like to buy some.
+-Do I have to come tomorrow too? — If that’s difficult, please come next week.
+-Have you thought of a name for the baby yet? — Yes. Hikaru if it’s a boy and Aya if it’s a girl.
+-Will you start working as soon as you graduate from university? — No, I want to travel around different countries for about a year.
+-Teacher, I don’t understand this word. — Did you look it up in a dictionary? — Yes, but even after looking it up I still don’t understand.
+-Do you turn on the air conditioner when it’s hot? — No, even when it’s hot I don’t turn it on. I think it’s bad for my health.

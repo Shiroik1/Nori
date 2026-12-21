@@ -6,6 +6,9 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
+import javafx.stage.Screen;
+import javafx.scene.control.ScrollPane;
+import javafx.css.PseudoClass;
 
 import java.io.IOException;
 import java.net.URL;
@@ -33,6 +36,20 @@ public final class NavigationUtil {
 
         FXMLLoader loader = new FXMLLoader(resource);
         Parent root = loader.load();
+        boolean workspace = root.getStyleClass().contains("workspace");
+        if (workspace) {
+            var compact = PseudoClass.getPseudoClass("compact");
+            Parent shell = root;
+            shell.layoutBoundsProperty().addListener((obs, old, size) ->
+                    shell.pseudoClassStateChanged(compact, size.getWidth() < 1030 || size.getHeight() < 660));
+        } else {
+            var scroll = new ScrollPane(root);
+            scroll.setFitToWidth(true);
+            scroll.setFitToHeight(true);
+            scroll.setPrefViewportWidth(root.prefWidth(-1));
+            scroll.setPrefViewportHeight(root.prefHeight(-1));
+            root = scroll;
+        }
         if(stage.getScene() == null){
             Scene scene = new Scene(root);
             applyStylesheets(scene);
@@ -41,8 +58,16 @@ public final class NavigationUtil {
         else {
             stage.getScene().setRoot(root);
         }
-        stage.sizeToScene();
-        stage.centerOnScreen();
+        var screen = Screen.getScreensForRectangle(stage.getX(), stage.getY(), 1, 1)
+                .stream().findFirst().orElse(Screen.getPrimary()).getVisualBounds();
+        stage.setMinWidth(Math.min(screen.getWidth(), workspace ? 820 : 440));
+        stage.setMinHeight(Math.min(screen.getHeight(), 480));
+        if (!stage.isMaximized() && !stage.isFullScreen()) {
+            stage.sizeToScene();
+            stage.setWidth(Math.min(screen.getWidth(), workspace ? 1100 : 900));
+            stage.setHeight(Math.min(screen.getHeight(), workspace ? 730 : 690));
+            stage.centerOnScreen();
+        }
     }
 
     public static void setTitle(String title){

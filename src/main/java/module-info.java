@@ -13,5 +13,4 @@ module com.tofudev.nori {
     opens com.tofudev.nori.controller.admin to javafx.fxml;
 
     exports com.tofudev.nori;
-
 }

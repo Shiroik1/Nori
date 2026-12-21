@@ -59,14 +59,28 @@ public class FlashcardService {
         return switch(card.content()) {
             case KanaContent k -> new Draft("Kana",k.getCharacterText(),lines(k.getReading(),k.getExampleWord(),k.getExampleMeaning()));
             case VocabularyContent v -> new Draft("Vocabulary",v.word(),lines(v.reading(),v.meaning(),v.partOfSpeech()));
-            case KanjiContent k -> new Draft("Kanji",k.characterText(),lines(k.meanings(),k.onyomi(),k.kunyomi()));
+            case KanjiContent k -> {
+                String base = "";
+                if (!card.examples().isEmpty()) {
+                    var word = card.examples().getFirst();
+                    base = word.japaneseText() + (word.reading() == null ? "" : " (" + word.reading() + ")")
+                            + " — " + word.englishText();
+                }
+                yield kanjiDraft(k.characterText(), k.meanings(), k.kunyomi(), k.onyomi(), base);
+            }
             case GrammarContent g -> new Draft("Grammar",g.patternText(),lines(g.meaning(),g.formation(),g.explanation()));
             case ReadingContent r -> new Draft("Reading",r.passage(),lines(r.translation(),r.readingSupport()));
             case ListeningContent l -> new Draft("Listening",card.getCard().getTitle(),lines(l.transcript(),l.translation()));
             default -> throw new IllegalArgumentException("Unsupported study material.");
         };
     }
-    private String lines(String... parts) {
+    public static Draft kanjiDraft(String character, String meaning, String kun, String on, String base) {
+        return new Draft("Kanji", character, lines(meaning,
+                kun == null || kun.isBlank() ? "" : "Kun’yomi   " + kun,
+                on == null || on.isBlank() ? "" : "On’yomi   " + on, base));
+    }
+
+    private static String lines(String... parts) {
         return Arrays.stream(parts).filter(s->s!=null && !s.isBlank()).collect(Collectors.joining("\n"));
     }
 }

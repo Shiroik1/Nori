@@ -71,3 +71,5 @@ SELECT l.title,COUNT(b.id) AS enabled_bank_questions,
 FROM lessons l JOIN courses c ON c.id=l.course_id AND c.code='FUNDAMENTALS'
 LEFT JOIN lesson_assessment_bank b ON b.lesson_id=l.id AND b.enabled=TRUE
 GROUP BY l.id,l.title,l.lesson_number ORDER BY l.lesson_number;
+
+use nori;

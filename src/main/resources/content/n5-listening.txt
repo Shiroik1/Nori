@@ -1,0 +1,125 @@
+# Minna no Nihongo I, 問題 1. Lesson | CD track | spoken prompt | English | one possible response
+1|02|あなたはサントスさんですか。|Are you Mr. Santos?|いいえ、サントスじゃありません。
+1|02|お名前は？|What is your name?|マイク・ミラーです。
+1|02|何歳ですか。|How old are you?|28歳です。
+1|02|アメリカ人ですか。|Are you American?|はい、アメリカ人です。
+1|02|会社員ですか。|Are you a company employee?|いいえ、会社員じゃありません。
+2|06|これは手帳ですか。|Is this a pocket notebook?|はい、そうです。
+2|06|これは「あ」ですか、「お」ですか。|Is this the character あ or お?|「あ」です。
+2|06|これは何ですか。|What is this?|名刺です。
+2|06|これは何の雑誌ですか。|What is this magazine about?|車の雑誌です。
+2|06|このかばんはあなたのですか。|Is this bag yours?|いいえ、わたしのじゃありません。
+3|10|お国はどちらですか。|Which country are you from?|イギリスです。
+3|10|うちはどちらですか。|Where is your home?|東京です。
+3|10|あなたの時計はどこの時計ですか。|Where is your watch from?|日本のです。
+3|10|あなたのカメラは日本のですか。|Is your camera Japanese?|いいえ、日本のじゃありません。
+3|10|あなたのカメラはいくらですか。|How much is your camera?|16,500円です。
+4|13|今何時ですか。|What time is it now?|10時です。
+4|13|あなたの国の銀行は何時から何時までですか。|What are the banking hours in your country?|9時から3時までです。
+4|13|毎日何時に起きますか。|What time do you get up every day?|6時に起きます。
+4|13|きのう勉強しましたか。|Did you study yesterday?|はい、勉強しました。
+4|13|あなたの電話番号は何番ですか。|What is your phone number?|020の3333の1887です。
+5|18|日曜日どこへ行きますか。|Where are you going on Sunday?|京都へ行きます。
+5|18|何でスーパーへ行きますか。|How do you get to the supermarket?|自転車で行きます。
+5|18|だれとスーパーへ行きますか。|Who do you go to the supermarket with?|一人で行きます。
+5|18|きのうどこへ行きましたか。|Where did you go yesterday?|どこも行きませんでした。
+5|18|誕生日は何月何日ですか。|When is your birthday?|4月6日です。
+6|22|あなたはたばこを吸いますか。|Do you smoke?|いいえ、吸いません。
+6|22|毎朝新聞を読みますか。|Do you read the newspaper every morning?|はい、読みます。
+6|22|けさ何を飲みましたか。|What did you drink this morning?|紅茶を飲みました。
+6|22|あした何をしますか。|What will you do tomorrow?|京都へ行きます。
+6|22|いつもどこで昼ごはんを食べますか。|Where do you usually eat lunch?|会社の食堂で食べます。
+7|25|もう晩ごはんを食べましたか。|Have you eaten dinner yet?|はい、もう食べました。
+7|25|何でごはんを食べますか。|What do you use to eat your meals?|はしで食べます。
+7|25|去年の誕生日にプレゼントをもらいましたか。|Did you receive a present on your birthday last year?|はい、もらいました。
+7|25|お母さんの誕生日に何をあげますか。|What will you give your mother for her birthday?|時計をあげます。
+7|25|「Thank you」は日本語で何ですか。|How do you say “Thank you” in Japanese?|「ありがとう」です。
+8|29|家族は元気ですか。|Is your family well?|はい、元気です。
+8|29|あなたの国は今暑いですか。|Is it hot in your country now?|はい、暑いです。
+8|29|仕事はおもしろいですか。|Is your work interesting?|はい、おもしろいです。
+8|29|あなたの国はどんな国ですか。|What is your country like?|きれいな国です。
+8|29|日本語はどうですか。|How do you find the Japanese language?|難しいです。
+9|33|お母さんは料理が上手ですか。|Is your mother good at cooking?|はい、上手です。
+9|33|どんなスポーツが好きですか。|What kind of sports do you like?|サッカーが好きです。
+9|33|今晩約束がありますか。|Do you have plans tonight?|いいえ、ありません。
+9|33|漢字がわかりますか。|Do you understand kanji?|はい、少しわかります。
+9|33|どうして日本語を勉強しますか。|Why do you study Japanese?|日本の会社で働きますから。
+10|36|あなたは今どこにいますか。|Where are you now?|うちにいます。
+10|36|あなたのうちに犬がいますか。|Is there a dog at your home?|いいえ、いません。
+10|36|あなたの部屋に時計がありますか。|Is there a clock in your room?|いいえ、ありません。
+10|36|日本語の辞書はどこにありますか。|Where is the Japanese dictionary?|机の上にあります。
+10|36|うちの近くに何がありますか。|What is near your home?|スーパーや図書館などがあります。
+11|40|家族は何人ですか。|How many people are in your family?|4人です。
+11|40|あなたのうちに部屋がいくつありますか。|How many rooms are there in your home?|4つあります。
+11|40|あなたの国から日本まで飛行機で何時間かかりますか。|How long is the flight from your country to Japan?|5時間かかります。
+11|40|今までどのくらい日本語を勉強しましたか。|How long have you studied Japanese so far?|2か月勉強しました。
+11|40|1か月に何回ぐらい映画を見ますか。|About how many times a month do you watch movies?|1回見ます。
+12|44|きのうの天気はどうでしたか。|What was the weather like yesterday?|よかったです。
+12|44|先週は忙しかったですか。|Were you busy last week?|はい、忙しかったです。
+12|44|あなたの国と日本とどちらが人が多いですか。|Which has more people, your country or Japan?|わたしの国のほうが人が多いです。
+12|44|1年でいつがいちばん好きですか。|What time of year do you like best?|春がいちばん好きです。
+12|44|あなたの国でどこがいちばん有名ですか。|What is the most famous place in your country?|ペキンがいちばん有名です。
+13|47|今何がいちばん欲しいですか。|What do you want most right now?|うちが欲しいです。
+13|47|あした何をしたいですか。|What do you want to do tomorrow?|映画を見に行きたいです。
+13|47|今だれにいちばん会いたいですか。|Who do you most want to see now?|彼女に会いたいです。
+13|47|週末はどこへ遊びに行きたいですか。|Where would you like to go for fun this weekend?|海へ行きたいです。
+13|47|飛行機の切符をあなたにあげます。どこへ何をしに行きますか。|Given a plane ticket, where would you go and what would you do there?|スイスへスキーに行きます。
+14|50|今雨が降っていますか。|Is it raining now?|いいえ、降っていません。
+14|50|今何をしていますか。|What are you doing now?|勉強しています。
+14|50|今何か飲んでいますか。|Are you drinking anything now?|いいえ、飲んでいません。
+14|50|今家族は何をしていますか。|What is your family doing now?|寝ています。
+14|50|あなたのうちの住所を書いてください。|Please write down your home address.|東京都千代田区麹町3-4-5
+15|54|美術館で写真を撮ってもいいですか。|May I take photos in the art museum?|いいえ、いけません。
+15|54|あなたの国でどんな日本の製品を売っていますか。|What Japanese products are sold in your country?|車を売っています。
+15|54|日本でいちばん高い山を知っていますか。|Do you know the highest mountain in Japan?|はい、知っています。富士山です。
+15|54|家族はどこに住んでいますか。|Where does your family live?|ロンドンに住んでいます。
+15|54|お仕事は何ですか。|What do you do for work?|銀行員です。アップル銀行で働いています。
+16|57|朝起きて何をしますか。|What do you do after you get up in the morning?|シャワーを浴びて、新聞を読みます。
+16|57|きのう晩ごはんを食べてから、何をしましたか。|What did you do after dinner yesterday?|少しテレビを見て、それから本を読みました。
+16|57|あなたのうちから空港までどうやって行きますか。|How do you get from home to the airport?|地下鉄で梅田へ行って、JRに乗り換えて、空港まで行きます。
+16|57|日本の食べ物はどうですか。|What is Japanese food like?|おいしいですが、高いです。
+16|57|お母さんはどんな人ですか。|What kind of person is your mother?|料理が上手で、おもしろい人です。
+17|61|外国旅行に何を持って行かなければなりませんか。|What must you take on a trip abroad?|パスポートを持って行かなければなりません。
+17|61|あなたの国で子どもは何歳から学校へ行かなければなりませんか。|At what age must children start school in your country?|6歳から行かなければなりません。
+17|61|毎朝何時に起きなければなりませんか。|What time must you get up every morning?|7時に起きなければなりません。
+17|61|あした出かけなければなりませんか。|Do you have to go out tomorrow?|いいえ、出かけなくてもいいです。
+17|61|毎日日本語を話さなければなりませんか。|Do you have to speak Japanese every day?|はい、話さなければなりません。
+18|64|ダンスができますか。|Can you dance?|はい、できます。
+18|64|何メートルぐらい泳ぐことができますか。|About how many meters can you swim?|100メートルぐらい泳ぐことができます。
+18|64|あなたの国で何歳から車を運転することができますか。|At what age can people start driving in your country?|18歳からできます。
+18|64|趣味は何ですか。|What is your hobby?|ピアノを弾くことです。
+18|64|毎晩寝るまえに、何をしますか。|What do you do before bed every night?|日記を書きます。
+19|67|相撲を見たことがありますか。|Have you ever watched sumo?|はい、あります。
+19|67|日曜日何をしますか。|What do you do on Sundays?|ビデオを見たり、CDを聞いたりします。
+19|67|日本で何をしたいですか。|What would you like to do in Japan?|生け花を習ったり、旅行したりしたいです。
+19|67|次の誕生日に何歳になりますか。|How old will you turn on your next birthday?|22歳になります。
+20|70|日曜日何をする？|What are you doing on Sunday?|テニスをする。
+20|70|果物で何がいちばん好き？|Which fruit do you like best?|りんごがいちばん好きだ。
+20|70|漢字がいくつわかる？|How many kanji do you know?|100ぐらいわかる。
+20|70|あなたの国と日本とどっちが人が多い？|Which has more people, your country or Japan?|日本のほうが多い。
+20|70|日本の映画を見たことがある？|Have you ever seen a Japanese movie?|ううん、ない。
+21|73|あしたは天気がいいと思いますか。|Do you think the weather will be nice tomorrow?|はい、いいと思います。
+21|73|日本についてどう思いますか。|What do you think about Japan?|交通が便利だと思います。
+21|73|日本人はあなたの国についてよく知っていると思いますか。|Do you think Japanese people know much about your country?|いいえ、あまり知らないと思います。
+21|73|日本人はごはんを食べるまえに、何と言いますか。|What do Japanese people say before eating?|「いただきます」と言います。
+21|73|東京は有名でしょう？|Tokyo is famous, right?|はい、有名です。
+22|76|あなたが生まれた所はどこですか。|Where were you born?|東京です。
+22|76|今いちばん欲しいものは何ですか。|What is the thing you want most right now?|車です。
+22|76|家族で眼鏡をかけている人がいますか。|Does anyone in your family wear glasses?|いいえ、いません。
+22|76|今車を買うお金がありますか。|Do you have enough money to buy a car now?|はい、あります。
+22|76|レストランで食べる料理とうちで食べる料理とどちらが好きですか。|Do you prefer food eaten in restaurants or at home?|うちで食べる料理のほうが好きです。
+23|79|子どものとき、どこに住んでいましたか。|Where did you live as a child?|大阪に住んでいました。
+23|79|外国へ行って、道がわからないとき、どうしますか。|What do you do when you lose your way abroad?|近くにいる人に聞きます。
+23|79|暇なとき、何をしますか。|What do you do in your free time?|音楽を聞いたり、本を読んだりします。
+23|79|どんなとき、タクシーに乗りますか。|When do you take a taxi?|荷物が多いとき、乗ります。
+23|79|たくさんお酒を飲むと、どうなりますか。|What happens when you drink a lot of alcohol?|頭が痛くなります。
+24|83|子どものとき、お母さんは甘いお菓子をくれましたか。|Did your mother give you sweets when you were a child?|いいえ、くれませんでした。
+24|83|あなたは今お母さんに何をしてあげたいですか。|What would you like to do for your mother now?|旅行に連れて行ってあげたいです。
+24|83|日本人の友達にあなたの国の料理を作ってあげたことがありますか。|Have you ever cooked food from your country for a Japanese friend?|いいえ、ありません。
+24|83|お金がないとき、だれに貸してもらいますか。|Who lends you money when you have none?|兄に貸してもらいます。
+24|83|子どものとき、お父さんはよく遊んでくれましたか。|Did your father often play with you as a child?|はい、よく遊んでくれました。
+25|86|もし1,000万円あったら、何をしたいですか。|If you had ten million yen, what would you like to do?|いろいろな国を旅行したいです。
+25|86|日曜日いい天気だったら、どこへ遊びに行きたいですか。|Where would you like to go for fun if the weather is nice on Sunday?|京都へ遊びに行きたいです。
+25|86|体の調子が悪かったら、どうしますか。|What will you do if you feel unwell?|仕事を休みます。
+25|86|第25課の問題が終わったら、何をしますか。|What will you do after finishing the exercises in Lesson 25?|テレビを見ます。
+25|86|年を取っても、働きたいですか。|Do you want to keep working even when you get older?|はい、働きたいです。

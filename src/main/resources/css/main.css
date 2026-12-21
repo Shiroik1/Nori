@@ -680,3 +680,99 @@
 }
 .kana-shortcut:hover { -fx-background-color: #D0EAD9; }
 .attention-text { -fx-text-fill: -nori-warning; -fx-font-weight: bold; -fx-font-size: 13px; }
+
+/* Kanji and their inline kana guides */
+.ruby-text {
+    -fx-line-spacing: 4px;
+}
+.ruby-text .ruby-base {
+    -fx-fill: -nori-text;
+}
+.ruby-text.course-title .ruby-base {
+    -fx-fill: -nori-primary;
+}
+.ruby-text .ruby-kana {
+    -fx-fill: -nori-primary;
+    -fx-font-size: 11px;
+    -fx-font-weight: normal;
+}
+.ruby-text.course-title .ruby-kana {
+    -fx-font-size: 13px;
+}
+
+/* Keep the full navigation reachable on small classroom displays. */
+.navigation-rail, .navigation-rail > .viewport {
+    -fx-background-color: #EAF4EB;
+}
+.navigation-rail { -fx-pref-width: 210; -fx-min-width: 210; -fx-max-width: 210; }
+.workspace:compact .navigation-rail {
+    -fx-pref-width: 174; -fx-min-width: 174; -fx-max-width: 174;
+}
+.workspace:compact .sidebar { -fx-padding: 10; -fx-spacing: 4; }
+.workspace:compact .nav-button, .workspace:compact .logout-button { -fx-padding: 8 10; }
+.workspace:compact .app-header { -fx-pref-height: 54; -fx-padding: 8 16; }
+.workspace:compact .studyboard-root { -fx-padding: 14; -fx-spacing: 12; }
+.workspace:compact .studyboard-card { -fx-padding: 12; }
+.workspace:compact .user-chip { -fx-max-width: 165; }
+.nav-button:focused, .logout-button:focused, .secondary-button:focused, .primary-button:focused {
+    -fx-border-color: -nori-primary;
+    -fx-border-radius: 11;
+    -fx-border-insets: -2;
+}
+
+/* Consistent action hierarchy for the workspace */
+.rail-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #577468;
+    -fx-stroke-width: 1.65;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+.nav-button, .logout-button { -fx-graphic-text-gap: 11; }
+.nav-button-active .rail-icon { -fx-stroke: #244D3C; -fx-stroke-width: 2; }
+.logout-button:hover .rail-icon { -fx-stroke: -nori-danger; }
+.workspace:compact .nav-button, .workspace:compact .logout-button {
+    -fx-graphic-text-gap: 8;
+    -fx-font-size: 13px;
+}
+.studyboard-card.today-panel {
+    -fx-background-color: #E0F2E7;
+    -fx-border-color: #C2E2CF;
+    -fx-padding: 19 24;
+}
+.eyebrow { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #32604B; }
+.hero-title { -fx-text-fill: #214B38; -fx-font-weight: bold; -fx-font-size: 24px; }
+.workspace:compact .hero-title { -fx-font-size: 20px; }
+.plan-summary { -fx-font-weight: bold; -fx-text-fill: #304D40; -fx-font-size: 14px; }
+.sensei-panel { -fx-background-color: #EFECF9; -fx-padding: 13 18; }
+.sensei-panel .done-state { -fx-background-color: #FCFAFF; -fx-text-fill: #554278; }
+.step-marker {
+    -fx-min-width: 30; -fx-min-height: 30; -fx-alignment: center;
+    -fx-background-color: #E3EBE6; -fx-background-radius: 16;
+    -fx-text-fill: #426253; -fx-font-weight: bold;
+}
+.current-step .step-marker { -fx-background-color: -nori-primary; -fx-text-fill: white; }
+.section-row.current-step {
+    -fx-background-color: #EBF7EE; -fx-border-color: #9AC7AE; -fx-border-radius: 10;
+}
+.lesson-state { -fx-font-size: 12px; -fx-text-fill: #476354; -fx-font-weight: normal; }
+.filter-bar {
+    -fx-background-color: -nori-surface;
+    -fx-background-radius: 14;
+    -fx-padding: 12;
+}
+.section-row.attention-row {
+    -fx-background-color: #FFF1E4;
+    -fx-border-color: #F2D4B7;
+    -fx-border-radius: 10;
+}
+.session-footer {
+    -fx-background-color: -nori-surface;
+    -fx-padding: 8 20 14 20;
+    -fx-border-color: -nori-border;
+    -fx-border-width: 1 0 0 0;
+}
+.studyboard-root .lesson-list > .title { -fx-background-color: -nori-surface; }
+.studyboard-root .lesson-list > .content { -fx-padding: 8 0; -fx-border-color: transparent; }
+.studyboard-root .resource-guide > .title { -fx-background-color: -nori-lavender; }
+.studyboard-root .resource-guide > .title > .text { -fx-fill: #554278; }
