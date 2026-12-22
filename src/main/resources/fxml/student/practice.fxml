@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.tofudev.nori.controller.student.PracticeController">
+<!-- Choose a practice mode or resume the current practice batch. -->
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fitToWidth="true" fx:controller="com.tofudev.nori.controller.student.PracticeController">
     <content>
         <VBox spacing="16" styleClass="studyboard-root">
             <Label text="Practise what you've learned" styleClass="course-title" wrapText="true"/>

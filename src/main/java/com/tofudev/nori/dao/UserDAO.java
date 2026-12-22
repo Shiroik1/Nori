@@ -13,14 +13,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class UserDAO {
+    // Insert the new student account with its password hash.
     public boolean createStudent(String username, String displayName, String passwordHash) throws SQLException {
         String sql = """
                 INSERT INTO accounts
                 (username,display_name,password_hash)
                 VALUES(?,?,?);
                 """;
-        try(Connection connection = DatabaseConnection.getConnection();
-            PreparedStatement stmt = connection.prepareStatement(sql)){
+        try (Connection connection = DatabaseConnection.getConnection();
+                PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setString(1, username);
             stmt.setString(2, displayName);
             stmt.setString(3, passwordHash);
@@ -29,16 +30,17 @@ public class UserDAO {
         }
     }
 
+    // Load user matching the supplied username.
     public User findByUsername(String username) throws SQLException {
         String sql = """
                 SELECT * FROM accounts WHERE username=?;
                 """;
 
-        try(Connection connection = DatabaseConnection.getConnection();
-        PreparedStatement stmt = connection.prepareStatement(sql)){
+        try (Connection connection = DatabaseConnection.getConnection();
+                PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setString(1, username);
-            try(ResultSet result = stmt.executeQuery()){
-                if(result.next()){
+            try (ResultSet result = stmt.executeQuery()) {
+                if (result.next()) {
                     return mapUser(result);
                 }
                 return null;
@@ -46,15 +48,16 @@ public class UserDAO {
         }
     }
 
-    public User findById(long id) throws SQLException{
+    // Load user matching the supplied id.
+    public User findById(long id) throws SQLException {
         String sql = """
                 SELECT * FROM accounts WHERE id=?;
                 """;
-        try(Connection connection = DatabaseConnection.getConnection();
-        PreparedStatement stmt = connection.prepareStatement(sql)){
-            stmt.setLong(1,id);
-            try(ResultSet result = stmt.executeQuery()){
-                if(result.next()){
+        try (Connection connection = DatabaseConnection.getConnection();
+                PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setLong(1, id);
+            try (ResultSet result = stmt.executeQuery()) {
+                if (result.next()) {
                     return mapUser(result);
                 }
                 return null;
@@ -62,30 +65,32 @@ public class UserDAO {
         }
     }
 
-    public boolean usernameExists(String username) throws SQLException{
+    // Check whether the normalized username is already registered.
+    public boolean usernameExists(String username) throws SQLException {
         String sql = """
                 SELECT 1 FROM accounts WHERE username=?;
                 """;
 
-        try(Connection connection = DatabaseConnection.getConnection();
-        PreparedStatement stmt = connection.prepareStatement(sql)){
+        try (Connection connection = DatabaseConnection.getConnection();
+                PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setString(1, username);
-            try(ResultSet result = stmt.executeQuery()){
+            try (ResultSet result = stmt.executeQuery()) {
                 return result.next();
             }
         }
     }
 
-    public List<User> findAll() throws SQLException{
+    // Load all available rows of the requested entity.
+    public List<User> findAll() throws SQLException {
         String sql = """
                 SELECT * FROM accounts ORDER BY id ASC;
                 """;
 
-        try(Connection connection = DatabaseConnection.getConnection();
-        PreparedStatement stmt = connection.prepareStatement(sql)){
+        try (Connection connection = DatabaseConnection.getConnection();
+                PreparedStatement stmt = connection.prepareStatement(sql)) {
             List<User> users = new ArrayList<>();
-            try(ResultSet result = stmt.executeQuery()){
-                while(result.next()){
+            try (ResultSet result = stmt.executeQuery()) {
+                while (result.next()) {
                     users.add(mapUser(result));
                 }
             }
@@ -93,13 +98,14 @@ public class UserDAO {
         }
     }
 
+    // Save the account’s new display name.
     public boolean updateDisplayName(long id, String name) throws SQLException {
         String sql = """
                 UPDATE accounts SET display_name=? WHERE id=?;
                 """;
 
-        try(Connection connection = DatabaseConnection.getConnection();
-        PreparedStatement stmt = connection.prepareStatement(sql)){
+        try (Connection connection = DatabaseConnection.getConnection();
+                PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setString(1, name);
             stmt.setLong(2, id);
 
@@ -107,13 +113,14 @@ public class UserDAO {
         }
     }
 
-    public boolean setActive(long id, boolean active) throws SQLException{
+    // Update whether the account can sign in.
+    public boolean setActive(long id, boolean active) throws SQLException {
         String sql = """
                 UPDATE accounts SET active=? WHERE id=?;
                 """;
 
-        try(Connection connection = DatabaseConnection.getConnection();
-        PreparedStatement stmt = connection.prepareStatement(sql)){
+        try (Connection connection = DatabaseConnection.getConnection();
+                PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setBoolean(1, active);
             stmt.setLong(2, id);
 
@@ -121,7 +128,8 @@ public class UserDAO {
         }
     }
 
-    private User mapUser(ResultSet rs) throws SQLException{
+    // Convert the current database row into an account model.
+    private User mapUser(ResultSet rs) throws SQLException {
         long id = rs.getLong("id");
         String username = rs.getString("username");
         String displayName = rs.getString("display_name");
@@ -131,6 +139,6 @@ public class UserDAO {
         boolean active = rs.getBoolean("active");
         LocalDateTime created_at = rs.getObject("created_at", LocalDateTime.class);
 
-        return new User(id,username,displayName,passwordHash,role,is_admin,active,created_at);
+        return new User(id, username, displayName, passwordHash, role, is_admin, active, created_at);
     }
 }

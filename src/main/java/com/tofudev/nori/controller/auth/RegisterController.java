@@ -32,33 +32,28 @@ public class RegisterController {
     @FXML
     private TextField usernameField;
 
+    // Handle navigation to the back to login view.
     @FXML
     void handleBackToLogin(ActionEvent event) throws IOException {
         NavigationUtil.navigate("/fxml/auth/login.fxml");
     }
 
+    // Open registration or submit the completed registration form.
     @FXML
     void handleRegister(ActionEvent event) {
         AuthService authService = new AuthService();
-        try{
-            boolean success = authService.register(
-                    displayNameField.getText(),
-                    usernameField.getText(),
-                    passwordField.getText(),
-                    confirmPasswordField.getText()
-            );
+        try {
+            boolean success = authService.register(displayNameField.getText(), usernameField.getText(),
+                    passwordField.getText(), confirmPasswordField.getText());
 
-            if(success){
+            if (success) {
                 NavigationUtil.navigate("/fxml/auth/login.fxml");
-            }
-            else {
+            } else {
                 errorLabel.setText("Registration failed.");
             }
-        }
-        catch (IllegalArgumentException e){
+        } catch (IllegalArgumentException e) {
             errorLabel.setText(e.getMessage());
-        }
-        catch (SQLException e){
+        } catch (SQLException e) {
             errorLabel.setText("A database error occurred.");
             e.printStackTrace();
         } catch (IOException e) {

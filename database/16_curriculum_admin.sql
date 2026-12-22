@@ -1,5 +1,7 @@
+-- Store curriculum revisions and assessment-bank audit records.
 USE nori;
 -- Apply after 15_teacher_monitoring.sql. Existing published lessons stay intact.
+-- Saved lesson drafts and publication timestamps.
 CREATE TABLE IF NOT EXISTS lesson_revisions (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     lesson_id BIGINT NOT NULL,
@@ -13,6 +15,7 @@ CREATE TABLE IF NOT EXISTS lesson_revisions (
     INDEX(lesson_id,id)
 );
 
+-- Previous question data retained for assessment-bank change history.
 CREATE TABLE IF NOT EXISTS bank_changes (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     question_id BIGINT NOT NULL,

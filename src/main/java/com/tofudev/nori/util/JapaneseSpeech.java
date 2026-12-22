@@ -6,8 +6,11 @@ import java.util.Base64;
 
 // The text is passed as data, never as part of a command or script.
 public final class JapaneseSpeech {
-    private JapaneseSpeech() {}
+    // Prevent direct construction of this utility class.
+    private JapaneseSpeech() {
+    }
 
+    // Start a system Japanese speech process for the given text.
     public static Process speak(String text) throws IOException {
         String os = System.getProperty("os.name");
         ProcessBuilder builder;
@@ -31,7 +34,7 @@ public final class JapaneseSpeech {
         } else {
             throw new IOException("No Japanese voice available.");
         }
-        return builder.redirectOutput(ProcessBuilder.Redirect.DISCARD)
-                .redirectError(ProcessBuilder.Redirect.DISCARD).start();
+        return builder.redirectOutput(ProcessBuilder.Redirect.DISCARD).redirectError(ProcessBuilder.Redirect.DISCARD)
+                .start();
     }
 }

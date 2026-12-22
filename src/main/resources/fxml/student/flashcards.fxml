@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.tofudev.nori.controller.student.FlashcardController">
+<!-- Deck selection, editing and review controls for the student’s flashcards. -->
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fitToWidth="true" fx:controller="com.tofudev.nori.controller.student.FlashcardController">
     <content>
         <VBox styleClass="studyboard-root">
             <VBox fx:id="browse" spacing="16">

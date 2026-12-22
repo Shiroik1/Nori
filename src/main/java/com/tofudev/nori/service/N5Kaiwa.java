@@ -5,17 +5,22 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 public final class N5Kaiwa {
-    private N5Kaiwa() {}
+    // Prevent direct construction of this utility class.
+    private N5Kaiwa() {
+    }
 
     public record Conversation(String title, String audio, String transcript, String translation,
-                               LessonImport.Question check) {}
+            LessonImport.Question check) {
+    }
 
     private static final List<Conversation> LESSONS = load();
 
+    // Return the textbook conversation associated with the chapter.
     public static Conversation lesson(int number) {
         return LESSONS.get(number - 1);
     }
 
+    // Read conversation titles, speaker lines, translations and comprehension checks.
     private static List<Conversation> load() {
         try (var stream = N5Kaiwa.class.getResourceAsStream("/content/n5-kaiwa.txt")) {
             var result = new ArrayList<Conversation>();
@@ -37,8 +42,8 @@ public final class N5Kaiwa {
                 }
                 var question = new LessonImport.Question(header[2], List.of(header[3].split("/")),
                         Integer.parseInt(header[4]), header[5], "", "", "", "");
-                result.add(new Conversation(header[1], "/audio/n5/Kaiwa/Lesson " + number + ".mp3",
-                        japanese.toString(), english.toString(), question));
+                result.add(new Conversation(header[1], "/audio/n5/Kaiwa/Lesson " + number + ".mp3", japanese.toString(),
+                        english.toString(), question));
             }
             return List.copyOf(result);
         } catch (IOException e) {

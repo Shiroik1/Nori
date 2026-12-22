@@ -2,32 +2,37 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-
-<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.tofudev.nori.controller.student.LearningSessionController">
+<!-- Scrollable question content with persistent navigation and answer controls. -->
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tofudev.nori.controller.student.LearningSessionController">
     <center>
-    <ScrollPane fx:id="cardScroll" fitToWidth="true">
-        <VBox spacing="16" styleClass="studyboard-root">
-            <HBox alignment="CENTER_LEFT" spacing="12">
-                <Label fx:id="positionLabel" styleClass="learning-heading" minWidth="0" wrapText="true"/>
-                <Region HBox.hgrow="ALWAYS"/>
-                <Button fx:id="exitButton" text="Return to roadmap" onAction="#handleExit" styleClass="secondary-button"/>
-            </HBox>
-            <ProgressBar fx:id="progressBar" maxWidth="Infinity" styleClass="learning-progress"/>
-            <Label fx:id="progressLabel" styleClass="muted-text"/>
-            <StackPane VBox.vgrow="ALWAYS" minHeight="-Infinity">
-                <Region styleClass="learning-deck-rear">
-                    <StackPane.margin><Insets top="14" left="20" right="20"/></StackPane.margin>
-                </Region>
-                <Region styleClass="learning-deck-middle">
-                    <StackPane.margin><Insets top="7" left="10" right="10" bottom="7"/></StackPane.margin>
-                </Region>
-                <VBox fx:id="cardContainer" alignment="CENTER" minHeight="340" spacing="12" styleClass="studyboard-card">
-                    <StackPane.margin><Insets bottom="14"/></StackPane.margin>
-                </VBox>
-            </StackPane>
-        </VBox>
-    </ScrollPane>
+        <ScrollPane fx:id="cardScroll" fitToWidth="true">
+            <VBox spacing="16" styleClass="studyboard-root">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label fx:id="positionLabel" styleClass="learning-heading" minWidth="0" wrapText="true"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="exitButton" text="Return to roadmap" onAction="#handleExit" styleClass="secondary-button"/>
+                </HBox>
+                <ProgressBar fx:id="progressBar" maxWidth="Infinity" styleClass="learning-progress"/>
+                <Label fx:id="progressLabel" styleClass="muted-text"/>
+                <StackPane VBox.vgrow="ALWAYS" minHeight="-Infinity">
+                    <Region styleClass="learning-deck-rear">
+                        <StackPane.margin>
+                            <Insets top="14" left="20" right="20"/>
+                        </StackPane.margin>
+                    </Region>
+                    <Region styleClass="learning-deck-middle">
+                        <StackPane.margin>
+                            <Insets top="7" left="10" right="10" bottom="7"/>
+                        </StackPane.margin>
+                    </Region>
+                    <VBox fx:id="cardContainer" alignment="CENTER" minHeight="340" spacing="12" styleClass="studyboard-card">
+                        <StackPane.margin>
+                            <Insets bottom="14"/>
+                        </StackPane.margin>
+                    </VBox>
+                </StackPane>
+            </VBox>
+        </ScrollPane>
     </center>
     <bottom>
         <VBox spacing="6" styleClass="session-footer">

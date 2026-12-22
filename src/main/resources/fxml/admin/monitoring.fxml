@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<ScrollPane fx:id="scroll" fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.tofudev.nori.controller.admin.MonitoringController">
+<!-- Teacher dashboard filters, student summaries and detailed monitoring panels. -->
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:id="scroll" fitToWidth="true" fx:controller="com.tofudev.nori.controller.admin.MonitoringController">
     <content>
         <VBox styleClass="studyboard-root">
             <Label fx:id="message" wrapText="true" visible="false" managed="false"/>

@@ -11,8 +11,11 @@ import java.util.List;
 import java.util.Objects;
 
 final class GrammarGuide {
-    private GrammarGuide() {}
+    // Prevent direct construction of this utility class.
+    private GrammarGuide() {
+    }
 
+    // Build an expandable guide for the requested chapter.
     static TitledPane pane(int number) {
         var lesson = N5Grammar.lesson(number);
         var pane = new TitledPane("Grammar  ·  " + lesson.title(), null);
@@ -25,6 +28,7 @@ final class GrammarGuide {
         return pane;
     }
 
+    // Build the detailed grammar study guide.
     private static VBox guide(Lesson lesson) {
         var tabs = new FlowPane(8, 8);
         var group = new ToggleGroup();
@@ -45,17 +49,19 @@ final class GrammarGuide {
                 button.getStyleClass().add(item == selected ? "primary-button" : "secondary-button");
             }
             body.getChildren().setAll(switch (group.getToggles().indexOf(selected)) {
-                case 0 -> patterns(lesson);
-                case 1 -> examples(lesson);
-                case 2 -> new VBox(10, text("Read across each row. Choose one item from each column, then swap a word and say the new sentence. The shaded items show what changes."),
-                        page(lesson.page() + 2, "Practice A"));
-                default -> verbs();
+            case 0 -> patterns(lesson);
+            case 1 -> examples(lesson);
+            case 2 -> new VBox(10, text(
+                    "Read across each row. Choose one item from each column, then swap a word and say the new sentence. The shaded items show what changes."),
+                    page(lesson.page() + 2, "Practice A"));
+            default -> verbs();
             });
         });
         group.selectToggle(group.getToggles().getFirst());
         return new VBox(12, tabs, body);
     }
 
+    // Construct or normalize text for display or validation.
     private static javafx.scene.Node text(String value, String... styles) {
         if (value.codePoints().anyMatch(c -> Character.UnicodeScript.of(c) == Character.UnicodeScript.HAN))
             return RubyText.passage(value, styles);
@@ -66,19 +72,22 @@ final class GrammarGuide {
         return label;
     }
 
+    // Display grammar patterns with their explanations and examples.
     private static VBox patterns(Lesson lesson) {
-        var content = new VBox(10, text("N means noun, V means verb. Replace the labels with words. A slash shows alternatives, brackets show optional words and ～ stands for the rest of the phrase. Read Japanese from left to right. Particles like は and を come after the words they mark.", "muted-text"));
+        var content = new VBox(10, text(
+                "N means noun, V means verb. Replace the labels with words. A slash shows alternatives, brackets show optional words and ～ stands for the rest of the phrase. Read Japanese from left to right. Particles like は and を come after the words they mark.",
+                "muted-text"));
         int i = 0;
         for (var p : lesson.patterns()) {
-            var card = new VBox(6, text(++i + "   " + p.purpose(), "learning-heading"),
-                    text(p.form(), "course-title"), text(p.explanation()),
-                    text(p.japanese(), "learning-heading"), text(p.english()));
+            var card = new VBox(6, text(++i + "   " + p.purpose(), "learning-heading"), text(p.form(), "course-title"),
+                    text(p.explanation()), text(p.japanese(), "learning-heading"), text(p.english()));
             card.getStyleClass().addAll("studyboard-card", i % 2 == 1 ? "mint-panel" : "lavender-panel");
             content.getChildren().add(card);
         }
         return content;
     }
 
+    // Display the associated example sentences.
     private static VBox examples(Lesson lesson) {
         var translations = new VBox(10);
         numbered(translations, "文型  ·  Model sentences", lesson.models());
@@ -92,7 +101,8 @@ final class GrammarGuide {
         layout.getChildren().add(columns);
         layout.widthProperty().addListener((obs, old, width) -> {
             boolean narrow = width.doubleValue() < 760;
-            if (narrow == columns.getChildren().isEmpty()) return;
+            if (narrow == columns.getChildren().isEmpty())
+                return;
             if (narrow) {
                 columns.getChildren().clear();
                 layout.getChildren().setAll(scan, translations);
@@ -101,16 +111,22 @@ final class GrammarGuide {
                 columns.getChildren().setAll(scan, translations);
             }
         });
-        return new VBox(10, text("Match each number to its English meaning. The small kana above kanji show how to read them. Brackets mark words you can leave out.", "muted-text"), layout);
+        return new VBox(10, text(
+                "Match each number to its English meaning. The small kana above kanji show how to read them. Brackets mark words you can leave out.",
+                "muted-text"), layout);
     }
 
+    // Display the supplied examples in their original order.
     private static void numbered(VBox list, String title, List<String> lines) {
         list.getChildren().add(text(title, "learning-heading"));
-        for (int i = 0; i < lines.size(); i++) list.getChildren().add(text((i + 1) + ".  " + lines.get(i)));
+        for (int i = 0; i < lines.size(); i++)
+            list.getChildren().add(text((i + 1) + ".  " + lines.get(i)));
     }
 
+    // Build the reference page for the selected topic.
     private static VBox page(int number, String description) {
-        String url = Objects.requireNonNull(GrammarGuide.class.getResource("/content/n5-grammar/" + number + ".jpg")).toExternalForm();
+        String url = Objects.requireNonNull(GrammarGuide.class.getResource("/content/n5-grammar/" + number + ".jpg"))
+                .toExternalForm();
         var image = new ImageView(url);
         image.setPreserveRatio(true);
         image.setAccessibleText(description);
@@ -137,9 +153,10 @@ final class GrammarGuide {
         return box;
     }
 
+    // Display verb groups and conjugation information.
     private static VBox verbs() {
-        var detail = new VBox(10, text("How to read a verb", "learning-heading"),
-                text("A verb tells you what happens. Its ending changes for tense, politeness and meaning. The same form works for I, you and they. Learn 書く (かく, write) together with 書きます (かきます). The part before ます is the stem, 書き."),
+        var detail = new VBox(10, text("How to read a verb", "learning-heading"), text(
+                "A verb tells you what happens. Its ending changes for tense, politeness and meaning. The same form works for I, you and they. Learn 書く (かく, write) together with 書きます (かきます). The part before ます is the stem, 書き."),
                 text("Which group is it?", "learning-heading"),
                 text("Start with the dictionary form. The group tells you which part of a verb changes. Learn each new verb with its group and its polite ます form."),
                 text("I  ·  Godan", "learning-heading"),

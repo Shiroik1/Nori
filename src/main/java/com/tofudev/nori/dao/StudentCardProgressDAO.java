@@ -8,25 +8,29 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class StudentCardProgressDAO {
+    // Load the IDs of study and practice cards completed by the student.
     public Set<Long> findCompletedCardIds(long studentId) throws SQLException {
         Set<Long> completed = new HashSet<>();
         String sql = "SELECT card_id FROM student_card_progress WHERE student_id = ?";
         try (Connection connection = DatabaseConnection.getConnection();
-             PreparedStatement stmt = connection.prepareStatement(sql)) {
+                PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setLong(1, studentId);
             try (ResultSet rs = stmt.executeQuery()) {
-                while (rs.next()) completed.add(rs.getLong("card_id"));
+                while (rs.next())
+                    completed.add(rs.getLong("card_id"));
             }
         }
         return completed;
     }
 
+    // Mark the card completed without replacing its original completion time.
     public void completeCard(long studentId, long cardId) throws SQLException {
         try (Connection connection = DatabaseConnection.getConnection()) {
             completeCard(connection, studentId, cardId);
         }
     }
 
+    // Mark the card completed without replacing its original completion time.
     private void completeCard(Connection connection, long studentId, long cardId) throws SQLException {
         String sql = """
                 INSERT INTO student_card_progress (student_id, card_id)
@@ -39,6 +43,7 @@ public class StudentCardProgressDAO {
         }
     }
 
+    // Save the selected option and completed-card progress together.
     public void savePracticeAttempt(long studentId, PracticeOption option) throws SQLException {
         try (Connection connection = DatabaseConnection.getConnection()) {
             connection.setAutoCommit(false);
@@ -64,9 +69,11 @@ public class StudentCardProgressDAO {
             stmt.setLong(2, option.getId());
             stmt.setLong(3, option.getPracticeCardId());
             stmt.setBoolean(4, option.isCorrect());
-            if (stmt.executeUpdate() != 1) throw new SQLException("Practice option is no longer available.");
+            if (stmt.executeUpdate() != 1)
+                throw new SQLException("Practice option is no longer available.");
             try (ResultSet keys = stmt.getGeneratedKeys()) {
-                if (!keys.next()) throw new SQLException("Missing practice attempt ID.");
+                if (!keys.next())
+                    throw new SQLException("Missing practice attempt ID.");
                 long id = keys.getLong(1);
                 completeCard(connection, studentId, option.getPracticeCardId());
                 return id;

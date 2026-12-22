@@ -1,4 +1,6 @@
+-- Persist resumable practice batches and their selected answers.
 -- Run once (safe to rerun) after 06_card_progress.sql.
+-- Resumable practice sessions with their selected mode and status.
 CREATE TABLE IF NOT EXISTS practice_batches (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     student_id BIGINT NOT NULL,
@@ -11,6 +13,7 @@ CREATE TABLE IF NOT EXISTS practice_batches (
     FOREIGN KEY(student_id) REFERENCES accounts(id)
 );
 
+-- Ordered practice questions and responses for each batch.
 CREATE TABLE IF NOT EXISTS practice_batch_items (
     batch_id BIGINT NOT NULL,
     position_no INT NOT NULL,

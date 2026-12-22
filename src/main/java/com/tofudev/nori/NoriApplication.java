@@ -9,6 +9,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class NoriApplication extends Application {
+    // Configure the primary stage and display the sign-in screen.
     @Override
     public void start(Stage stage) throws IOException {
 
@@ -19,4 +20,3 @@ public class NoriApplication extends Application {
         stage.show();
     }
 }
-

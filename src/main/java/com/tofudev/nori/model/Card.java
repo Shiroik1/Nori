@@ -10,6 +10,7 @@ public class Card {
     private int sortOrder;
     private boolean required;
 
+    // Initialize card with the supplied values.
     public Card(long id, long activityId, String title, BigDecimal estimatedMinutes, int sortOrder, boolean required) {
         this.id = id;
         this.activityId = activityId;
@@ -19,26 +20,32 @@ public class Card {
         this.required = required;
     }
 
+    // Return the id.
     public long getId() {
         return id;
     }
 
+    // Return the activity ID.
     public long getActivityId() {
         return activityId;
     }
 
+    // Return the title.
     public String getTitle() {
         return title;
     }
 
+    // Return the estimated minutes.
     public BigDecimal getEstimatedMinutes() {
         return estimatedMinutes;
     }
 
+    // Return the sort order.
     public int getSortOrder() {
         return sortOrder;
     }
 
+    // Check whether required is true.
     public boolean isRequired() {
         return required;
     }

@@ -2,7 +2,8 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.canvas.Canvas?>
 <?import javafx.scene.layout.*?>
-<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tofudev.nori.controller.student.StudyboardController">
+<!-- The next study action, daily progress, optional tasks and study settings. -->
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fitToWidth="true" fx:controller="com.tofudev.nori.controller.student.StudyboardController">
     <content>
         <VBox spacing="16" styleClass="studyboard-root">
             <HBox alignment="CENTER_LEFT" spacing="12">

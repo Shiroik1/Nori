@@ -19,11 +19,13 @@ final class ListeningGuide {
     private final ComboBox<String> sections = new ComboBox<>();
     private final ArrayList<Integer> starts = new ArrayList<>();
 
+    // Create the section view with its content.
     private void section(String name, int index) {
         sections.getItems().add(name);
         starts.add(index);
     }
 
+    // Initialize listening guide with the supplied values.
     private ListeningGuide(int number, VoicePlayer voice) {
         this.number = number;
         this.voice = voice;
@@ -31,23 +33,28 @@ final class ListeningGuide {
         section("1  ·  Short questions", 0);
         int index = N5Listening.lesson(number).size();
         for (var drill : N5Mondai.lesson(number)) {
-            if (drill.item() == 1) section(drill.track() + "  ·  " + drill.title(), index);
+            if (drill.item() == 1)
+                section(drill.track() + "  ·  " + drill.title(), index);
             index++;
         }
         sections.setOnAction(e -> {
             int selected = sections.getSelectionModel().getSelectedIndex();
-            if (!navigating && selected >= 0) show(starts.get(selected));
+            if (!navigating && selected >= 0)
+                show(starts.get(selected));
         });
         body.getStyleClass().add("studyboard-card");
     }
 
+    // Build an expandable guide for the requested chapter.
     static TitledPane pane(int number, VoicePlayer voice) {
         var prompts = N5Listening.lesson(number);
-        var pane = new TitledPane("Listening  ·  Kaiwa + " + (prompts.size() + N5Mondai.lesson(number).size()) + " questions", null);
+        var pane = new TitledPane(
+                "Listening  ·  Kaiwa + " + (prompts.size() + N5Mondai.lesson(number).size()) + " questions", null);
         pane.setExpanded(false);
         pane.setAnimated(false);
         pane.expandedProperty().addListener((obs, wasOpen, open) -> {
-            if (!open) voice.stop();
+            if (!open)
+                voice.stop();
             else if (pane.getContent() == null) {
                 var guide = new ListeningGuide(number, voice);
                 guide.show(-1);
@@ -66,13 +73,15 @@ final class ListeningGuide {
         var drills = N5Mondai.lesson(number);
         var drill = index < prompts.size() ? null : drills.get(index - prompts.size());
         int section = starts.size() - 1;
-        while (starts.get(section) > index) section--;
+        while (starts.get(section) > index)
+            section--;
         navigating = true;
         sections.getSelectionModel().select(section);
         navigating = false;
         var item = kaiwa || drill != null ? null : prompts.get(index);
         String path = drill != null ? drill.question().audio() : kaiwa ? dialogue.audio() : item.audio();
-        var question = drill != null ? drill.question() : kaiwa ? dialogue.check() : N5Listening.question(number, index);
+        var question = drill != null ? drill.question()
+                : kaiwa ? dialogue.check() : N5Listening.question(number, index);
         var play = new Button("Play / Replay");
         play.getStyleClass().add("primary-button");
         var status = ReadingGuide.text("", "muted-text");
@@ -93,12 +102,13 @@ final class ListeningGuide {
         if (drill != null) {
             int count = (section + 1 < starts.size() ? starts.get(section + 1) : prompts.size() + drills.size())
                     - starts.get(section);
-            body.getChildren().add(ReadingGuide.text("Mondai " + drill.track() + "  ·  Question "
-                    + drill.item() + " of " + count, "learning-heading"));
+            body.getChildren().add(ReadingGuide.text(
+                    "Mondai " + drill.track() + "  ·  Question " + drill.item() + " of " + count, "learning-heading"));
             if (!drill.image().isEmpty()) {
                 var pictures = new ImageView(getClass().getResource(drill.image()).toExternalForm());
                 pictures.setPreserveRatio(true);
-                pictures.fitWidthProperty().bind(javafx.beans.binding.Bindings.min(720, body.widthProperty().subtract(48)));
+                pictures.fitWidthProperty()
+                        .bind(javafx.beans.binding.Bindings.min(720, body.widthProperty().subtract(48)));
                 body.getChildren().add(pictures);
             }
             body.getChildren().add(ReadingGuide.quiz(question, question.prompt(), question.explanation()));

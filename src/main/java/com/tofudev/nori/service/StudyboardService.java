@@ -13,8 +13,9 @@ public class StudyboardService {
     private final StudentProfileDAO studentProfileDAO = new StudentProfileDAO();
     private final CourseDAO courseDAO = new CourseDAO();
 
-    public StudentProfile getCurrentProfile() throws SQLException{
-        if(!SessionManager.hasRole(UserRole.STUDENT)){
+    // Load the signed-in student’s completed onboarding profile.
+    public StudentProfile getCurrentProfile() throws SQLException {
+        if (!SessionManager.hasRole(UserRole.STUDENT)) {
             throw new IllegalArgumentException("Student authentication is required.");
         }
 
@@ -22,23 +23,24 @@ public class StudyboardService {
 
         StudentProfile currentUserProfile = studentProfileDAO.findByStudentId(currentUserId);
 
-        if(currentUserProfile == null){
+        if (currentUserProfile == null) {
             throw new IllegalArgumentException("Cannot retrieve user's profile.");
         }
 
-        if(!currentUserProfile.isOnboardingCompleted()){
+        if (!currentUserProfile.isOnboardingCompleted()) {
             throw new IllegalStateException("User's onboarding process is not yet completed.");
         }
 
         return currentUserProfile;
     }
 
-    public Course getSelectedCourse(StudentProfile profile) throws SQLException{
+    // Load the course selected in the student profile.
+    public Course getSelectedCourse(StudentProfile profile) throws SQLException {
         long courseId = profile.getSelectedCourseId();
 
         Course currentCourse = courseDAO.findById(courseId);
 
-        if(currentCourse == null){
+        if (currentCourse == null) {
             throw new IllegalArgumentException("Cannot retrieve current course information.");
         }
 

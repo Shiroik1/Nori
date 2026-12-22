@@ -6,14 +6,17 @@ import java.sql.SQLException;
 import java.util.Properties;
 
 public final class DatabaseConnection {
-    private DatabaseConnection() {}
+    // Prevent direct construction of this utility class.
+    private DatabaseConnection() {
+    }
 
+    // Read a nonblank environment setting or use its default.
     private static String setting(String name, String fallback) {
         String value = System.getenv(name);
         return value == null || value.isBlank() ? fallback : value.strip();
     }
 
-    /** Classroom clients can point to a shared host without editing or rebuilding Nori. */
+    // Classroom clients can point to a shared host without editing or rebuilding Nori.
     public static String endpoint() throws SQLException {
         String host = setting("NORI_DB_HOST", "localhost");
         String port = setting("NORI_DB_PORT", "3306");
@@ -24,6 +27,7 @@ public final class DatabaseConnection {
         return host + ":" + port + "/nori";
     }
 
+    // Open a JDBC connection using the configured account and connection timeouts.
     public static Connection getConnection() throws SQLException {
         String password = System.getenv("NORI_DB_PASSWORD");
         if (password == null || password.isBlank())

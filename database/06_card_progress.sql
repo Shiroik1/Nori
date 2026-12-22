@@ -1,4 +1,6 @@
+-- Store student card completion and practice history.
 -- Run once after 05_learning_cards.sql.
+-- Unique completion records for each student and card.
 CREATE TABLE IF NOT EXISTS student_card_progress (
     student_id BIGINT NOT NULL,
     card_id BIGINT NOT NULL,
@@ -8,6 +10,7 @@ CREATE TABLE IF NOT EXISTS student_card_progress (
     FOREIGN KEY (card_id) REFERENCES cards(id)
 );
 
+-- Saved practice answers used for accuracy and revision.
 CREATE TABLE IF NOT EXISTS practice_attempts (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     student_id BIGINT NOT NULL,

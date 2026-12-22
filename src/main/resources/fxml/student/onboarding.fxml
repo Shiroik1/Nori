@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
@@ -15,197 +14,198 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
-
-<BorderPane minWidth="0" minHeight="0" prefHeight="650.0" prefWidth="900.0" styleClass="onboarding-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tofudev.nori.controller.student.OnboardingController">
-   <top>
-      <VBox alignment="CENTER" spacing="16.0" styleClass="onboarding-header" BorderPane.alignment="CENTER">
-         <children>
-            <HBox alignment="CENTER_LEFT">
-               <children>
-                  <Label styleClass="onboarding-logo" text="Nori.">
-                     <font>
-                        <Font name="System Bold" size="24.0" />
-                     </font>
-                  </Label>
-                  <Region HBox.hgrow="ALWAYS" />
-                  <Label fx:id="stepLabel" styleClass="step-label" text="Step 1 of 7" />
-               </children>
-            </HBox>
-            <ProgressBar fx:id="onboardingProgress" maxWidth="1.7976931348623157E308" prefHeight="5.0" progress="0.14" styleClass="onboarding-progress" />
-         </children>
-      </VBox>
-   </top>
-   <center>
-      <StackPane maxWidth="600.0" BorderPane.alignment="CENTER">
-         <children>
-            <StackPane fx:id="cardDeck" maxHeight="-Infinity" maxWidth="520.0" prefHeight="350.0" prefWidth="480.0">
-               <children>
-                  <Region mouseTransparent="true" prefHeight="200.0" prefWidth="200.0" styleClass="deck-card-rear" translateY="16.0">
-                     <StackPane.margin>
-                        <Insets left="24.0" right="24.0" />
-                     </StackPane.margin>
-                  </Region>
-                  <Region mouseTransparent="true" prefHeight="200.0" prefWidth="200.0" styleClass="deck-card-middle" translateY="8.0">
-                     <StackPane.margin>
-                        <Insets left="12.0" right="12.0" />
-                     </StackPane.margin>
-                  </Region>
-                  <StackPane fx:id="questionCards" prefHeight="150.0" prefWidth="200.0">
-                     <children>
-                        <VBox fx:id="experienceCard" maxWidth="1.7976931348623157E308" spacing="14.0" styleClass="question-card">
-                           <padding>
-                              <Insets bottom="28.0" left="28.0" right="28.0" top="28.0" />
-                           </padding>
-                           <children>
-                              <Label maxWidth="1.7976931348623157E308" styleClass="question-heading" text="Have you studied Japanese before?" wrapText="true" />
-                              <Label maxWidth="1.7976931348623157E308" styleClass="question-description" text="Let's find a comfortable starting point for you." wrapText="true" />
-                              <RadioButton fx:id="neverStudiedRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="I've never studied Japanese">
-                                 <toggleGroup>
-                                    <ToggleGroup fx:id="experienceGroup" />
-                                 </toggleGroup>
-                              </RadioButton>
-                              <RadioButton fx:id="studiedLittleRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="I've studied a little " toggleGroup="$experienceGroup" />
-                              <RadioButton fx:id="studiedN5Radio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="I've studied N5 before" toggleGroup="$experienceGroup" />
-                              <RadioButton fx:id="studiedHigherRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="I've studied N4 or higher " toggleGroup="$experienceGroup" />
-                           </children>
-                        </VBox>
-                        <VBox fx:id="kanaCard" maxWidth="1.7976931348623157E308" spacing="14.0" styleClass="question-card" visible="false">
-                           <padding>
-                              <Insets bottom="28.0" left="28.0" right="28.0" top="28.0" />
-                           </padding>
-                           <children>
-                              <Label maxWidth="1.7976931348623157E308" styleClass="question-heading" text="Which Japanese writing systems can you read? " wrapText="true" />
-                              <RadioButton fx:id="kanaNoneRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Neither">
-                                 <toggleGroup>
-                                    <ToggleGroup fx:id="kanaGroup" />
-                                 </toggleGroup>
-                              </RadioButton>
-                              <RadioButton fx:id="hiraganaRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Hiragana - あいうえお" toggleGroup="$kanaGroup" />
-                              <RadioButton fx:id="katakanaRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Katakana - アイウエオ" toggleGroup="$kanaGroup" />
-                              <RadioButton fx:id="bothKanaRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Both Hiragana and Katakana" toggleGroup="$kanaGroup" />
-                           </children>
-                        </VBox>
-                        <VBox fx:id="learningGoalCard" maxWidth="1.7976931348623157E308" spacing="14.0" styleClass="question-card" visible="false">
-                           <padding>
-                              <Insets bottom="28.0" left="28.0" right="28.0" top="28.0" />
-                           </padding>
-                           <children>
-                              <Label maxWidth="1.7976931348623157E308" styleClass="question-heading" text="What's your reason for learning Japanese?" wrapText="true" />
-                              <RadioButton fx:id="personalInterestRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Personal Interest and Japanese Culture">
-                                 <toggleGroup>
-                                    <ToggleGroup fx:id="learningGoalGroup" />
-                                 </toggleGroup>
-                              </RadioButton>
-                              <RadioButton fx:id="jlptRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Pass the JLPT exam" toggleGroup="$learningGoalGroup" />
-                              <RadioButton fx:id="studyRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Study in Japan" toggleGroup="$learningGoalGroup" />
-                              <RadioButton fx:id="workRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Work in Japan" toggleGroup="$learningGoalGroup" />
-                              <RadioButton fx:id="communicationRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Everyday communication" toggleGroup="$learningGoalGroup" />
-                           </children>
-                        </VBox>
-                        <VBox fx:id="studyHabitCard" maxWidth="1.7976931348623157E308" spacing="14.0" styleClass="question-card" visible="false">
-                           <padding>
-                              <Insets bottom="28.0" left="28.0" right="28.0" top="28.0" />
-                           </padding>
-                           <children>
-                              <Label maxWidth="1.7976931348623157E308" styleClass="question-heading" text="How much time can you spend learning each day?" wrapText="true" />
-                              <RadioButton fx:id="min15Radio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="15 minutes - A little everyday">
-                                 <toggleGroup>
-                                    <ToggleGroup fx:id="studyHabitGroup" />
-                                 </toggleGroup>
-                              </RadioButton>
-                              <RadioButton fx:id="min30Radio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="30 minutes - A regular routine" toggleGroup="$studyHabitGroup" />
-                              <RadioButton fx:id="min45Radio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="45 minutes - A steady progress" toggleGroup="$studyHabitGroup" />
-                              <RadioButton fx:id="min60Radio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="1 hour - Focused learning" toggleGroup="$studyHabitGroup" />
-                              <RadioButton fx:id="min90Radio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="1.5 hours - Dedicated study" toggleGroup="$studyHabitGroup" />
-                              <RadioButton fx:id="min120Radio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="2 hours - Intensive study" toggleGroup="$studyHabitGroup" />
-                           </children>
-                        </VBox>
-                        <VBox fx:id="examTargetCard" maxWidth="1.7976931348623157E308" spacing="14.0" styleClass="question-card" visible="false">
-                           <children>
-                              <Label maxWidth="1.7976931348623157E308" styleClass="question-heading" text="Are your preparing for JLPT?" wrapText="true" />
-                              <RadioButton fx:id="examYesRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Yes, I'm preparing for JLPT.">
-                                 <toggleGroup>
-                                    <ToggleGroup fx:id="examTargetGroup" />
-                                 </toggleGroup>
-                              </RadioButton>
-                              <RadioButton fx:id="examNoRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Not right now, I'm learning at my own pace." toggleGroup="$examTargetGroup" />
-                           </children>
-                           <padding>
-                              <Insets bottom="28.0" left="28.0" right="28.0" top="28.0" />
-                           </padding>
-                        </VBox>
-                        <VBox fx:id="examDetailCard" maxWidth="1.7976931348623157E308" spacing="14.0" styleClass="question-card" visible="false">
-                           <padding>
-                              <Insets bottom="28.0" left="28.0" right="28.0" top="28.0" />
-                           </padding>
-                           <children>
-                              <Label maxWidth="1.7976931348623157E308" styleClass="question-heading" text="Let's prepare for your next exam." wrapText="true" />
-                              <VBox>
-                                 <children>
-                                    <Label maxWidth="1.7976931348623157E308" styleClass="field-label" text="Which JLPT level are you aiming for?" wrapText="true" />
-                                    <ComboBox fx:id="examLevelBox" maxWidth="1.7976931348623157E308" promptText="Select JLPT level" styleClass="onboarding-input" visibleRowCount="5" />
-                                 </children>
-                              </VBox>
-                              <VBox>
-                                 <children>
-                                    <Label maxWidth="1.7976931348623157E308" styleClass="field-label" text="When is your exam?" wrapText="true" />
-                                    <DatePicker fx:id="examDatePicker" maxWidth="1.7976931348623157E308" promptText="Select exam date" styleClass="onboarding-input" />
-                                 </children>
-                              </VBox>
-                              <VBox>
-                                 <children>
-                                    <Label styleClass="field-label" text="How much time would you like to reserve for revision?" />
-                                    <Spinner fx:id="revisionWeeksSpinner" maxWidth="1.7976931348623157E308" styleClass="onboarding-input" />
-                                 </children>
-                              </VBox>
-                           </children>
-                        </VBox>
-                        <VBox fx:id="recommendationCard" maxWidth="1.7976931348623157E308" styleClass="question-card" visible="false">
-                           <children>
-                              <Label maxWidth="1.7976931348623157E308" styleClass="question-heading" text="Your study plan is ready!" wrapText="true" />
-                              <VBox styleClass="recommendation-panel">
-                                 <children>
-                                    <Label maxWidth="1.7976931348623157E308" text="Recommended course" wrapText="true" />
-                                    <Label fx:id="recommendedCourseLabel" maxWidth="1.7976931348623157E308" styleClass="course-heading" text="Japanese Fundamentals" wrapText="true" />
-                                    <Label fx:id="recommendationReasonLabel" maxWidth="1.7976931348623157E308" styleClass="question-description" text="Start by becoming comfortable with hiragana, katakana and basic Japanese sounds before moving on to N5 vocabulary and grammar." wrapText="true" />
-                                 </children>
-                              </VBox>
-                              <VBox>
-                                 <children>
-                                    <Label maxWidth="1.7976931348623157E308" text="Choose your starting course" wrapText="true" />
-                                    <ComboBox fx:id="courseSelectionBox" maxWidth="1.7976931348623157E308" styleClass="onboarding-input" />
-                                 </children>
-                              </VBox>
-                              <VBox>
-                                 <children>
-                                    <Label fx:id="recommendationGoalLabel" maxWidth="1.7976931348623157E308" styleClass="question-description" text="Set your daily study goal" wrapText="true" />
-                                    <Spinner fx:id="dailyGoalSpinner" maxWidth="1.7976931348623157E308" styleClass="onboarding-input" />
-                                 </children>
-                              </VBox>
-                           </children></VBox>
-                     </children>
-                  </StackPane>
-               </children>
-            </StackPane>
-         </children>
-      </StackPane>
-   </center>
-   <bottom>
-      <VBox alignment="CENTER" maxWidth="600.0" spacing="8.0" styleClass="onboarding-footer" BorderPane.alignment="CENTER">
-         <children>
-            <Label fx:id="errorLabel" styleClass="error-label" text="ErrorLabel" wrapText="true" />
-            <HBox alignment="CENTER_LEFT" spacing="12.0">
-               <children>
-                  <Button fx:id="backButton" mnemonicParsing="false" onAction="#handleBack" styleClass="secondary-button" text="Back" />
-                  <Region HBox.hgrow="ALWAYS" />
-                  <Region HBox.hgrow="ALWAYS" />
-                  <Button fx:id="continueButton" mnemonicParsing="false" onAction="#handleContinue" styleClass="primary-button" text="Continue" />
-               </children>
-            </HBox>
-         </children>
-      </VBox>
-   </bottom>
-   <padding>
-      <Insets bottom="28.0" left="28.0" right="28.0" top="28.0" />
-   </padding>
+<!-- Questionnaire cards used to save progress and recommend a course. -->
+<BorderPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" minWidth="0" minHeight="0" prefHeight="650.0" prefWidth="900.0" styleClass="onboarding-root" fx:controller="com.tofudev.nori.controller.student.OnboardingController">
+    <top>
+        <VBox alignment="CENTER" spacing="16.0" styleClass="onboarding-header" BorderPane.alignment="CENTER">
+            <children>
+                <HBox alignment="CENTER_LEFT">
+                    <children>
+                        <Label styleClass="onboarding-logo" text="Nori.">
+                            <font>
+                                <Font name="System Bold" size="24.0"/>
+                            </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="stepLabel" styleClass="step-label" text="Step 1 of 7"/>
+                    </children>
+                </HBox>
+                <ProgressBar fx:id="onboardingProgress" maxWidth="1.7976931348623157E308" prefHeight="5.0" progress="0.14" styleClass="onboarding-progress"/>
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <StackPane maxWidth="600.0" BorderPane.alignment="CENTER">
+            <children>
+                <StackPane fx:id="cardDeck" maxHeight="-Infinity" maxWidth="520.0" prefHeight="350.0" prefWidth="480.0">
+                    <children>
+                        <Region mouseTransparent="true" prefHeight="200.0" prefWidth="200.0" styleClass="deck-card-rear" translateY="16.0">
+                            <StackPane.margin>
+                                <Insets left="24.0" right="24.0"/>
+                            </StackPane.margin>
+                        </Region>
+                        <Region mouseTransparent="true" prefHeight="200.0" prefWidth="200.0" styleClass="deck-card-middle" translateY="8.0">
+                            <StackPane.margin>
+                                <Insets left="12.0" right="12.0"/>
+                            </StackPane.margin>
+                        </Region>
+                        <StackPane fx:id="questionCards" prefHeight="150.0" prefWidth="200.0">
+                            <children>
+                                <VBox fx:id="experienceCard" maxWidth="1.7976931348623157E308" spacing="14.0" styleClass="question-card">
+                                    <padding>
+                                        <Insets bottom="28.0" left="28.0" right="28.0" top="28.0"/>
+                                    </padding>
+                                    <children>
+                                        <Label maxWidth="1.7976931348623157E308" styleClass="question-heading" text="Have you studied Japanese before?" wrapText="true"/>
+                                        <Label maxWidth="1.7976931348623157E308" styleClass="question-description" text="Let's find a comfortable starting point for you." wrapText="true"/>
+                                        <RadioButton fx:id="neverStudiedRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="I've never studied Japanese">
+                                            <toggleGroup>
+                                                <ToggleGroup fx:id="experienceGroup"/>
+                                            </toggleGroup>
+                                        </RadioButton>
+                                        <RadioButton fx:id="studiedLittleRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="I've studied a little " toggleGroup="$experienceGroup"/>
+                                        <RadioButton fx:id="studiedN5Radio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="I've studied N5 before" toggleGroup="$experienceGroup"/>
+                                        <RadioButton fx:id="studiedHigherRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="I've studied N4 or higher " toggleGroup="$experienceGroup"/>
+                                    </children>
+                                </VBox>
+                                <VBox fx:id="kanaCard" maxWidth="1.7976931348623157E308" spacing="14.0" styleClass="question-card" visible="false">
+                                    <padding>
+                                        <Insets bottom="28.0" left="28.0" right="28.0" top="28.0"/>
+                                    </padding>
+                                    <children>
+                                        <Label maxWidth="1.7976931348623157E308" styleClass="question-heading" text="Which Japanese writing systems can you read? " wrapText="true"/>
+                                        <RadioButton fx:id="kanaNoneRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Neither">
+                                            <toggleGroup>
+                                                <ToggleGroup fx:id="kanaGroup"/>
+                                            </toggleGroup>
+                                        </RadioButton>
+                                        <RadioButton fx:id="hiraganaRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Hiragana - あいうえお" toggleGroup="$kanaGroup"/>
+                                        <RadioButton fx:id="katakanaRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Katakana - アイウエオ" toggleGroup="$kanaGroup"/>
+                                        <RadioButton fx:id="bothKanaRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Both Hiragana and Katakana" toggleGroup="$kanaGroup"/>
+                                    </children>
+                                </VBox>
+                                <VBox fx:id="learningGoalCard" maxWidth="1.7976931348623157E308" spacing="14.0" styleClass="question-card" visible="false">
+                                    <padding>
+                                        <Insets bottom="28.0" left="28.0" right="28.0" top="28.0"/>
+                                    </padding>
+                                    <children>
+                                        <Label maxWidth="1.7976931348623157E308" styleClass="question-heading" text="What's your reason for learning Japanese?" wrapText="true"/>
+                                        <RadioButton fx:id="personalInterestRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Personal Interest and Japanese Culture">
+                                            <toggleGroup>
+                                                <ToggleGroup fx:id="learningGoalGroup"/>
+                                            </toggleGroup>
+                                        </RadioButton>
+                                        <RadioButton fx:id="jlptRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Pass the JLPT exam" toggleGroup="$learningGoalGroup"/>
+                                        <RadioButton fx:id="studyRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Study in Japan" toggleGroup="$learningGoalGroup"/>
+                                        <RadioButton fx:id="workRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Work in Japan" toggleGroup="$learningGoalGroup"/>
+                                        <RadioButton fx:id="communicationRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Everyday communication" toggleGroup="$learningGoalGroup"/>
+                                    </children>
+                                </VBox>
+                                <VBox fx:id="studyHabitCard" maxWidth="1.7976931348623157E308" spacing="14.0" styleClass="question-card" visible="false">
+                                    <padding>
+                                        <Insets bottom="28.0" left="28.0" right="28.0" top="28.0"/>
+                                    </padding>
+                                    <children>
+                                        <Label maxWidth="1.7976931348623157E308" styleClass="question-heading" text="How much time can you spend learning each day?" wrapText="true"/>
+                                        <RadioButton fx:id="min15Radio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="15 minutes - A little everyday">
+                                            <toggleGroup>
+                                                <ToggleGroup fx:id="studyHabitGroup"/>
+                                            </toggleGroup>
+                                        </RadioButton>
+                                        <RadioButton fx:id="min30Radio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="30 minutes - A regular routine" toggleGroup="$studyHabitGroup"/>
+                                        <RadioButton fx:id="min45Radio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="45 minutes - A steady progress" toggleGroup="$studyHabitGroup"/>
+                                        <RadioButton fx:id="min60Radio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="1 hour - Focused learning" toggleGroup="$studyHabitGroup"/>
+                                        <RadioButton fx:id="min90Radio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="1.5 hours - Dedicated study" toggleGroup="$studyHabitGroup"/>
+                                        <RadioButton fx:id="min120Radio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="2 hours - Intensive study" toggleGroup="$studyHabitGroup"/>
+                                    </children>
+                                </VBox>
+                                <VBox fx:id="examTargetCard" maxWidth="1.7976931348623157E308" spacing="14.0" styleClass="question-card" visible="false">
+                                    <children>
+                                        <Label maxWidth="1.7976931348623157E308" styleClass="question-heading" text="Are your preparing for JLPT?" wrapText="true"/>
+                                        <RadioButton fx:id="examYesRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Yes, I'm preparing for JLPT.">
+                                            <toggleGroup>
+                                                <ToggleGroup fx:id="examTargetGroup"/>
+                                            </toggleGroup>
+                                        </RadioButton>
+                                        <RadioButton fx:id="examNoRadio" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="question-option" text="Not right now, I'm learning at my own pace." toggleGroup="$examTargetGroup"/>
+                                    </children>
+                                    <padding>
+                                        <Insets bottom="28.0" left="28.0" right="28.0" top="28.0"/>
+                                    </padding>
+                                </VBox>
+                                <VBox fx:id="examDetailCard" maxWidth="1.7976931348623157E308" spacing="14.0" styleClass="question-card" visible="false">
+                                    <padding>
+                                        <Insets bottom="28.0" left="28.0" right="28.0" top="28.0"/>
+                                    </padding>
+                                    <children>
+                                        <Label maxWidth="1.7976931348623157E308" styleClass="question-heading" text="Let's prepare for your next exam." wrapText="true"/>
+                                        <VBox>
+                                            <children>
+                                                <Label maxWidth="1.7976931348623157E308" styleClass="field-label" text="Which JLPT level are you aiming for?" wrapText="true"/>
+                                                <ComboBox fx:id="examLevelBox" maxWidth="1.7976931348623157E308" promptText="Select JLPT level" styleClass="onboarding-input" visibleRowCount="5"/>
+                                            </children>
+                                        </VBox>
+                                        <VBox>
+                                            <children>
+                                                <Label maxWidth="1.7976931348623157E308" styleClass="field-label" text="When is your exam?" wrapText="true"/>
+                                                <DatePicker fx:id="examDatePicker" maxWidth="1.7976931348623157E308" promptText="Select exam date" styleClass="onboarding-input"/>
+                                            </children>
+                                        </VBox>
+                                        <VBox>
+                                            <children>
+                                                <Label styleClass="field-label" text="How much time would you like to reserve for revision?"/>
+                                                <Spinner fx:id="revisionWeeksSpinner" maxWidth="1.7976931348623157E308" styleClass="onboarding-input"/>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </VBox>
+                                <VBox fx:id="recommendationCard" maxWidth="1.7976931348623157E308" styleClass="question-card" visible="false">
+                                    <children>
+                                        <Label maxWidth="1.7976931348623157E308" styleClass="question-heading" text="Your study plan is ready!" wrapText="true"/>
+                                        <VBox styleClass="recommendation-panel">
+                                            <children>
+                                                <Label maxWidth="1.7976931348623157E308" text="Recommended course" wrapText="true"/>
+                                                <Label fx:id="recommendedCourseLabel" maxWidth="1.7976931348623157E308" styleClass="course-heading" text="Japanese Fundamentals" wrapText="true"/>
+                                                <Label fx:id="recommendationReasonLabel" maxWidth="1.7976931348623157E308" styleClass="question-description" text="Start by becoming comfortable with hiragana, katakana and basic Japanese sounds before moving on to N5 vocabulary and grammar." wrapText="true"/>
+                                            </children>
+                                        </VBox>
+                                        <VBox>
+                                            <children>
+                                                <Label maxWidth="1.7976931348623157E308" text="Choose your starting course" wrapText="true"/>
+                                                <ComboBox fx:id="courseSelectionBox" maxWidth="1.7976931348623157E308" styleClass="onboarding-input"/>
+                                            </children>
+                                        </VBox>
+                                        <VBox>
+                                            <children>
+                                                <Label fx:id="recommendationGoalLabel" maxWidth="1.7976931348623157E308" styleClass="question-description" text="Set your daily study goal" wrapText="true"/>
+                                                <Spinner fx:id="dailyGoalSpinner" maxWidth="1.7976931348623157E308" styleClass="onboarding-input"/>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </StackPane>
+                    </children>
+                </StackPane>
+            </children>
+        </StackPane>
+    </center>
+    <bottom>
+        <VBox alignment="CENTER" maxWidth="600.0" spacing="8.0" styleClass="onboarding-footer" BorderPane.alignment="CENTER">
+            <children>
+                <Label fx:id="errorLabel" styleClass="error-label" text="ErrorLabel" wrapText="true"/>
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <children>
+                        <Button fx:id="backButton" mnemonicParsing="false" onAction="#handleBack" styleClass="secondary-button" text="Back"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="continueButton" mnemonicParsing="false" onAction="#handleContinue" styleClass="primary-button" text="Continue"/>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </bottom>
+    <padding>
+        <Insets bottom="28.0" left="28.0" right="28.0" top="28.0"/>
+    </padding>
 </BorderPane>

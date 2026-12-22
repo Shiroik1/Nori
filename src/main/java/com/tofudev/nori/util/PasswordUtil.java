@@ -18,86 +18,67 @@ public class PasswordUtil {
 
     private static final SecureRandom RANDOM = new SecureRandom();
 
-    private PasswordUtil(){
+    // Prevent direct construction of this utility class.
+    private PasswordUtil() {
 
     }
 
-    //Generating a random salt
-    private static byte[] generateSalt(){
+    // Generate a unique random salt for the password hash.
+    private static byte[] generateSalt() {
         byte[] salt = new byte[SALT_LENGTH];
         RANDOM.nextBytes(salt);
         return salt;
     }
 
-    //Generating a hash using a password and salt
-    private static byte[] generateHash(
-            String password,
-            byte[] salt,
-            int iterations
-    ){
+    // Derive a password hash using PBKDF2 and the supplied salt.
+    private static byte[] generateHash(String password, byte[] salt, int iterations) {
         char[] passwordChars = password.toCharArray();
 
-        PBEKeySpec spec = new PBEKeySpec(
-                passwordChars,
-                salt,
-                iterations,
-                KEY_LENGTH
-        );
+        PBEKeySpec spec = new PBEKeySpec(passwordChars, salt, iterations, KEY_LENGTH);
 
-        try{
+        try {
             SecretKeyFactory factory = SecretKeyFactory.getInstance(ALGORITHM);
             return factory.generateSecret(spec).getEncoded();
-        }
-        catch (GeneralSecurityException e){
+        } catch (GeneralSecurityException e) {
             throw new IllegalStateException("Password hashing failed.", e);
-        }
-        finally {
+        } finally {
+            // Clear temporary password buffers after deriving the key.
             spec.clearPassword();
-            Arrays.fill(passwordChars,'\0');
+            Arrays.fill(passwordChars, '\0');
         }
     }
 
-    //Used during registration
-    public static String hashPassword(String password){
-        if(password == null || password.isBlank()){
+    // Encode the salt, iteration count and hash for account storage.
+    public static String hashPassword(String password) {
+        if (password == null || password.isBlank()) {
             throw new IllegalArgumentException("Password must not be empty.");
         }
 
         byte[] salt = generateSalt();
-        byte[] hash = generateHash(
-                password,
-                salt,
-                ITERATIONS
-        );
+        byte[] hash = generateHash(password, salt, ITERATIONS);
 
         String encodedSalt = Base64.getEncoder().encodeToString(salt);
         String encodedHash = Base64.getEncoder().encodeToString(hash);
 
-        return FORMAT + "$"
-                + ITERATIONS + "$"
-                + encodedSalt + "$"
-                + encodedHash;
+        return FORMAT + "$" + ITERATIONS + "$" + encodedSalt + "$" + encodedHash;
     }
 
-    //Used during login
-    public static boolean verifyPassword(
-            String password,
-            String storedHash
-    ){
-        if(password == null || password.isBlank() || storedHash == null || storedHash.length() > 255){
+    // Verify the entered password against the stored hash and salt.
+    public static boolean verifyPassword(String password, String storedHash) {
+        if (password == null || password.isBlank() || storedHash == null || storedHash.length() > 255) {
             return false;
         }
 
-        try{
+        try {
             String[] parts = storedHash.split("\\$", -1);
 
-            if(parts.length != 4 || !FORMAT.equals(parts[0])){
+            if (parts.length != 4 || !FORMAT.equals(parts[0])) {
                 return false;
             }
 
             int iterations = Integer.parseInt(parts[1]);
 
-            if(iterations < 600_00 || iterations > 2_000_000){
+            if (iterations < 600_00 || iterations > 2_000_000) {
                 return false;
             }
 
@@ -105,25 +86,15 @@ public class PasswordUtil {
 
             byte[] originalHash = Base64.getDecoder().decode(parts[3]);
 
-            if(salt.length != SALT_LENGTH || originalHash.length != KEY_LENGTH / 8){
+            if (salt.length != SALT_LENGTH || originalHash.length != KEY_LENGTH / 8) {
                 return false;
             }
 
-            byte[] calculatedHash = generateHash(
-                    password,
-                    salt,
-                    iterations
-            );
+            byte[] calculatedHash = generateHash(password, salt, iterations);
 
-            return MessageDigest.isEqual(
-                    originalHash,
-                    calculatedHash
-            );
-        }
-        catch (IllegalArgumentException e){
+            return MessageDigest.isEqual(originalHash, calculatedHash);
+        } catch (IllegalArgumentException e) {
             return false;
         }
     }
 }
-
-

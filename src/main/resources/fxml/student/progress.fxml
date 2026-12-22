@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.tofudev.nori.controller.student.ProgressController">
+<!-- Course progress, study activity and calendar summaries. -->
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fitToWidth="true" fx:controller="com.tofudev.nori.controller.student.ProgressController">
     <content>
         <VBox spacing="16" styleClass="studyboard-root">
             <VBox styleClass="studyboard-card" spacing="8">
@@ -66,10 +66,14 @@
                 <VBox fx:id="categoryRows" spacing="12"/>
             </VBox>
             <TitledPane text="Lessons and assessments" expanded="true">
-                <content><VBox fx:id="lessonRows" spacing="8"/></content>
+                <content>
+                    <VBox fx:id="lessonRows" spacing="8"/>
+                </content>
             </TitledPane>
             <TitledPane text="Recent activity (latest 30)" expanded="false">
-                <content><VBox fx:id="activityRows" spacing="8"/></content>
+                <content>
+                    <VBox fx:id="activityRows" spacing="8"/>
+                </content>
             </TitledPane>
         </VBox>
     </content>

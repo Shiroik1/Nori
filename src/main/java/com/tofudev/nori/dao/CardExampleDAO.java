@@ -7,10 +7,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CardExampleDAO {
+    // Load card example records matching the supplied card ID.
     public List<CardExample> findByCardId(long cardId) throws SQLException {
         List<CardExample> examples = new ArrayList<>();
         try (var db = DatabaseConnection.getConnection();
-             var stmt = db.prepareStatement("SELECT * FROM card_examples WHERE card_id=? ORDER BY sort_order")) {
+                var stmt = db.prepareStatement("SELECT * FROM card_examples WHERE card_id=? ORDER BY sort_order")) {
             stmt.setLong(1, cardId);
             try (var rs = stmt.executeQuery()) {
                 while (rs.next()) {

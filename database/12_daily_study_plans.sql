@@ -1,5 +1,7 @@
+-- Persist daily study plans and their assigned tasks.
 USE nori;
 -- Safe to rerun after 11_lesson_assessments.sql.
+-- One saved daily plan per student, course and date.
 CREATE TABLE IF NOT EXISTS daily_study_plans (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     student_id BIGINT NOT NULL,
@@ -12,6 +14,7 @@ CREATE TABLE IF NOT EXISTS daily_study_plans (
     CHECK(goal_minutes > 0)
 );
 
+-- Ordered learning, practice and assessment tasks for a daily plan.
 CREATE TABLE IF NOT EXISTS daily_study_tasks (
     plan_id BIGINT NOT NULL,
     position_no INT NOT NULL,

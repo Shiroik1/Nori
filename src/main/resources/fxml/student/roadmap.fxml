@@ -2,9 +2,8 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.VBox?>
-
-<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.tofudev.nori.controller.student.RoadmapController">
+<!-- The controller builds course and lesson sections inside the curriculum list. -->
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fitToWidth="true" fx:controller="com.tofudev.nori.controller.student.RoadmapController">
     <content>
         <VBox spacing="18" styleClass="studyboard-root">
             <Label fx:id="errorLabel" wrapText="true" styleClass="error-label"/>

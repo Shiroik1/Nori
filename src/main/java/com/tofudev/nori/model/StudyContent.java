@@ -1,5 +1,8 @@
 package com.tofudev.nori.model;
 
 public interface StudyContent {
-    default String audioPath() { return null; }
+    // Return the recording path for this content when available.
+    default String audioPath() {
+        return null;
+    }
 }

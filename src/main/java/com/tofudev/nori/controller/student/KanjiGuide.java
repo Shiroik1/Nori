@@ -9,16 +9,22 @@ import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
 final class KanjiGuide {
-    private KanjiGuide() {}
+    // Prevent direct construction of this utility class.
+    private KanjiGuide() {
+    }
 
+    // Build an expandable guide for the requested chapter.
     static TitledPane pane(int lesson) {
         var entries = N5Kanji.lesson(lesson);
         var pane = new TitledPane("Kanji  ·  " + entries.size() + " characters", null);
         pane.setExpanded(false);
         pane.setAnimated(false);
         pane.expandedProperty().addListener((obs, before, open) -> {
-            if (!open || pane.getContent() != null) return;
-            var guide = text("Kun’yomi is the native Japanese reading, shown in hiragana. On’yomi is the Chinese-derived reading, shown in katakana. Compounds often use on’yomi, but learn the whole word to be sure. A dot separates the kana ending, as in 食べる (た.べる). A dash means no common reading is listed here.", "muted-text");
+            if (!open || pane.getContent() != null)
+                return;
+            var guide = text(
+                    "Kun’yomi is the native Japanese reading, shown in hiragana. On’yomi is the Chinese-derived reading, shown in katakana. Compounds often use on’yomi, but learn the whole word to be sure. A dot separates the kana ending, as in 食べる (た.べる). A dash means no common reading is listed here.",
+                    "muted-text");
             var buttons = new FlowPane(8, 8);
             var body = new VBox(8);
             var decks = new DeckPicker();
@@ -40,6 +46,7 @@ final class KanjiGuide {
         return pane;
     }
 
+    // Construct or normalize text for display or validation.
     private static Label text(String value, String style) {
         var label = new Label(value);
         label.setWrapText(true);
@@ -47,6 +54,7 @@ final class KanjiGuide {
         return label;
     }
 
+    // Display the supplied item or view.
     private static void show(Entry entry, VBox body, DeckPicker decks) {
         var base = entry.words().getFirst();
         var header = new HBox(20, text(entry.character(), "kana-character"),
@@ -58,7 +66,8 @@ final class KanjiGuide {
         body.getChildren().setAll(header, decks.picker("Save kanji", kanji), text("Base word", "learning-heading"));
         int index = 0;
         for (var word : entry.words()) {
-            if (index++ == 1) body.getChildren().add(text("Connected words", "learning-heading"));
+            if (index++ == 1)
+                body.getChildren().add(text("Connected words", "learning-heading"));
             var description = new VBox(4, RubyText.word(word.word(), word.reading(), "learning-heading"),
                     text(word.meaning(), "muted-text"));
             description.setMinWidth(0);

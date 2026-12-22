@@ -6,15 +6,19 @@ import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 
 final class ReadingGuide {
-    private ReadingGuide() {}
+    // Prevent direct construction of this utility class.
+    private ReadingGuide() {
+    }
 
+    // Build an expandable guide for the requested chapter.
     static TitledPane pane(int number) {
         var readings = N5Reading.lesson(number);
         var pane = new TitledPane("Reading  ·  " + readings.size() + " passages", null);
         pane.setExpanded(false);
         pane.setAnimated(false);
         pane.expandedProperty().addListener((obs, old, open) -> {
-            if (!open || pane.getContent() != null) return;
+            if (!open || pane.getContent() != null)
+                return;
             var list = new VBox(8);
             int index = 0;
             for (var reading : readings) {
@@ -22,7 +26,8 @@ final class ReadingGuide {
                 item.setExpanded(false);
                 item.setAnimated(false);
                 item.expandedProperty().addListener((o, wasOpen, expanded) -> {
-                    if (expanded && item.getContent() == null) item.setContent(content(reading));
+                    if (expanded && item.getContent() == null)
+                        item.setContent(content(reading));
                 });
                 list.getChildren().add(item);
             }
@@ -31,6 +36,7 @@ final class ReadingGuide {
         return pane;
     }
 
+    // Construct or normalize text for display or validation.
     static Label text(String value, String style) {
         var label = new Label(value);
         label.setWrapText(true);
@@ -40,22 +46,25 @@ final class ReadingGuide {
         return label;
     }
 
+    // Create or reveal optional study support.
     static TitledPane reveal(String title, String value) {
         var pane = new TitledPane(title, text(value, "learning-passage"));
         pane.setExpanded(false);
         return pane;
     }
 
+    // Build the study content and its interactive question.
     private static VBox content(N5Reading.Reading reading) {
         var passage = RubyText.passage(reading.passage(), "learning-passage");
         var question = reading.question();
         var quiz = quiz(question, question.prompt(), question.explanation());
-        var body = new VBox(12, passage, reveal("Reading help", reading.support().replace("、", "\n")),
-                quiz, reveal("English translation", reading.translation()));
+        var body = new VBox(12, passage, reveal("Reading help", reading.support().replace("、", "\n")), quiz,
+                reveal("English translation", reading.translation()));
         body.getStyleClass().add("studyboard-card");
         return body;
     }
 
+    // Build an interactive question with choices and answer feedback.
     static VBox quiz(LessonImport.Question question, String title, String explanation) {
         var quiz = new VBox(10, text(title, "learning-heading"));
         quiz.getStyleClass().addAll("studyboard-card", "mint-panel");
@@ -74,8 +83,7 @@ final class ReadingGuide {
         choices.selectedToggleProperty().addListener((o, previous, selected) -> feedback.setText(""));
         check.setOnAction(event -> {
             int selected = choices.getToggles().indexOf(choices.getSelectedToggle()) + 1;
-            feedback.setText(selected == question.key() ? "Correct. " + explanation
-                    : "Try again. " + explanation);
+            feedback.setText(selected == question.key() ? "Correct. " + explanation : "Try again. " + explanation);
         });
         quiz.getChildren().addAll(check, feedback);
         return quiz;

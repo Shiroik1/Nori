@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<VBox spacing="16" styleClass="studyboard-root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.tofudev.nori.controller.student.LibraryController">
+<!-- Search and browse previously studied cards. -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" spacing="16" styleClass="studyboard-root" fx:controller="com.tofudev.nori.controller.student.LibraryController">
     <HBox alignment="CENTER_LEFT" spacing="12">
         <Label text="Previously studied cards" styleClass="course-title" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
         <Button text="Open Roadmap" onAction="#handleRoadmap" styleClass="secondary-button"/>

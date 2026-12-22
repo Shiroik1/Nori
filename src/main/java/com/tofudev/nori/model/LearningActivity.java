@@ -10,7 +10,9 @@ public class LearningActivity {
     private final int sortOrder;
     private final boolean required;
 
-    public LearningActivity(long id, long sectionId, String activityType, String title, String description, int estimatedMinutes, int sortOrder, boolean required) {
+    // Initialize learning activity with the supplied values.
+    public LearningActivity(long id, long sectionId, String activityType, String title, String description,
+            int estimatedMinutes, int sortOrder, boolean required) {
         this.id = id;
         this.sectionId = sectionId;
         this.activityType = activityType;
@@ -21,38 +23,47 @@ public class LearningActivity {
         this.required = required;
     }
 
+    // Return the id.
     public long getId() {
         return id;
     }
 
+    // Return the section ID.
     public long getSectionId() {
         return sectionId;
     }
 
+    // Return the activity type.
     public String getActivityType() {
         return activityType;
     }
 
+    // Return the title.
     public String getTitle() {
         return title;
     }
 
+    // Return the description.
     public String getDescription() {
         return description;
     }
 
+    // Return the estimated minutes.
     public int getEstimatedMinutes() {
         return estimatedMinutes;
     }
 
+    // Return the sort order.
     public int getSortOrder() {
         return sortOrder;
     }
 
+    // Check whether required is true.
     public boolean isRequired() {
         return required;
     }
 
+    // Return the short display label used by JavaFX controls.
     @Override
     public String toString() {
         return title;

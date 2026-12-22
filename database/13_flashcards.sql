@@ -1,5 +1,7 @@
+-- Store personal flashcards and review history.
 USE nori;
 -- Run after script 12. Existing daily assignments remain unchanged.
+-- Student-owned cards and their review scheduling state.
 CREATE TABLE IF NOT EXISTS flashcards (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     student_id BIGINT NOT NULL,
@@ -16,6 +18,7 @@ CREATE TABLE IF NOT EXISTS flashcards (
     CHECK (interval_days BETWEEN 0 AND 180),
     CHECK (last_rating IN ('AGAIN','HARD','GOOD','EASY'))
 );
+-- Recorded ratings and review history.
 CREATE TABLE IF NOT EXISTS flashcard_reviews (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     flashcard_id BIGINT NOT NULL,
@@ -25,6 +28,7 @@ CREATE TABLE IF NOT EXISTS flashcard_reviews (
     FOREIGN KEY (flashcard_id) REFERENCES flashcards(id),
     CHECK (rating IN ('AGAIN','HARD','GOOD','EASY'))
 );
+-- Flashcard reviews assigned to a saved daily plan.
 CREATE TABLE IF NOT EXISTS daily_flashcard_tasks (
     plan_id BIGINT NOT NULL,
     position_no INT NOT NULL,

@@ -14,6 +14,7 @@
         <junit.version>5.12.1</junit.version>
     </properties>
 
+    <!-- JavaFX controls, FXML loading, media playback and the MySQL JDBC driver. -->
     <dependencies>
         <dependency>
             <groupId>org.openjfx</groupId>
@@ -40,6 +41,7 @@
 
     <build>
         <plugins>
+            <!-- Compile against the Java version used by the application. -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>

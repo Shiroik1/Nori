@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Hyperlink?>
@@ -9,49 +8,49 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.text.Font?>
-
-<StackPane prefHeight="650" prefWidth="900" styleClass="auth-background" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tofudev.nori.controller.auth.LoginController">
-   <VBox styleClass="auth-card" alignment="CENTER" maxWidth="408" maxHeight="-Infinity" spacing="10">
-   <padding>
-      <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
-   </padding>
-   <children>
-      <VBox alignment="CENTER" prefWidth="100.0">
-         <children>
-            <Label styleClass="wordmark" text="nori.">
-               <font>
-                  <Font name="System Bold" size="32.0" />
-               </font>
-            </Label>
-            <Label fx:id="headingLabel" text="Sign in">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Label>
-         </children>
-      </VBox>
-      <VBox spacing="5" maxWidth="320.0" prefWidth="100.0">
-         <children>
-            <Label text="Username" />
-            <TextField fx:id="usernameField" promptText="Enter your username" />
-         </children>
-      </VBox>
-      <VBox spacing="5" maxWidth="320.0" prefWidth="100.0">
-         <children>
-            <Label text="Password" />
-            <PasswordField fx:id="passwordField" promptText="Enter your password" />
-         </children>
-      </VBox>
-      <Hyperlink fx:id="connectionCheck" text="Check database connection" onAction="#checkConnection"/>
-      <Label fx:id="connectionStatus" styleClass="muted-text" managed="false" visible="false" maxWidth="320" wrapText="true"/>
-      <Label fx:id="errorLabel" styleClass="error-label" maxWidth="320" wrapText="true"/>
-      <Button defaultButton="true" styleClass="primary-button" maxWidth="320" mnemonicParsing="false" onAction="#handleLogin" text="Sign in" />
-      <VBox alignment="CENTER" prefWidth="100.0">
-         <children>
-            <Hyperlink fx:id="registerLink" onAction="#handleRegister" text="Don't have an account?" />
-            <Hyperlink fx:id="teacherLink" onAction="#handleTeacherLogin" text="Are you a teacher?" />
-         </children>
-      </VBox>
-   </children>
-</VBox>
+<!-- Account credentials, role switching and database connection diagnostics. -->
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" prefHeight="650" prefWidth="900" styleClass="auth-background" fx:controller="com.tofudev.nori.controller.auth.LoginController">
+    <VBox styleClass="auth-card" alignment="CENTER" maxWidth="408" maxHeight="-Infinity" spacing="10">
+        <padding>
+            <Insets bottom="30.0" left="30.0" right="30.0" top="30.0"/>
+        </padding>
+        <children>
+            <VBox alignment="CENTER" prefWidth="100.0">
+                <children>
+                    <Label styleClass="wordmark" text="nori.">
+                        <font>
+                            <Font name="System Bold" size="32.0"/>
+                        </font>
+                    </Label>
+                    <Label fx:id="headingLabel" text="Sign in">
+                        <font>
+                            <Font size="20.0"/>
+                        </font>
+                    </Label>
+                </children>
+            </VBox>
+            <VBox spacing="5" maxWidth="320.0" prefWidth="100.0">
+                <children>
+                    <Label text="Username"/>
+                    <TextField fx:id="usernameField" promptText="Enter your username"/>
+                </children>
+            </VBox>
+            <VBox spacing="5" maxWidth="320.0" prefWidth="100.0">
+                <children>
+                    <Label text="Password"/>
+                    <PasswordField fx:id="passwordField" promptText="Enter your password"/>
+                </children>
+            </VBox>
+            <Hyperlink fx:id="connectionCheck" text="Check database connection" onAction="#checkConnection"/>
+            <Label fx:id="connectionStatus" styleClass="muted-text" managed="false" visible="false" maxWidth="320" wrapText="true"/>
+            <Label fx:id="errorLabel" styleClass="error-label" maxWidth="320" wrapText="true"/>
+            <Button defaultButton="true" styleClass="primary-button" maxWidth="320" mnemonicParsing="false" onAction="#handleLogin" text="Sign in"/>
+            <VBox alignment="CENTER" prefWidth="100.0">
+                <children>
+                    <Hyperlink fx:id="registerLink" onAction="#handleRegister" text="Don't have an account?"/>
+                    <Hyperlink fx:id="teacherLink" onAction="#handleTeacherLogin" text="Are you a teacher?"/>
+                </children>
+            </VBox>
+        </children>
+    </VBox>
 </StackPane>
